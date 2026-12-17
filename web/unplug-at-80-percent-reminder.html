@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Reminder to Unplug Your iPhone at 80%</title>
-<meta name="description" content="Why 80% matters, how the built in Charge Limit and Optimized Battery Charging compare with a reminder, and how Voltsy's unplug alert fires once instead of nagging.">
+<title>How to Get an iPhone Charge Reminder at 80% | Voltsy</title>
+<meta name="description" content="Why did my 80% reminder arrive at 85%? Replay a sample charge with Volt. Compare free alerts with custom levels and Apple’s Charge Limit.">
+<meta property="og:title" content="How to Get an iPhone Charge Reminder at 80% | Voltsy">
+<meta property="og:description" content="Why did my 80% reminder arrive at 85%? Replay a sample charge with Volt. Compare free alerts with custom levels and Apple’s Charge Limit.">
+<link rel="alternate" hreflang="en" href="https://voltsy.vercel.app/unplug-at-80-percent-reminder.html">
+<link rel="alternate" hreflang="de" href="https://voltsy.vercel.app/de/iphone-ladeerinnerung-80-prozent.html">
+<link rel="alternate" hreflang="x-default" href="https://voltsy.vercel.app/unplug-at-80-percent-reminder.html">
 <link rel="stylesheet" href="/aso-tokens.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/charge-replay.css">
+<script type="module" src="/charge-replay.js"></script>
 <!-- aso:head:start -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -32,96 +39,111 @@
   <header class="topbar">
     <div class="wrap">
       <a class="brandmark" href="/"><img src="/icon-192.png" width="30" height="30" alt=""> Voltsy</a>
-      <nav>
-        <a href="/iphone-battery-health.html">Battery health</a>
-        <a href="/extend-iphone-battery-life.html">Charging guide</a>
-        <a href="/battery-pet-app.html">Meet Volt</a>
+      <nav aria-label="Main">
+        <a href="/de/iphone-ladeerinnerung-80-prozent.html" lang="de" hreflang="de">Deutsch</a>
+        <a href="/battery-pet-app.html" lang="en">Meet Volt</a>
       </nav>
     </div>
   </header>
   <main>
     <div class="wrap hero">
-      <span class="eyebrow">Guide</span>
-      <h1>A Reminder to Unplug Your iPhone at 80%</h1>
-      <p class="lede">Before you install anything, check whether your iPhone can simply stop at 80% on
-      its own. If it can, that beats every reminder. If it cannot, here is what a nudge is worth.</p>
-
-      <div class="rule" aria-hidden="true"></div>
-      <h2>Why 80% is the number people pick</h2>
-      <p>The last stretch of a charge holds a lithium ion cell at its highest voltage, and the longer it
-      sits there the faster it ages. Stopping around 80% skips that part. The same logic applies at the
-      bottom: a discharge that ends near empty is hard on the cell, which is where the matching 20% floor
-      comes from.</p>
-    <div class="zone" role="img" aria-label="A charge level bar. Below 20 percent and above 80 percent are the stressful ends. The band from 20 to 80 percent is the easy zone.">
-      <div class="seg low"><b>0 to 20%</b><span>Deep drains wear the cell</span></div>
-      <div class="seg ok"><b>20 to 80%</b><span>The easy zone. Volt stays green here</span></div>
-      <div class="seg high"><b>80 to 100%</b><span>High voltage, more strain when held</span></div>
-    </div>
-
-      <div class="rule" aria-hidden="true"></div>
-      <h2>First: does your iPhone already do this?</h2>
-      <div class="grid two">
-        <div class="panel">
-          <h3>iPhone 15 and later</h3>
-          <p>Settings, then Battery, then Charging. Choose a ceiling. In iOS 18 you can pick 80, 85, 90,
-          95 or 100 percent, and the phone stops there without asking you anything. It resumes if the
-          level drops to about 75% and occasionally runs to full to keep its own estimate accurate.</p>
+      <span class="eyebrow">iPhone charge reminders</span>
+      <h1>Why did my 80% reminder arrive at 85%?</h1>
+      <p class="lede">Volt saw 75% and then 85%. That second reading is the first time he knew your iPhone had reached 80%. Try a different target and watch for his wave.</p>
+      <div id="replay" lang="en" data-state="alert">
+        <div class="volt-scene">
+          <svg class="volt" aria-hidden="true" viewBox="0 0 226 190" width="226" height="190" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <clipPath id="volt-belly"><rect x="72" y="40" width="82" height="100" rx="32"/></clipPath>
+              <linearGradient id="juice" x2=".4" y2="1">
+                <stop stop-color="#beff7e"/><stop offset="1" stop-color="#4dc766"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 152Q42 129 95 152T226 148V190H0Z" fill="#b8e8b0"/>
+            <path d="M0 170Q60 146 124 158T226 156V190H0Z" fill="#8bd195"/>
+            <ellipse cx="114" cy="162" rx="48" ry="7" fill="#418f61"/>
+            <g stroke="#1c4537" stroke-width="4">
+              <g class="sparkles" fill="#ffcf44">
+                <path d="m38 48 3-13 4 13 11 4-11 4-4 13-3-13-11-4zM177 23l3-11 4 11 10 3-10 3-4 12-3-12-10-3z" stroke-width="2.5"/>
+                <path d="M199 60v14m-7-7h14M71 12v11m-6-6h12" stroke-width="3"/>
+              </g>
+              <g class="volt-body">
+                <path d="M94 126v20q-18 0-13 12h19q5-3 4-15l-1-16m29-1v20q18 0 13 12h-19q-5-3-4-15l1-16" fill="#32595b"/>
+                <path d="M98 43v-8q0-5 5-5h20q5 0 5 5v8" fill="#9cc5c8"/>
+                <rect x="72" y="40" width="82" height="100" rx="32" fill="#f6fffd"/>
+                <g clip-path="url(#volt-belly)" stroke="none">
+                  <rect id="volt-fill" x="72" y="55" width="82" height="100" fill="url(#juice)"/>
+                  <path d="M85 65q1-10 11-13" stroke="white" stroke-width="7" opacity=".7"/>
+                  <path d="M148 58v78H81" fill="none" stroke="#177e56" stroke-width="15" opacity=".19"/>
+                </g>
+                <rect x="72" y="40" width="82" height="100" rx="32"/>
+                <path class="wave" d="M76 102q-18 11-27-4c-8-11-20 0-10 12q15 17 36 5" fill="#f4fff5"/>
+                <path d="M151 102q18 11 27-4c8-11 20 0 10 12q-15 17-36 5" fill="#f4fff5"/>
+                <g class="eyes" stroke="none">
+                  <circle cx="96" cy="83" r="13" fill="white"/><circle cx="130" cy="83" r="13" fill="white"/>
+                  <circle cx="98" cy="84" r="8" fill="#1b3644"/><circle cx="128" cy="84" r="8" fill="#1b3644"/>
+                  <circle cx="95" cy="81" r="3" fill="white"/><circle cx="125" cy="81" r="3" fill="white"/>
+                  <ellipse cx="89" cy="100" rx="7" ry="4" fill="#fc8d80"/><ellipse cx="137" cy="100" rx="7" ry="4" fill="#fc8d80"/>
+                </g>
+                <path class="smile" d="M105 101q8 9 16 0"/>
+                <path class="cheer" d="M102 102q11-3 22 0c-1 16-21 16-22 0Z" fill="#ff97a6" stroke-width="3"/>
+              </g>
+            </g>
+          </svg>
+          <p role="status" aria-atomic="true"
+             data-start="My first reading. I need two to spot a change."
+             data-below="Still charging. I’m waiting for {target}."
+             data-alert="I reached the {target} target! Last time I saw {previous}. Unplug now?"
+             data-held="I already waved. I’ll stay quiet while I’m at or above the target."
+             data-high="I started at or above {target}, so I never saw the crossing.">
+            <b>85%</b><span>I reached the 80% target! Last time I saw 75%. Unplug now?</span>
+          </p>
         </div>
-        <div class="panel">
-          <h3>iPhone 14 and earlier</h3>
-          <p>Settings, then Battery, then Battery Health and Charging, then Optimized Battery Charging.
-          The phone learns your routine, holds near 80% overnight and completes the charge before you
-          usually get up.</p>
+        <fieldset hidden>
+          <legend>Replay a sample charge</legend>
+          <div class="replay-tools">
+            <strong>Battery readings (%)</strong>
+            <button type="button" id="play" data-replay="Play all" data-stop="Stop">Play all</button>
+          </div>
+          <div class="charge-bars">
+            <button type="button" data-charge="55" style="--level:55%" aria-pressed="false" aria-label="Reading 1 of 7, 55%"><b>55</b></button>
+            <button type="button" data-charge="60" style="--level:60%" aria-pressed="false" aria-label="Reading 2 of 7, 60%"><b>60</b></button>
+            <button type="button" data-charge="75" style="--level:75%" aria-pressed="false" aria-label="Reading 3 of 7, 75%"><b>75</b></button>
+            <button type="button" data-charge="85" style="--level:85%" aria-pressed="true" aria-label="Reading 4 of 7, 85%"><b>85</b></button>
+            <button type="button" data-charge="85" style="--level:85%" aria-pressed="false" aria-label="Reading 5 of 7, 85%"><b>85</b></button>
+            <button type="button" data-charge="92" style="--level:92%" aria-pressed="false" aria-label="Reading 6 of 7, 92%"><b>92</b></button>
+            <button type="button" data-charge="96" style="--level:96%" aria-pressed="false" aria-label="Reading 7 of 7, 96%"><b>96</b></button>
+          </div>
+          <div class="charge-target">
+            <label for="target">Remind me at <b id="chosen">80%</b></label>
+            <input id="target" type="range" min="50" max="100" value="80" step="5" aria-describedby="target-note">
+          </div>
+          <p class="note" id="target-note">Tap a bar to see that reading. Volt waves once at the yellow bar. Try 100% to see what happens when he never gets there.</p>
+        </fieldset>
+      </div>
+      <p class="note replay-disclosure">This illustration uses seven fictional readings during one continuous charge. It never reads your battery. In Voltsy, 80% is free. Changing the target requires Pro.</p>
+      <div class="cta">
+        <a class="aso-badge" data-aso-cta="unplug" href="https://apps.apple.com/app/id6778094814?ct=unplug&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge.svg" alt="Download Voltsy on the App Store" width="165" height="55"></a>
+        <span class="cta-meta">Get Volt on iPhone. iOS 26 or later, in English and German.</span>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <h2>What if the next reading is 85% again?</h2>
+      <p>The reminder stays quiet. Voltsy looks for a change from below the target to at least that level while charging. Open the app for the first time at 85% and there’s no earlier reading to compare.</p>
+      <p>Allow notifications so Volt can reach you. iOS decides when the app can run in the background. You can get a reminder late or miss it entirely. Charging continues until you unplug or the phone stops it.</p>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="alert-setup">
+        <div>
+          <h2>Where to set your alerts</h2>
+          <p>On Voltsy’s home screen, open the menu at the top right and choose <b>Alerts</b>. Free reminders use 80% while charging and 15% when the battery runs low while unplugged.</p>
+          <p>With the one-time Pro upgrade, choose an unplug reminder from 50% to 100% and a low battery reminder from 5% to 40%, both in steps of five percentage points.</p>
         </div>
+        <img src="/shots/ui-03.webp" width="489" height="1064" loading="lazy" alt="Illustration of Volt with an 80% reminder and a low battery alert">
       </div>
-      <p class="note"><b>Be honest with yourself here.</b> If Charge Limit is available on your iPhone,
-      it is strictly better than a notification: it acts while you sleep, it needs no attention, and it
-      cannot be ignored. A reminder app is the second best option, not the first.</p>
-
       <div class="rule" aria-hidden="true"></div>
-      <h2>Where a reminder still earns its place</h2>
-      <ul>
-        <li><b>An iPhone without Charge Limit.</b> The ceiling setting arrived with iPhone 15. Everything
-        older has Optimized Battery Charging, which only helps for long, predictable overnight charges.</li>
-        <li><b>Daytime top ups.</b> Optimized Battery Charging does nothing for the half hour you plug in
-        at your desk. That is exactly when a nudge lands.</li>
-        <li><b>Days you want the full charge.</b> A hard limit means planning ahead before a long trip. A
-        reminder lets you decide in the moment.</li>
-        <li><b>The other end.</b> Neither iOS setting warns you on the way down. A low alert does.</li>
-      </ul>
-
-      <div class="rule" aria-hidden="true"></div>
-      <h2>How Voltsy's alert behaves</h2>
-    <figure class="shot-single">
-      <img src="/shots/ui-03.webp" width="489" height="1064" alt="Voltsy alert card reading Battery at 80 percent with a note to unplug, above a low battery reminder row." loading="lazy">
-      <figcaption>The unplug nudge and the low battery reminder, as they appear in the app.</figcaption>
-    </figure>
-      <div class="panel" style="margin-top:18px;">
-        <h3>It fires on the crossing, once</h3>
-        <p>Voltsy compares each reading to the one before it. The unplug alert fires the moment a
-        charging battery crosses your upper threshold, and then not again while it stays there. Opening
-        the app on an already full battery triggers nothing, because there was no crossing to see.</p>
-      </div>
-      <div class="panel">
-        <h3>Three alerts, not a stream</h3>
-        <p>Unplug at the upper threshold. A heads up when an unplugged battery drops through the lower
-        one. A note when the system thermal state climbs into the serious range, which is the moment
-        heat is actually worth acting on.</p>
-      </div>
-      <div class="panel">
-        <h3>Free thresholds, and your own</h3>
-        <p>The free version uses fixed thresholds of 80% and 15%. Voltsy Pro, a one time purchase, lets
-        you set both yourself, so a 90% ceiling or a 25% floor is a setting rather than a wish.</p>
-      </div>
-      <p class="note">One caveat worth knowing: since iOS 17 apps read the charge level in steps of about
-      five percent, so the nudge lands at the first reading at or above your threshold, not at the exact
-      percent your status bar shows.</p>
-    <div class="cta">
-      <a class="aso-badge" href="https://apps.apple.com/app/id6778094814?ct=unplug&amp;mt=8&amp;pt=128877661" data-aso-cta="unplug">
-        <img src="/app-store-badge.svg" width="165" height="55" alt="Download Voltsy on the App Store">
-      </a>
-    </div>
-
+      <h2>Can my iPhone stop charging on its own?</h2>
+      <p>On iPhone 15 and later, open <b>Settings</b>, then <b>Battery</b> and <b>Charging</b>. Apple’s Charge Limit lets you pick 80%, 85%, 90%, 95% or 100%. Your phone can occasionally charge to full to keep its estimate accurate.</p>
+      <p>On earlier models, Optimized Battery Charging can wait near 80% and finish closer to your usual unplug time. If you often take short charging breaks at your desk, a reminder leaves the choice to you.</p>
+      <p><a href="https://support.apple.com/en-us/108055">See Apple’s charging settings</a></p>
     <div class="rule" aria-hidden="true"></div>
     <h2>Keep reading</h2>
     <div class="reads">
@@ -148,8 +170,8 @@
         <a href="/privacy.html">Privacy</a>
         <a href="/support.html">Support</a>
       </div>
-      <p class="note">Voltsy 1.3.0 for iPhone, iOS 26 or later. Free to download, with an optional
-      one time Voltsy Pro upgrade. Voltsy reads only the public battery information iOS offers to
+      <p class="note">Voltsy 1.3.1 for iPhone, iOS 26 or later. Free to download, with an optional
+      one-time Voltsy Pro upgrade. Voltsy reads only the public battery information iOS offers to
       apps and never claims to read Apple's measured battery health.</p>
       <p class="note">Copyright 2026 Levin Schwab.
       <a href="mailto:levin.schwab@gmx.de">levin.schwab@gmx.de</a></p>
