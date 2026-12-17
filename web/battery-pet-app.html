@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Battery Pet App for iPhone: Meet Volt</title>
 <meta name="description" content="Volt is a battery character that changes with your charge, heat and Low Power Mode. All eight moods with their exact triggers, plus the care streak and the five badges.">
@@ -47,7 +48,7 @@
       charge, your heat and your Low Power Mode. Here is exactly what each mood means, so the cuteness
       still carries real information.</p>
     <figure class="shot-single">
-      <img src="/shots/ui-02.webp" width="489" height="1064" alt="Eight Volt moods side by side: energetic, content, charging, sleepy, low, hot, full and power nap." loading="lazy">
+      <a class="full-shot" href="/shots/ui-02.webp"><img src="/shots/ui-02.webp" srcset="/shots/ui-02-560.webp 560w, /shots/ui-02-840.webp 840w, /shots/ui-02.webp 1320w" sizes="260px" decoding="async" class="mood-grid" width="1320" height="2868" alt="Eight Volt moods side by side: energetic, content, charging, sleepy, low, hot, full and power nap." loading="lazy"></a>
       <figcaption>All eight moods. His body fill is the charge level, his face is the situation.</figcaption>
     </figure>
 
@@ -173,21 +174,6 @@
       <a href="mailto:levin.schwab@gmx.de">levin.schwab@gmx.de</a></p>
     </div>
   </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

@@ -1,6 +1,4 @@
-/* Voltsy site styles. Brand colours come only from aso-tokens.css.
-   Direction: a calm instrument panel built on the battery cell itself.
-   Rounded cells, level bars, tabular numerals. No decorative shapes. */
+/* Voltsy uses native previews and a charging cable on the home page. */
 
 :root {
   --ink:    #16241C;
@@ -230,19 +228,84 @@ section { padding: 6px 0 4px; }
 }
 .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--brand); border-radius: 4px 0 0 4px; }
 
+/* ---------- Meet Volt ---------- */
+
+.charging-dock {
+  background: radial-gradient(ellipse at 77% 54%, #164c38, transparent 49%), #09291f;
+  color: #f8fff5;
+}
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding-block: 58px 38px;
+}
+.intro .eyebrow { color: var(--brand-2); letter-spacing: .15em; }
+.intro h1 {
+  font: 780 clamp(52px, 6.9vw, 80px)/.98 ui-rounded, system-ui, sans-serif;
+  letter-spacing: -.062em; margin: 18px 0 24px; text-wrap: balance;
+}
+.intro h1 span { color: #caff87; display: block; }
+.intro .lede { max-width: 37ch; line-height: 1.48; color: #e0f0e5; }
+.intro .cta { gap: 10px 18px; margin-block: 30px 14px; }
+.intro .cta-meta { max-width: none; color: #bfd3c9; margin: 0; }
+.try-replay {
+  color: #caff87; display: inline-flex; align-items: center;
+  gap: 8px; font-size: 15px; font-weight: 640; min-height: 44px; text-underline-offset: 4px;
+}
+.try-replay span {
+  display: grid; place-items: center; background: #caff87; color: #09291f;
+  width: 26px; height: 26px; border-radius: 50%;
+}
+.socket { position: relative; isolation: isolate; display: grid; justify-items: center; }
+.cord { position: absolute; z-index: -1; width: 100%; top: 44%; transform: translateY(-50%); }
+.full-shot { display: block; max-width: 100%; cursor: zoom-in; }
+.full-shot:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+.handset {
+  display: block; width: clamp(208px, 25vw, 270px); max-width: 100%;
+  padding: 6px; background: #06150c; border-radius: 15% / 7%;
+  transform: perspective(1400px) rotateY(9deg) rotateZ(-6deg);
+  box-shadow: -1px 0 0 1px #f1f9dd, -4px 0 0 1px #aac3ab, -12px 18px 30px #02170e55;
+}
+.handset img { display: block; border-radius: 13% / 6%; width: 100%; }
+.zoom-label { display: block; color: #cce6d7; margin-top: 35px; font-size: 14px; text-align: center; text-decoration: underline; }
+@media (max-width: 767px) {
+  .intro { grid-template-columns: minmax(0, 1fr); max-width: 520px; padding: 32px 16px 25px; gap: 32px; }
+  .intro h1 { font-size: clamp(39px, 11vw, 55px); margin: 10px 0 12px; }
+  .intro .lede { font-size: 17px; margin-bottom: 0; }
+  .intro .cta { gap: 4px 12px; margin-block: 17px 10px; }
+  .intro .cta-meta { font-size: 13px; }
+  .try-replay { font-size: 14px; }
+  .handset { transform: none; width: min(53vw, 228px); }
+  .zoom-label { margin-top: 18px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .handset, .try-replay span, .shots .full-shot { transition: transform .4s cubic-bezier(.25,.85,.32,1); }
+  .try-replay:hover span { transform: translateX(4px); }
+  .full-shot:hover .handset, .shots .full-shot:hover { transform: translateY(-4px); }
+}
+
 /* ---------- Screenshots ---------- */
+
+.tour { max-width: 950px; margin-block: 58px; }
+.tour h2 { font: 740 clamp(30px, 5vw, 50px)/1.04 ui-rounded, system-ui, sans-serif; letter-spacing: -.045em; }
 
 .shots {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 62%;
-  gap: 16px;
+  grid-auto-columns: min(78%, 258px);
+  gap: 24px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 4px 0 14px;
+  padding: 12px 8px 20px;
   -webkit-overflow-scrolling: touch;
 }
-.shots figure { margin: 0; scroll-snap-align: center; }
+.shots figure { margin: 0; min-width: 0; scroll-snap-align: center; }
+.shots .full-shot {
+  background: var(--card); box-shadow: 0 6px 20px #14372812, 0 0 0 1px var(--line);
+  padding: 5px; border-radius: 29px;
+}
 .shots img {
   display: block;
   width: 100%;
@@ -251,9 +314,10 @@ section { padding: 6px 0 4px; }
   border-radius: 20px;
   background: var(--card);
 }
-.shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.shots figcaption { font-size: 15px; color: var(--muted); margin-top: 20px; }
+.shots figcaption a { display: inline-block; font-size: 17px; font-weight: 680; margin-bottom: 5px; }
 @media (min-width: 700px) {
-  .shots { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); grid-auto-columns: auto; overflow: visible; }
+  .shots { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 268px)); justify-content: space-between; grid-auto-columns: auto; overflow: visible; }
 }
 
 .shot-single {
@@ -261,6 +325,9 @@ section { padding: 6px 0 4px; }
   max-width: 260px;
 }
 .shot-single img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 20px; }
+/* Keep the mood grid clear of the status area in the native preview. */
+.full-shot .mood-grid { aspect-ratio: 1320 / 2650; height: auto; object-fit: cover; object-position: bottom; }
+.shots .mood-grid { margin-block: 8.25%; }
 .shot-single figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 
 /* ---------- Steps ---------- */

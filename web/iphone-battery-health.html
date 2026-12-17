@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iPhone Battery Health: What an App Can and Cannot See</title>
 <meta name="description" content="iOS gives no app your battery health percentage or cycle count. Where the real number lives, the four readings apps do get, and what that means for battery apps.">
@@ -105,7 +106,7 @@
       long stretches held at full, and repeated deep drains, and all three are visible through the four
       readings above. That is where Voltsy works.</p>
     <figure class="shot-single">
-      <img src="/shots/ui-04.webp" width="489" height="1064" alt="Voltsy care screen with the green zone ring, a Battery Care score of 92, a care streak and three badges." loading="lazy">
+      <a class="full-shot" href="/shots/ui-04.webp"><img src="/shots/ui-04.webp" srcset="/shots/ui-04-560.webp 560w, /shots/ui-04-840.webp 840w, /shots/ui-04.webp 1320w" sizes="260px" decoding="async" width="1320" height="2868" alt="Voltsy care screen with the green zone ring, a Battery Care score of 92, a care streak and three badges." loading="lazy"></a>
       <figcaption>The Battery Care score rates your charging habits over the last days. It is not a measurement of the battery's capacity, and Voltsy shows no number until it has watched about three cycles of your use.</figcaption>
     </figure>
       <p style="margin-top:16px;">Volt reacts to your charge in eight moods, nudges you once when you
@@ -150,21 +151,6 @@
       <a href="mailto:levin.schwab@gmx.de">levin.schwab@gmx.de</a></p>
     </div>
   </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>
