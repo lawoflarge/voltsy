@@ -3,6 +3,7 @@
 > Voltsy is a free iPhone app that turns battery care into a game with Volt, a cute battery mascot that reacts live to your charge level. It nudges you to keep a healthy 20% to 80% range, sends charge alerts, tracks a daily care streak, and shows charge history. Every battery figure is a clearly-labeled on-device estimate. Voltsy never claims to read Apple's official battery health or cycle count.
 
 ## App
+- [iPhone charge reminder replay](https://voltsy.vercel.app/unplug-at-80-percent-reminder.html): Step through seven fictional readings and compare the 80% reminder with Pro settings and Apple’s Charge Limit. [German guide](https://voltsy.vercel.app/de/iphone-ladeerinnerung-80-prozent.html).
 - [Download on the App Store](https://apps.apple.com/us/app/voltsy-battery-care-buddy/id6778094814): Free, iOS, Utilities.
 - [Pricing](https://voltsy.vercel.app/pricing.md): Free to download; Voltsy Pro is a one-time purchase, 4.99 US dollars in the United States (no subscription).
 - [FAQ](https://voltsy.vercel.app/#faq): Battery-health honesty, the 20% to 80% zone, privacy, and pricing.
