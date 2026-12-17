@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Get an iPhone Charge Reminder at 80% | Voltsy</title>
 <meta name="description" content="Why did my 80% reminder arrive at 85%? Replay a sample charge with Volt. Compare free alerts with custom levels and Apple’s Charge Limit.">
@@ -137,7 +138,7 @@
           <p>On Voltsy’s home screen, open the menu at the top right and choose <b>Alerts</b>. Free reminders use 80% while charging and 15% when the battery runs low while unplugged.</p>
           <p>With the one-time Pro upgrade, choose an unplug reminder from 50% to 100% and a low battery reminder from 5% to 40%, both in steps of five percentage points.</p>
         </div>
-        <img src="/shots/ui-03.webp" width="489" height="1064" loading="lazy" alt="Illustration of Volt with an 80% reminder and a low battery alert">
+        <a class="full-shot" href="/shots/ui-03.webp"><img src="/shots/ui-03.webp" srcset="/shots/ui-03-560.webp 560w, /shots/ui-03-840.webp 840w, /shots/ui-03.webp 1320w" sizes="220px" decoding="async" width="1320" height="2868" loading="lazy" alt="Illustration of Volt with an 80% reminder and a low battery alert"></a>
       </div>
       <div class="rule" aria-hidden="true"></div>
       <h2>Can my iPhone stop charging on its own?</h2>
@@ -177,21 +178,6 @@
       <a href="mailto:levin.schwab@gmx.de">levin.schwab@gmx.de</a></p>
     </div>
   </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voltsy Privacy Policy</title>
 <style>
@@ -42,7 +43,7 @@
   <div class="wrap">
     <a class="home" href="/">← Voltsy</a>
     <h1>Privacy Policy</h1>
-    <p class="upd">Last updated: 2026-10-11</p>
+    <p class="upd">Last updated December 17, 2026</p>
 
     <p>Voltsy ("the app") is a battery-care companion for iPhone. We designed it to keep your data on your device.</p>
 
@@ -82,27 +83,13 @@
     <p>Voltsy is not directed at children under 13.</p>
 
     <h2>Analytics on this website</h2>
-    <p>This website uses Vercel Web Analytics. It works without cookies, sets no identifier and builds no profile of you. It counts page views and clicks on the App Store button, recording only which button on which page was used. The provider is Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA. Their privacy policy is at <a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">vercel.com/legal/privacy-policy</a>. There is no personal evaluation and nothing is passed on to anyone else.</p>
+    <p>We use Vercel Web Analytics to count visits and App Store clicks. The click event identifies the public page and button location. We strip query strings and fragments from the page URL sent to analytics. We do not send your charging replay choices or battery readings to analytics.</p>
+    <p>Vercel estimates visits using a hash of the incoming request and discards the session after 24 hours. See <a href="https://vercel.com/docs/analytics/privacy-policy">how Vercel processes visitor data</a>.</p>
     <h2>Contact</h2>
     <p>Questions: <a href="mailto:levin.schwab@gmx.de">levin.schwab@gmx.de</a></p>
 
     <footer>© 2026 Levin Schwab · <a href="/">voltsy</a> · <a href="/support.html">Support</a></footer>
   </div>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

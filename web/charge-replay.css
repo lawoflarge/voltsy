@@ -119,7 +119,8 @@
 .replay-disclosure { margin-block: 1.25rem; }
 .alert-setup { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
 .alert-setup > div { flex: 1 1 17rem; }
-.alert-setup img { margin: auto; width: 12rem; border-radius: 1.55rem; border: 1px solid var(--line); }
+.alert-setup .full-shot { margin: auto; width: 220px; }
+.alert-setup img { display: block; width: 100%; border-radius: 1.55rem; border: 1px solid var(--line); }
 @media (max-width: 34rem) {
   .volt-scene { padding-right: .65rem; gap: .4rem; grid-template-columns: 35% minmax(0, 1fr); min-height: 10.25rem; }
   .volt { align-self: center; border-radius: 35%; }

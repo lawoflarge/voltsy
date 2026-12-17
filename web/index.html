@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voltsy: iPhone Battery Care App with an 80% Unplug Reminder</title>
-<meta name="description" content="Free iPhone app. Volt reacts to your charge, nudges you to unplug near 80% and keeps a care streak. No fake battery health numbers, because iOS does not allow them.">
+<meta name="description" content="Meet Volt, an iPhone battery pet with eight moods. Try the free 80% unplug reminder demo and see how Voltsy tracks charging habits on your iPhone.">
 <link rel="stylesheet" href="/aso-tokens.css">
 <link rel="stylesheet" href="/style.css">
 
@@ -66,7 +67,7 @@
       "name": "Does Voltsy collect my data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is no account and no server. Your readings, streak and history stay on your iPhone, plus a private app group container so the widget and Live Activity can render. The free version serves ads through Google AdMob and asks for consent where that is required; Voltsy Pro removes them. The privacy policy has the detail."
+        "text": "Your battery readings, streak and history stay on your iPhone. No account is required. The free app uses Google AdMob for ads. Voltsy Pro removes those ads. Optional app recommendations use a separate service that counts views and opens in aggregate. See the privacy policy for details."
       }
     }
   ]
@@ -115,11 +116,10 @@
   "softwareVersion": "1.3.1",
   "fileSize": "5MB",
   "screenshot": [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ce/4a/43/ce4a43d8-c9c3-8d7b-f73b-7471649d91a1/01-hero.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/36/59/e3/3659e3d3-e50b-4a38-498c-2294826edaf4/02-moods.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9b/e7/d4/9be7d488-7cf8-87db-b2ca-747dbde23113/03-alert.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a0/57/66/a05766c7-15e5-b5cb-a96f-93f27a8ceeb2/04-care.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1a/1d/7c/1a1d7c87-2af2-a91c-cfe6-18514049cee8/05-widget.png/320x480bb.jpg"
+    "https://voltsy.vercel.app/shots/ui-01.webp",
+    "https://voltsy.vercel.app/shots/ui-02.webp",
+    "https://voltsy.vercel.app/shots/ui-03.webp",
+    "https://voltsy.vercel.app/shots/ui-04.webp"
   ]
 }
 </script>
@@ -137,37 +137,63 @@
     </div>
   </header>
   <main>
-    <div class="wrap hero">
-      <span class="eyebrow">Free iPhone app</span>
-      <h1>iPhone Battery Care App with an Unplug Reminder at 80%</h1>
-      <p class="lede">Voltsy is a free iPhone app built around Volt, a battery character who reacts to
-      your charge level, nudges you to unplug near 80%, and never invents a battery health number.</p>
-    <div class="cta">
-      <a class="aso-badge" href="https://apps.apple.com/app/id6778094814?ct=hero&amp;mt=8&amp;pt=128877661" data-aso-cta="hero">
-        <img src="/app-store-badge.svg" width="165" height="55" alt="Download Voltsy on the App Store">
-      </a>
-      <p class="cta-meta">Free. iPhone, iOS 26 or later. Optional one time Pro upgrade.</p>
-    </div>
+    <div class="charging-dock">
+      <div class="wrap-wide intro">
+        <div>
+          <span class="eyebrow">iPhone battery care</span>
+          <h1>Your battery has <span>eight moods.</span></h1>
+          <p class="lede">Meet Volt. He gets sleepy when your charge runs low, takes a nap in Low Power Mode and can remind you to unplug near 80%.</p>
+          <div class="cta">
+            <a class="aso-badge" href="https://apps.apple.com/app/id6778094814?ct=hero&amp;mt=8&amp;pt=128877661" data-aso-cta="hero">
+              <img src="/app-store-badge-white.svg" width="165" height="55" alt="Download Voltsy on the App Store">
+            </a>
+            <a class="try-replay" href="/unplug-at-80-percent-reminder.html#replay">Try the 80% replay <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="cta-meta">Free on iOS 26 or later. Optional one-time Pro upgrade.</p>
+          <p class="cta-meta">iOS controls alert delivery. Voltsy can’t stop charging.</p>
+        </div>
+        <div class="socket">
+          <svg class="cord" viewBox="0 0 510 600" fill="none" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="wire" d="M186 444C70 585 -43 334 69 354C133 365 43 582 251 485S394 398 449 336C521 257 395 203 408 108"/>
+              <linearGradient id="braid" x1="0" y1="1" x2="1" y2="0">
+                <stop stop-color="#95ee91"/><stop offset=".42" stop-color="#36ad76"/><stop offset="1" stop-color="#c5fc7e"/>
+              </linearGradient>
+            </defs>
+            <use href="#wire" stroke="#07382b" stroke-width="22" transform="translate(3 9)"/>
+            <use href="#wire" stroke="url(#braid)" stroke-width="18"/>
+            <use href="#wire" stroke="#f4ffe8" stroke-width="13" stroke-dasharray="2 4" opacity=".3"/>
+            <g transform="translate(408 108) rotate(8)">
+              <rect x="-14" y="-61" width="28" height="28" rx="5" fill="#dce8e3"/>
+              <rect x="-23" y="-40" width="46" height="53" rx="10" fill="#abd65d"/>
+              <rect x="-23" y="-42" width="41" height="52" rx="10" fill="#d2ff92"/>
+              <path d="M2-31L-10-13H-3L-6-2L7-20H0Z" fill="#15432d"/>
+            </g>
+          </svg>
+          <a class="full-shot" href="/shots/ui-01.webp">
+            <span class="handset"><img src="/shots/ui-01.webp" srcset="/shots/ui-01-560.webp 560w, /shots/ui-01-840.webp 840w, /shots/ui-01.webp 1320w" sizes="(max-width: 767px) min(53vw, 228px), clamp(208px, 25vw, 270px)" decoding="async" width="1320" height="2868" alt="Voltsy preview with an energetic Volt at 87% and a 12-day care streak" fetchpriority="high"></span>
+            <span class="zoom-label">Open full-size preview</span>
+          </a>
+        </div>
+      </div>
     </div>
 
-    <div class="wrap-wide">
+    <div class="wrap-wide tour">
+      <h2>What makes Volt tick?</h2>
+      <p class="muted">These app previews use sample readings. Open any image for a closer look.</p>
       <div class="shots">
-    <figure class="">
-      <img src="/shots/ui-01.webp" width="489" height="1064" alt="Voltsy home screen with Volt the battery character inside a green ring, an energetic mood and a 12 day care streak.">
-      <figcaption>Volt reacts to your charge</figcaption>
-    </figure>
-    <figure class="">
-      <img src="/shots/ui-02.webp" width="489" height="1064" alt="Eight Volt moods side by side: energetic, content, charging, sleepy, low, hot, full and power nap." loading="lazy">
-      <figcaption>Eight moods, one glance</figcaption>
-    </figure>
-    <figure class="">
-      <img src="/shots/ui-03.webp" width="489" height="1064" alt="Voltsy alert card reading Battery at 80 percent with a note to unplug, above a low battery reminder row." loading="lazy">
-      <figcaption>One nudge at the threshold</figcaption>
-    </figure>
-    <figure class="">
-      <img src="/shots/ui-04.webp" width="489" height="1064" alt="Voltsy care screen with the green zone ring, a Battery Care score of 92, a care streak and three badges." loading="lazy">
-      <figcaption>A habit, not a diagnosis</figcaption>
-    </figure>
+        <figure>
+          <a class="full-shot" href="/shots/ui-02.webp"><img src="/shots/ui-02.webp" srcset="/shots/ui-02-560.webp 560w, /shots/ui-02-840.webp 840w, /shots/ui-02.webp 1320w" sizes="(max-width: 700px) min(78vw, 248px), (max-width: 910px) calc(33.34vw - 44px), 258px" decoding="async" class="mood-grid" width="1320" height="2868" alt="Volt’s eight moods, including energetic, sleepy, hot and Power Nap" loading="lazy"></a>
+          <figcaption><a href="/battery-pet-app.html">Read Volt’s expressions</a><br>His face changes with the state of your phone. His fill shows your charge.</figcaption>
+        </figure>
+        <figure>
+          <a class="full-shot" href="/shots/ui-03.webp"><img src="/shots/ui-03.webp" srcset="/shots/ui-03-560.webp 560w, /shots/ui-03-840.webp 840w, /shots/ui-03.webp 1320w" sizes="(max-width: 700px) min(78vw, 248px), (max-width: 910px) calc(33.34vw - 44px), 258px" decoding="async" width="1320" height="2868" alt="Sample 80% unplug reminder above the low battery reminder" loading="lazy"></a>
+          <figcaption><a href="/unplug-at-80-percent-reminder.html">Try the unplug reminder</a><br>See why a reminder set for 80% might arrive at 85% or never arrive.</figcaption>
+        </figure>
+        <figure>
+          <a class="full-shot" href="/shots/ui-04.webp"><img src="/shots/ui-04.webp" srcset="/shots/ui-04-560.webp 560w, /shots/ui-04-840.webp 840w, /shots/ui-04.webp 1320w" sizes="(max-width: 700px) min(78vw, 248px), (max-width: 910px) calc(33.34vw - 44px), 258px" decoding="async" width="1320" height="2868" alt="Example care score of 92 with a streak and three badges" loading="lazy"></a>
+          <figcaption><a href="/iphone-battery-health.html">Understand your score</a><br>Voltsy scores charging habits. Check Settings for battery health.</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -311,7 +337,7 @@
       </div>
       <div class="panel">
         <h3>Does Voltsy collect my data?</h3>
-        <p>There is no account and no server. Your readings, streak and history stay on your iPhone, plus a private app group container so the widget and Live Activity can render. The free version serves ads through Google AdMob and asks for consent where that is required; Voltsy Pro removes them. The privacy policy has the detail.</p>
+        <p>Your battery readings, streak and history stay on your iPhone. No account is required. The free app uses Google AdMob for ads. Voltsy Pro removes those ads. Optional app recommendations use a separate service that counts views and opens in aggregate. See the privacy policy for details.</p>
       </div>
       </section>
     <div class="cta">
@@ -343,21 +369,6 @@
     </div>
   <p style="padding:1rem 1.5rem;margin:0;font-size:.875rem"><a href="https://lawoflarge.app/en/apps/voltsy" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Voltsy in the Law of Large app collection</a></p>
 </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>
