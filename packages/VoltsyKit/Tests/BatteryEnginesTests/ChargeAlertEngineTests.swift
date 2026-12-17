@@ -58,6 +58,42 @@ struct ChargeAlertEngineTests {
         #expect(ChargeAlertEngine.alert(previous: nil, current: s(0.95, .charging)) == nil)
     }
 
+    // UIDevice reports Float levels, widened to Double by BatteryMonitor.
+    private func reading(_ percent: Int, _ state: BatteryChargeState) -> BatterySample {
+        s(Double(Float(percent) / 100), state)
+    }
+
+    @Test("one high nudge at every selectable battery percentage", arguments: Array(stride(from: 50, through: 100, by: 5)))
+    func exactHigh(_ percent: Int) {
+        let threshold = Double(percent) / 100
+        let before = reading(percent - 1, .charging)
+        let at = reading(percent, .charging)
+        #expect(ChargeAlertEngine.alert(previous: reading(percent - 2, .charging), current: before, highThreshold: threshold) == nil)
+        #expect(ChargeAlertEngine.alert(previous: before, current: at, highThreshold: threshold)?.kind == .fullChargeNudge)
+        #expect(ChargeAlertEngine.alert(previous: at, current: reading(min(percent + 1, 100), .charging), highThreshold: threshold) == nil)
+    }
+
+    @Test("one low warning at every selectable battery percentage", arguments: Array(stride(from: 5, through: 40, by: 5)))
+    func exactLow(_ percent: Int) {
+        let threshold = Double(percent) / 100
+        let before = reading(percent + 1, .unplugged)
+        let at = reading(percent, .unplugged)
+        #expect(ChargeAlertEngine.alert(previous: reading(percent + 2, .unplugged), current: before, lowThreshold: threshold) == nil)
+        #expect(ChargeAlertEngine.alert(previous: before, current: at, lowThreshold: threshold)?.kind == .lowBattery)
+        #expect(ChargeAlertEngine.alert(previous: at, current: reading(percent - 1, .unplugged), lowThreshold: threshold) == nil)
+    }
+
+    @Test("a full reading can cross the alert threshold without repeating an earlier nudge")
+    func pluggedInAtFull() {
+        let full = reading(100, .full)
+        let almost = reading(99, .charging)
+        #expect(ChargeAlertEngine.alert(previous: almost, current: full, highThreshold: 1)?.kind == .fullChargeNudge)
+        #expect(ChargeAlertEngine.alert(previous: almost, current: full) == nil)
+        #expect(ChargeAlertEngine.alert(previous: full, current: full) == nil)
+        #expect(ChargeAlertEngine.alert(previous: full, current: almost) == nil)
+        #expect(ChargeAlertEngine.alert(previous: nil, current: full) == nil)
+    }
+
     @Test("unknown level never fires")
     func unknown() {
         #expect(ChargeAlertEngine.alert(previous: s(0.5, .unplugged), current: s(-1, .unknown)) == nil)

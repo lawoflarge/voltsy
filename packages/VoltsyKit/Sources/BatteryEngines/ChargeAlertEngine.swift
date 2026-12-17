@@ -19,15 +19,22 @@ public enum ChargeAlertEngine {
             return VoltMessage(kind: .overheating,
                                body: VoltNotificationEngine.crossingBody(kind: .overheating, pct: current.percent))
         }
-        // Unplug nudge: charging and crossed up through the high threshold.
-        let wasHigh = previous.state == .charging && previous.isLevelKnown && previous.level >= highThreshold
-        if current.state == .charging, current.level >= highThreshold, !wasHigh {
+        // Compare at UIDevice.batteryLevel precision. Widening 0.90f to Double
+        // otherwise leaves it just below a 90% preference.
+        func isHigh(_ sample: BatterySample) -> Bool {
+            (sample.state == .charging || sample.state == .full) &&
+                sample.isLevelKnown && Float(sample.level) >= Float(highThreshold)
+        }
+        func isLow(_ sample: BatterySample) -> Bool {
+            sample.state == .unplugged && sample.isLevelKnown && Float(sample.level) <= Float(lowThreshold)
+        }
+        // iOS may report the final level as .full without a 100% .charging sample.
+        if isHigh(current), !isHigh(previous) {
             return VoltMessage(kind: .fullChargeNudge,
                                body: VoltNotificationEngine.crossingBody(kind: .fullChargeNudge, pct: current.percent))
         }
         // Low alert: unplugged and crossed down through the low threshold.
-        let wasLow = previous.state == .unplugged && previous.isLevelKnown && previous.level <= lowThreshold
-        if current.state == .unplugged, current.level <= lowThreshold, !wasLow {
+        if isLow(current), !isLow(previous) {
             return VoltMessage(kind: .lowBattery,
                                body: VoltNotificationEngine.crossingBody(kind: .lowBattery, pct: current.percent))
         }
