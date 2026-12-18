@@ -11,6 +11,7 @@ struct WeeklyRecapView: View {
     let weeklyGreenShare: Double
     let streak: Int
     let badges: Int
+    let onBannerPresentation: () -> Void
     @Environment(ProStore.self) private var pro
     @Environment(ConsentManager.self) private var consent
 
@@ -22,7 +23,8 @@ struct WeeklyRecapView: View {
             if Monetization.AdGate.shouldShowAds(isPro: pro.isPro, hasConsent: consent.canShowAds,
                                     completedSessions: consent.sessionCount,
                                     graceSessions: AdConfig.graceSessions) {
-                AdBanner(adUnitID: AdConfig.bannerUnitID).frame(height: 60)
+                AdBanner(adUnitID: AdConfig.bannerUnitID, onWillPresentScreen: onBannerPresentation)
+                    .frame(height: 60)
             }
         }
     }

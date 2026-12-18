@@ -7,12 +7,12 @@ import Monetization
 struct VoltsyApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var consentScheduled = false
+    @State private var launchPromptsFinished = false
     @State private var model: HomeViewModel = {
         // App Group is deferred until the Widget/Live Activity ships. Calling shared()
         // without the entitlement is a hard SwiftData fatalError (NOT a catchable throw),
         // so `try?` can't save us — use the on-device store directly for now.
-        let store = (try? BatteryStore.local()) ?? BatteryStore.inMemoryFallback()
-        return HomeViewModel(store: store)
+        return HomeViewModel(store: try? BatteryStore.local())
     }()
     @State private var proStore = ProStore()
     @State private var consent = ConsentManager()
@@ -26,7 +26,7 @@ struct VoltsyApp: App {
                 // render a deterministic marketing screen, no permission prompts, no ads.
                 ScreenshotHost(screen: captureScreen)
             } else {
-                HomeView(model: model)
+                HomeView(model: model, launchPromptsFinished: launchPromptsFinished)
                     .environment(proStore)
                     .environment(consent)
                     .environment(gate)
@@ -51,6 +51,7 @@ struct VoltsyApp: App {
                     await consent.startAds()
                     interstitial.preload()
                 }
+                launchPromptsFinished = true
             }
         }
     }
