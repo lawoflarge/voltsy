@@ -1,6 +1,6 @@
 // apps/Voltsy/Sources/Home/HomeView.swift
 import SwiftUI
-import StoreKit
+import StoreReviewSupport
 import VoltsyCore
 import VoltMascot
 import BatteryEngines
@@ -8,13 +8,30 @@ import Monetization
 
 struct HomeView: View {
     @State var model: HomeViewModel
+    let launchPromptsFinished: Bool
     @State private var showingRecap = false
     @State private var showingPaywall = false
+    @State private var showingPrivacyOptions = false
+    @State private var recapFollowedAd = false
+    @State private var review = ReviewOpportunity()
     @Environment(ProStore.self) private var pro
     @Environment(ConsentManager.self) private var consent
     @Environment(AdGate.self) private var gate
     @Environment(InterstitialAdManager.self) private var interstitial
-    @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var phase
+
+    private var canReadRecap: Bool {
+        phase == .active && launchPromptsFinished && model.hasReviewableRecap
+            && !showingPaywall && !showingPrivacyOptions && !pro.purchaseInFlight
+    }
+
+    private var reviewIdle: Bool { canReadRecap && !showingRecap }
+
+    private func recapDismissed() {
+        let result = model.recapReview.finish(isIdle: reviewIdle)
+        guard result != .ignore else { return }
+        review.completed(allowRequest: result == .eligible)
+    }
 
     private var tintColor: Color {
         switch model.voltState.tint { case .green: .green; case .amber: .orange; case .red: .red }
@@ -58,10 +75,13 @@ struct HomeView: View {
                 achievementsRow
 
                 Button {
+                    review.cancel()
+                    recapFollowedAd = false
                     // Present ONE capped interstitial at this natural navigational break,
                     // then open the recap. Gated on !isPro + consent + the AdGate cap;
                     // silent-degrades to opening the recap directly when no ad is due/ready.
                     if !pro.isPro && consent.canShowAds && gate.canShowInterstitial {
+                        recapFollowedAd = interstitial.isReady
                         gate.recordInterstitial()
                         interstitial.present { showingRecap = true }
                     } else {
@@ -97,25 +117,39 @@ struct HomeView: View {
                         NavigationLink { AlertSettingsView(isActive: !showingPaywall, prefs: model.alertPrefs) { showingPaywall = true } } label: { Label("Alerts", systemImage: "bell.badge") }
                         NavigationLink { TrustView() } label: { Label("Honest by design", systemImage: "checkmark.shield") }
                         if consent.privacyOptionsRequired {
-                            Button { Task { await consent.presentPrivacyOptions() } } label: {
+                            Button {
+                                showingPrivacyOptions = true
+                                Task {
+                                    await consent.presentPrivacyOptions()
+                                    showingPrivacyOptions = false
+                                }
+                            } label: {
                                 Label("Ad privacy options", systemImage: "hand.raised")
                             }
                         }
                     } label: { Image(systemName: "ellipsis.circle") }
+                    .simultaneousGesture(TapGesture().onEnded { review.cancel() })
                 }
             }
             .onAppear { model.tick(); model.isPro = pro.isPro }
             .onChange(of: pro.isPro) { _, newValue in model.isPro = newValue }
-            .onChange(of: model.requestReviewNow) { _, fire in
-                if fire { requestReview(); model.clearReviewRequest() }
+            .onChange(of: canReadRecap) { _, available in
+                if !available && showingRecap { model.recapReview.cancel() }
             }
-            .sheet(isPresented: $showingRecap) {
+            .sheet(isPresented: $showingRecap, onDismiss: recapDismissed) {
                 WeeklyRecapView(voltState: model.voltState,
                                 weeklyGreenShare: model.weeklyGreenShare,
                                 streak: model.streak.current,
-                                badges: model.unlockedAchievements.count)
+                                badges: model.unlockedAchievements.count) {
+                    if showingRecap { model.recapReview.cancel() }
+                    review.cancel()
+                }
+                .onAppear {
+                    if canReadRecap { model.recapReview.begin(afterInterstitial: recapFollowedAd) }
+                }
             }
             .sheet(isPresented: $showingPaywall) { PaywallView(store: pro) }
+            .reviewWhenIdle(review, isIdle: reviewIdle)
         }
         }
     }

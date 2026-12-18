@@ -1,14 +1,27 @@
 // apps/Voltsy/Sources/Ads/AdBanner.swift
-// Anchored adaptive AdMob banner wrapped for SwiftUI. Placed only on a secondary surface
-// (the weekly recap), never the mascot home, and only when AdGate permits.
+// Anchored adaptive AdMob banner for secondary screens. Home has no banner.
 import SwiftUI
 @preconcurrency import GoogleMobileAds
 
 struct AdBanner: UIViewRepresentable {
     let adUnitID: String
+    var onWillPresentScreen: (() -> Void)? = nil
+
+    @MainActor
+    final class Coordinator: NSObject, BannerViewDelegate {
+        var onWillPresentScreen: (() -> Void)?
+
+        func bannerViewWillPresentScreen(_ bannerView: BannerView) {
+            onWillPresentScreen?()
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> BannerView {
         let banner = BannerView()
+        context.coordinator.onWillPresentScreen = onWillPresentScreen
+        banner.delegate = context.coordinator
         banner.adUnitID = adUnitID
         banner.adSize = currentOrientationAnchoredAdaptiveBanner(width: UIScreen.main.bounds.width)
         banner.rootViewController = Self.rootViewController()
@@ -16,7 +29,9 @@ struct AdBanner: UIViewRepresentable {
         return banner
     }
 
-    func updateUIView(_ uiView: BannerView, context: Context) {}
+    func updateUIView(_ uiView: BannerView, context: Context) {
+        context.coordinator.onWillPresentScreen = onWillPresentScreen
+    }
 
     @MainActor
     private static func rootViewController() -> UIViewController? {

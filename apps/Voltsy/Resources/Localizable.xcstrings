@@ -593,6 +593,16 @@
         }
       }
     },
+    "Write a Review" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezension schreiben"
+          }
+        }
+      }
+    },
     "Your charge level over time — not battery capacity or health." : {
       "localizations" : {
         "de" : {

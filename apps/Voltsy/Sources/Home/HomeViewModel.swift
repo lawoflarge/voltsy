@@ -24,16 +24,17 @@ final class HomeViewModel {
     private var previousSample: BatterySample? = nil
     let alertPrefs = AlertPreferences()
     var isPro: Bool = false                            // set by the view from ProStore
-    private var lastAskedMilestone: Int? =
-        UserDefaults.standard.object(forKey: "voltsy.review.lastMilestone") as? Int
-    private(set) var requestReviewNow: Bool = false    // view observes + calls requestReview
+    private let hasPersistentStore: Bool
+    private(set) var hasReviewableRecap = false
+    var recapReview = ReviewPromptGate(eligibleFrom: ReviewPromptGate.legacyCooldownEnd(in: .standard))
     private let notifications = VoltNotifications()
     #if canImport(ActivityKit)
     private let liveActivity = ChargingActivityController()
     #endif
 
-    init(store: BatteryStore) {
-        self.store = store
+    init(store: BatteryStore?) {
+        hasPersistentStore = store != nil
+        self.store = store ?? BatteryStore.inMemoryFallback()
         self.monitor = BatteryMonitor { [weak self] sample in
             self?.ingest(sample)
         }
@@ -45,7 +46,7 @@ final class HomeViewModel {
     func requestNotificationPermission() async { await notifications.requestPermissionIfNeeded() }
 
     private func ingest(_ sample: BatterySample) {
-        try? store.append(sample)
+        let savedSample = (try? store.append(sample)) != nil
         let recent = (try? store.samples(since: Date().addingTimeInterval(-60 * 60 * 24 * 30))) ?? [sample]
         let score = CareScoreEngine.score(from: recent)
         let minutesFull = SessionEngine.minutesAtFull(from: recent)
@@ -72,7 +73,7 @@ final class HomeViewModel {
         // unlimited in practice. Free stays at the single advertised freeze.
         progress = StreakLedgerEngine.advance(progress, completedDays: completed,
                                               capacity: isPro ? 7 : 1, calendar: cal)
-        try? store.saveStreakProgress(progress)
+        let savedProgress = (try? store.saveStreakProgress(progress)) != nil
 
         // Display: finalized streak + provisional +1 if today is already healthy.
         let todaySamples = byDay[today] ?? []
@@ -96,6 +97,9 @@ final class HomeViewModel {
         let weekAgo = cal.date(byAdding: .day, value: -7, to: today)!
         weeklyGreenShare = GreenZoneEngine.weeklyGreenShare(
             samples: recent.filter { $0.timestamp >= weekAgo }, calendar: cal)
+        // A return visit needs real history. A failed fetch falls back to today's sample alone.
+        hasReviewableRecap = hasPersistentStore && savedSample && savedProgress && sample.isLevelKnown
+            && byDay.keys.contains { $0 >= weekAgo && $0 < today }
         notifications.scheduleEveningStreakReminder(streak: displayCurrent)
 
         #if canImport(ActivityKit)
@@ -113,15 +117,7 @@ final class HomeViewModel {
             notifications.fireImmediate(alert)
         }
         previousSample = sample
-
-        // F6 review prompt on a fresh positive streak milestone.
-        if ReviewPromptGate.shouldRequest(streak: displayCurrent, lastAskedMilestone: lastAskedMilestone) {
-            lastAskedMilestone = displayCurrent
-            UserDefaults.standard.set(displayCurrent, forKey: "voltsy.review.lastMilestone")
-            requestReviewNow = true
-        }
     }
 
     var storeForHistory: BatteryStore { store }
-    func clearReviewRequest() { requestReviewNow = false }
 }

@@ -3,6 +3,7 @@
 import SwiftUI
 import CrossPromotionUI
 import Monetization
+import StoreReviewSupport
 
 struct AlertSettingsView: View {
     @State private var promotions = AppPromotions.makeStore()
@@ -35,6 +36,14 @@ struct AlertSettingsView: View {
                 Section {
                     Button { onUpgrade() } label: {
                         Label("Customize thresholds with Pro", systemImage: "sparkles")
+                    }
+                }
+            }
+
+            if let url = writeReviewURL(appID: 6778094814) {
+                Section {
+                    Link(destination: url) {
+                        Label("Write a Review", systemImage: "square.and.pencil")
                     }
                 }
             }
