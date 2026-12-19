@@ -36,7 +36,7 @@ struct VoltsyWidget: Widget {
             VoltsyWidgetEntryView(entry: entry)
         }
         .configurationDisplayName("Volt")
-        .description("Your battery buddy at a glance.")
+        .description(Text("Your battery buddy at a glance.", tableName: "Charging"))
         .supportedFamilies([.systemSmall])
     }
 }

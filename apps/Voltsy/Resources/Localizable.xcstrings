@@ -91,12 +91,12 @@
         }
       }
     },
-    "Unlock Pro — %@ once" : {
+    "Unlock Pro for %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro freischalten – einmalig %@"
+            "value" : "Pro für %@ freischalten"
           }
         }
       }
@@ -121,24 +121,22 @@
         }
       }
     },
-    "~%lld:%02dm left" : {
-      "comment" : "Time-left label; e.g. ~1h 20m left",
+    "~%lldh %lldm left" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "~%1$lldh %2$02dm übrig"
+            "value" : "Noch ca. %lld Std. %lld Min."
           }
         }
       }
     },
     "Ad privacy options" : {
-      "comment" : "Settings menu entry that reopens the UMP consent form (GDPR withdrawal).",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Werbe-Einwilligung ändern"
+            "value" : "Datenschutz für Werbung"
           }
         }
       }
@@ -168,7 +166,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sanfte Erinnerungen nach bestem Bemühen — iOS kann im Hintergrund keinen Alarm bei einem exakten Ladestand garantieren. Sieh sie also als freundliche Hinweise, nicht als harten Stopp."
+            "value" : "iOS kann im Hintergrund keine Meldung bei einem genauen Ladestand garantieren. Die Hinweise erinnern dich ans Laden oder Abstecken."
           }
         }
       }
@@ -188,7 +186,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lade-Benachrichtigungen"
+            "value" : "Ladehinweise"
           }
         }
       }
@@ -238,7 +236,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schwellenwerte mit Pro anpassen"
+            "value" : "Mit Pro eigene Ladehinweise festlegen"
           }
         }
       }
@@ -248,7 +246,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verdiene Abzeichen, indem du Volt gesund hältst"
+            "value" : "Mit guter Akkupflege sammelst du Abzeichen"
           }
         }
       }
@@ -278,7 +276,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Komplett leerzuladen, um zu \"kalibrieren\", ist ein alter Mythos aus Zeiten älterer Akkutypen. Ich mag lieber kleine Zwischenladungen — tiefes Entladen strengt mich an."
+            "value" : "Du musst mich zum Kalibrieren nicht völlig entladen. Kleine Zwischenladungen sind für meinen Akku schonender."
           }
         }
       }
@@ -288,7 +286,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allgemeine Gewohnheiten zur Akku-Pflege — keine Diagnose deines konkreten Akkus."
+            "value" : "Diese Tipps gelten allgemein und sagen nichts über den Zustand deines Akkus aus."
           }
         }
       }
@@ -308,7 +306,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ich lerne deinen Akku gerade kennen… schau in einer Weile wieder vorbei."
+            "value" : "Ich lerne deinen Akku gerade kennen. Schau bald wieder vorbei."
           }
         }
       }
@@ -318,17 +316,17 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ich werde langsam müde… bald mal aufladen?"
+            "value" : "Ich werde langsam müde. Laden wir bald auf?"
           }
         }
       }
     },
-    "Go Pro — remove ads forever" : {
+    "Remove ads with Pro" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro holen – Werbung dauerhaft entfernen"
+            "value" : "Mit Pro dauerhaft werbefrei"
           }
         }
       }
@@ -338,7 +336,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Goldlöckchen"
+            "value" : "Goldrichtig"
           }
         }
       }
@@ -358,7 +356,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ehrlich gemacht"
+            "value" : "Was Volt messen kann"
           }
         }
       }
@@ -368,7 +366,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mir wird warm — nimm doch mal meine Hülle ab?"
+            "value" : "Mir wird warm. Nimmst du kurz meine Hülle ab?"
           }
         }
       }
@@ -378,7 +376,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ich bin schon eine Weile voll — du kannst mich abstecken."
+            "value" : "Ich bin schon eine Weile voll. Du kannst mich abstecken."
           }
         }
       }
@@ -388,7 +386,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halte Volt gesund, um eine Serie zu starten"
+            "value" : "Starte deine Serie mit guter Akkupflege"
           }
         }
       }
@@ -398,7 +396,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mich ungefähr zwischen 20 % und 80 % zu halten, ist schonender, als bis 100 % vollzuladen oder ganz leerzufahren. Optimiertes Laden (oder ein 80–90 %-Limit) übernimmt das für dich."
+            "value" : "Kurze Ladungen zwischen etwa 20 % und 80 % sind für meinen Akku schonender als häufiges Vollladen oder Entladen. Optimiertes Laden oder ein Ladelimit kann dabei helfen."
           }
         }
       }
@@ -428,7 +426,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lebe in der Mitte"
+            "value" : "Die Mitte tut mir gut"
           }
         }
       }
@@ -483,22 +481,22 @@
         }
       }
     },
-    "On-device estimate from your usage — not Apple's measured cycle count or capacity." : {
+    "Volt estimates battery care on your iPhone. The score is separate from battery capacity and cycle count." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schätzung auf dem Gerät anhand deiner Nutzung — nicht Apples gemessene Ladezyklen oder Kapazität."
+            "value" : "Volt schätzt deine Akkupflege direkt auf deinem iPhone. Der Wert sagt nichts über die Kapazität oder die Anzahl der Ladezyklen aus."
           }
         }
       }
     },
-    "Open Settings" : {
+    "Open Voltsy Settings" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einstellungen öffnen"
+            "value" : "Voltsy-Einstellungen öffnen"
           }
         }
       }
@@ -518,7 +516,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über Nacht laden \"überlädt\" mich nicht — moderne iPhones stoppen bei 100 %. Es summieren sich die Wärme und das stundenlange Verweilen bei 100 %, was Optimiertes Laden vermeidet."
+            "value" : "Dein iPhone stoppt das Laden bei 100 %. Optimiertes Laden kann die Zeit verkürzen, die mein Akku über Nacht voll geladen bleibt."
           }
         }
       }
@@ -538,7 +536,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ich raste im Stromsparmodus, damit es länger reicht."
+            "value" : "Im Stromsparmodus halte ich länger durch."
           }
         }
       }
@@ -548,7 +546,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ich werde knapp — lass uns ein Ladegerät finden!"
+            "value" : "Mir geht die Energie aus. Suchen wir ein Ladegerät?"
           }
         }
       }
@@ -568,7 +566,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akkus altern am schnellsten, wenn sie heiß sind. Lade mich nicht unter einem Kissen, im heißen Auto oder in der prallen Sonne — und nimm die Hülle ab, wenn mir warm wird."
+            "value" : "Bei Hitze altern Akkus schneller. Lade mich nicht unter einem Kissen, im heißen Auto oder in der prallen Sonne. Nimm die Hülle ab, wenn mir warm wird."
           }
         }
       }
@@ -593,12 +591,12 @@
         }
       }
     },
-    "Unlock full history with Pro" : {
+    "Unlock 90 days of history with Pro" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vollständigen Verlauf mit Pro freischalten"
+            "value" : "Mit Pro 90 Tage Ladeverlauf freischalten"
           }
         }
       }
@@ -628,67 +626,67 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Warum Volt nie eine \"Akkuzustand %\" anzeigt"
+            "value" : "Warum Volt keinen Batteriezustand in Prozent anzeigt"
           }
         }
       }
     },
-    "Apple keeps it private" : {
+    "What Volt can measure" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple hält es privat"
+            "value" : "Was Volt erfasst"
           }
         }
       }
     },
-    "iOS doesn't let any third-party app read your real battery health, cycle count, or capacity. Apps that show those numbers are guessing — and the guesses are often wrong." : {
+    "Volt estimates your charging habits on this iPhone. It cannot read Apple's battery health, maximum capacity or cycle count." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS erlaubt keiner Drittanbieter-App, deinen echten Akkuzustand, die Ladezyklen oder die Kapazität auszulesen. Apps, die solche Zahlen anzeigen, raten nur — und liegen oft daneben."
+            "value" : "Volt schätzt deine Ladegewohnheiten auf diesem iPhone. Batteriezustand, maximale Kapazität und Ladezyklen kann Volt nicht auslesen."
           }
         }
       }
     },
-    "Where the real number lives" : {
+    "Where to check battery health" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wo die echte Zahl steht"
+            "value" : "So prüfst du den Batteriezustand"
           }
         }
       }
     },
-    "Your true Battery Health is in Settings → Battery → Battery Health & Charging. That's the one to trust." : {
+    "Open Settings and tap Battery. On iPhone 15 and later, tap Battery Health for maximum capacity and cycle count. On iPhone 14 and earlier, tap Battery Health & Charging for maximum capacity." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deinen echten Akkuzustand findest du unter Einstellungen → Batterie → Batteriezustand & Laden. Dieser Zahl kannst du vertrauen."
+            "value" : "Öffne „Einstellungen“ und tippe auf „Batterie“. Ab dem iPhone 15 findest du unter „Batteriezustand“ die maximale Kapazität und die Anzahl der Ladezyklen. Beim iPhone 14 und älteren Modellen steht die maximale Kapazität unter „Batteriezustand & Ladevorgang“."
           }
         }
       }
     },
-    "Why my % can differ by a few points" : {
+    "Why the charge level can differ" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Warum mein % um ein paar Punkte abweichen kann"
+            "value" : "Warum der Ladestand abweichen kann"
           }
         }
       }
     },
-    "Since iOS 17, apps only read the level in ~5% steps, so I may show 80% while the status bar shows 78%. That's the OS rounding, not a bug." : {
+    "iOS can round the charge level it shares with apps. You might see 80% here while the status bar shows 78%." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seit iOS 17 lesen Apps den Ladestand nur in ~5 %-Schritten, daher zeige ich vielleicht 80 %, während die Statusleiste 78 % anzeigt. Das ist die Rundung des Systems, kein Fehler."
+            "value" : "iOS kann den Ladestand für Apps runden. Dann siehst du hier zum Beispiel 80 %, obwohl oben in der Statusleiste 78 % steht."
           }
         }
       }
@@ -708,7 +706,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ich gebe ehrliche Schätzungen direkt auf dem Gerät und sanfte Pflege-Tipps — und sage dir, wenn ich unsicher bin, statt eine Zahl zu erfinden."
+            "value" : "Ich schätze deine Akkupflege direkt auf deinem iPhone und gebe dir Tipps. Wenn mir Daten fehlen, sage ich dir das."
           }
         }
       }
@@ -728,28 +726,27 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Ladestand im Zeitverlauf — nicht Akkukapazität oder -zustand."
+            "value" : "Hier siehst du, wie sich dein Ladestand im Lauf der Zeit verändert. Die Kurve zeigt weder die Kapazität noch den Zustand deines Akkus."
           }
         }
       }
     },
-    "You kept me healthy %lld%% of the week!" : {
-      "comment" : "Weekly recap headline; %lld is a percentage",
+    "Daily average of %lld%% in range" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast mich %lld %% der Woche gesund gehalten!"
+            "value" : "Im Tagesschnitt %lld %% im Zielbereich"
           }
         }
       }
     },
-    "day streak" : {
+    "day in a row" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tage-Serie"
+            "value" : "Tag in Folge"
           }
         }
       }
@@ -775,12 +772,291 @@
       }
     },
     "%lld-day care streak" : {
-      "comment" : "Streak row; %lld is number of days",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld-Tage-Pflegeserie"
+            "value" : "Tag %lld deiner Pflegeserie"
+          }
+        }
+      }
+    },
+    "Energetic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voller Energie"
+          }
+        }
+      }
+    },
+    "Content" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zufrieden"
+          }
+        }
+      }
+    },
+    "Tired" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müde"
+          }
+        }
+      }
+    },
+    "Critical" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast leer"
+          }
+        }
+      }
+    },
+    "Charging" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lädt"
+          }
+        }
+      }
+    },
+    "Overcharged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schon lange voll"
+          }
+        }
+      }
+    },
+    "Overheating" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu warm"
+          }
+        }
+      }
+    },
+    "Zen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Stromsparmodus"
+          }
+        }
+      }
+    },
+    "days in a row" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tage in Folge"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeit"
+          }
+        }
+      }
+    },
+    "Charge" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladestand"
+          }
+        }
+      }
+    },
+    "Unplug nudge at %lld%%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladekabel abziehen bei %lld %%"
+          }
+        }
+      }
+    },
+    "Low alert at %lld%%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akkuwarnung bei %lld %%"
+          }
+        }
+      }
+    },
+    "Keep Volt happy forever" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mach Volt dauerhaft glücklich"
+          }
+        }
+      }
+    },
+    "Pay once. Never see an ad again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmal zahlen. Dauerhaft werbefrei."
+          }
+        }
+      }
+    },
+    "Zero ads, forever" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Werbung mehr"
+          }
+        }
+      }
+    },
+    "90 days of charge history" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90 Tage Ladeverlauf"
+          }
+        }
+      }
+    },
+    "Unlimited Power Nap streak freezes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbegrenzte Pausen für deine Serie"
+          }
+        }
+      }
+    },
+    "Custom charge alert thresholds" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Schwellen für Ladehinweise"
+          }
+        }
+      }
+    },
+    "One-time purchase, no subscription. Pro is tied to your Apple ID and restores on every device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmalkauf ohne Abo. Mit demselben Apple Account kannst du Pro auf deinen Geräten wiederherstellen."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Keep our %lld-day streak going. Check in with Volt today! 🔥" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setz deine Serie nach Tag %lld fort. Schau kurz bei Volt vorbei! 🔥"
+          }
+        }
+      }
+    },
+    "Phew, I'm getting toasty. Give me a breather? 🥵" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puh, mir wird warm. Gönnst du mir eine kurze Pause? 🥵"
+          }
+        }
+      }
+    },
+    "I'm fading… %lld%% and dropping. Got a charger? 🔌" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur noch %lld %% Akku. Hast du ein Ladekabel in der Nähe? 🔌"
+          }
+        }
+      }
+    },
+    "I'm at %lld%%. Time to unplug? ✨" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bin bei %lld %%. Zeit zum Abstecken? ✨"
+          }
+        }
+      }
+    },
+    "Volt averages each day’s share of readings between 20% and 80% charge. Days without readings are skipped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro Tag zählt der Anteil der Messungen zwischen 20 % und 80 % Ladestand. Tage ohne Messwerte entfallen."
+          }
+        }
+      }
+    },
+    "Waiting for your first battery reading." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich warte noch auf die erste Messung."
+          }
+        }
+      }
+    },
+    "Keep your streak going. Check in with Volt today! 🔥" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleib dran! Schau heute bei Volt vorbei und setze deine Serie fort. 🔥"
           }
         }
       }

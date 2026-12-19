@@ -1,0 +1,76 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Your battery buddy at a glance." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Akku-Buddy auf einen Blick."
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld %%"
+          }
+        }
+      }
+    },
+    "Charging to 80%…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lädt bis 80 %…"
+          }
+        }
+      }
+    },
+    "Charging to full…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lädt bis 100 %…"
+          }
+        }
+      }
+    },
+    "≈%lld min to 80%%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch ca. %lld Min. bis 80 %%"
+          }
+        }
+      }
+    },
+    "≈%lld min to full" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voll in ca. %lld Min."
+          }
+        }
+      }
+    },
+    "Full. You can unplug 💚" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voll. Du kannst mich abstecken 💚"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

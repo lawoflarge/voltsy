@@ -1,6 +1,5 @@
 // Sources/BatteryEngines/GreenZoneEngine.swift
-// "Keep it 20–80%" challenge (spec §194): the share of a day spent in the healthy band,
-// and a weekly average for the recap card. Pure, sample-based.
+// The daily ring and weekly recap measure recorded charge levels.
 import Foundation
 import VoltsyCore
 
@@ -12,17 +11,22 @@ public enum GreenZoneEngine {
     public static func greenShare(daySamples: [BatterySample]) -> Double {
         let known = daySamples.filter { $0.isLevelKnown }
         guard !known.isEmpty else { return 0 }
-        let inZone = known.filter { $0.level >= lower && $0.level <= upper }.count
+        // UIDevice reports Float levels. Widening 80% to Double puts it just above 0.8.
+        let range = Float(lower)...Float(upper)
+        let inZone = known.filter { range.contains(Float($0.level)) }.count
         return Double(inZone) / Double(known.count)
     }
 
-    /// Average green share across days that have data ("kept me healthy X% this week").
+    /// Each local date with readings carries equal weight. No readings and 0% are distinct.
     public static func weeklyGreenShare(samples: [BatterySample],
-                                        calendar: Calendar = .current) -> Double {
-        let byDay = Dictionary(grouping: samples.filter { $0.isLevelKnown }) {
-            calendar.startOfDay(for: $0.timestamp)
+                                        through now: Date, calendar: Calendar = .current) -> Double? {
+        guard let first = calendar.date(byAdding: .day, value: -6, to: now) else { return nil }
+        let start = calendar.startOfDay(for: first)
+        let recent = samples.filter {
+            $0.isLevelKnown && start <= $0.timestamp && $0.timestamp <= now
         }
-        guard !byDay.isEmpty else { return 0 }
+        guard !recent.isEmpty else { return nil }
+        let byDay = Dictionary(grouping: recent) { calendar.startOfDay(for: $0.timestamp) }
         let shares = byDay.values.map { greenShare(daySamples: $0) }
         return shares.reduce(0, +) / Double(shares.count)
     }

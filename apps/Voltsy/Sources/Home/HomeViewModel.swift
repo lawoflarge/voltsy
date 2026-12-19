@@ -19,7 +19,7 @@ final class HomeViewModel {
         StreakState(current: 0, longest: 0, tokensRemaining: 1, frozeMostRecentDay: false)
     private(set) var greenShareToday: Double = 0
     private(set) var unlockedAchievements: Set<Achievement> = []
-    private(set) var weeklyGreenShare: Double = 0
+    private(set) var weeklyGreenShare: Double?
     private(set) var caption: String = ""
     private(set) var minutesLeft: Int? = nil          // discharge ETA (F5), nil when ungated
     private var alertTracker = ChargeAlertTracker()
@@ -99,7 +99,8 @@ final class HomeViewModel {
     private func updateProgress(_ sample: BatterySample, recent: [BatterySample]) {
         // Finalize completed days (strictly before today, with data) into the persisted ledger.
         let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
+        let now = Date()
+        let today = cal.startOfDay(for: now)
         var progress = store.loadStreakProgress()
         let lastFinal = progress.lastFinalizedDay
         let byDay = Dictionary(grouping: recent.filter { $0.isLevelKnown }) {
@@ -134,10 +135,9 @@ final class HomeViewModel {
         }
         unlockedAchievements = badges
 
-        // Weekly recap (last 7 days) + daily evening streak nudge.
+        weeklyGreenShare = GreenZoneEngine.weeklyGreenShare(samples: recent, through: now, calendar: cal)
+        // Review eligibility still checks the preceding seven completed dates.
         let weekAgo = cal.date(byAdding: .day, value: -7, to: today)!
-        weeklyGreenShare = GreenZoneEngine.weeklyGreenShare(
-            samples: recent.filter { $0.timestamp >= weekAgo }, calendar: cal)
         // A return visit needs real history. A failed fetch falls back to today's sample alone.
         hasReviewableRecap = hasPersistentStore && lastSampleSaved && savedProgress && sample.isLevelKnown
             && byDay.keys.contains { $0 >= weekAgo && $0 < today }

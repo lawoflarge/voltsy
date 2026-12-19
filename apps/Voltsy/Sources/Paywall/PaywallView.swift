@@ -26,9 +26,9 @@ struct PaywallView: View {
     // Every line here must map to code that actually gates on `isPro`. Cosmetics/skins and
     // "deluxe widgets" were advertised without any implementation behind them and are gone;
     // the custom alert thresholds are a real Pro gate that was never named.
-    private let perks: [(String, String)] = [
+    private let perks: [(String, LocalizedStringKey)] = [
         ("bolt.slash.fill", "Zero ads, forever"),
-        ("clock.arrow.circlepath", "Full battery history & insights"),
+        ("clock.arrow.circlepath", "90 days of charge history"),
         ("snowflake", "Unlimited Power Nap streak freezes"),
         ("bell.badge", "Custom charge alert thresholds"),
     ]
@@ -47,7 +47,7 @@ struct PaywallView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(perks, id: \.1) { perk in
+                    ForEach(perks, id: \.0) { perk in
                         HStack(spacing: 12) {
                             Image(systemName: perk.0).font(.headline)
                                 .foregroundStyle(.green).frame(width: 26)
@@ -68,7 +68,7 @@ struct PaywallView: View {
                         Button {
                             Task { await store.purchase(offer, ifPresented: { visible }) }
                         } label: {
-                            Text("Unlock Pro — \(store.displayPrice) once")
+                            Text("Unlock Pro for \(store.displayPrice)")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity).padding(.vertical, 14)
                         }
@@ -93,6 +93,7 @@ struct PaywallView: View {
         }
         .overlay(alignment: .topTrailing) {
             Button { dismiss() } label: { Image(systemName: "xmark.circle.fill") }
+                .accessibilityLabel("Close")
                 .font(.title2).foregroundStyle(.secondary).padding()
         }
         .onAppear { visible = true }

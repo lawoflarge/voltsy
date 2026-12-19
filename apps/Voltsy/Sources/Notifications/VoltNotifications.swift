@@ -22,7 +22,7 @@ final class VoltNotifications {
         center.removePendingNotificationRequests(withIdentifiers: [streakID])
         guard streak > 0 else { return }
         let content = UNMutableNotificationContent()
-        content.body = "Don't let our \(streak)-day streak fizzle — spend a moment with Volt today! 🔥"
+        content.body = String(localized: "Keep your streak going. Check in with Volt today! 🔥")
         content.sound = .default
         var comps = DateComponents()
         comps.hour = 20

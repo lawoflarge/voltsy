@@ -20,22 +20,36 @@ struct VoltsyApp: App {
     @State private var gate = AdGate()
     @State private var interstitial = InterstitialAdManager()
 
+    private var home: some View {
+        HomeView(model: model, launchPromptsFinished: launchPromptsFinished)
+            .environment(proStore)
+            .environment(consent)
+            .environment(gate)
+            .environment(interstitial)
+    }
+
+    private var isCapturing: Bool {
+        #if DEBUG
+        ScreenshotMode.requested != nil
+        #else
+        false
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
             if let captureScreen = ScreenshotMode.requested {
-                // App Store screenshot capture mode (scripts/glowup/capture.mjs):
-                // render a deterministic marketing screen, no permission prompts, no ads.
                 ScreenshotHost(screen: captureScreen)
             } else {
-                HomeView(model: model, launchPromptsFinished: launchPromptsFinished)
-                    .environment(proStore)
-                    .environment(consent)
-                    .environment(gate)
-                    .environment(interstitial)
+                home
             }
+            #else
+            home
+            #endif
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
-            guard ScreenshotMode.requested == nil, phase == .active else { return }
+            guard !isCapturing, phase == .active else { return }
             if !countedLaunch {
                 countedLaunch = true
                 AdGate.bumpSession()
@@ -50,7 +64,7 @@ struct VoltsyApp: App {
     // Let the first StoreKit result arrive before asking for ad permissions. System
     // prompts must be sequenced in the foreground to avoid dropping the ATT sheet.
     private func scheduleLaunchPrompts() {
-        guard ScreenshotMode.requested == nil, scenePhase == .active, !promptsInFlight,
+        guard !isCapturing, scenePhase == .active, !promptsInFlight,
               proStore.access != .unresolved,
               !launchPromptsFinished || (proStore.access == .free && !consent.canShowAds) else { return }
         promptsInFlight = true

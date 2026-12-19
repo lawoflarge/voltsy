@@ -59,9 +59,9 @@ struct HomeView: View {
                 }
                 .frame(height: 240)
 
-                Text(model.voltState.mood.rawValue.capitalized).font(.title2.bold())
+                Text(LocalizedStringKey(model.voltState.mood.rawValue.capitalized)).font(.title2.bold())
 
-                Text(model.caption)
+                Text(LocalizedStringKey(model.caption))
                     .font(.subheadline).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center).padding(.horizontal)
 
@@ -96,7 +96,7 @@ struct HomeView: View {
 
                 if pro.access == .free {
                     Button { showingPaywall = true } label: {
-                        Label("Go Pro — remove ads forever", systemImage: "sparkles")
+                        Label("Remove ads with Pro", systemImage: "sparkles")
                             .font(.subheadline.weight(.semibold))
                     }
                     .buttonStyle(.borderedProminent)
@@ -105,7 +105,7 @@ struct HomeView: View {
                         .buttonStyle(.bordered)
                 }
 
-                Text("On-device estimate from your usage — not Apple's measured cycle count or capacity.")
+                Text("Volt estimates battery care on your iPhone. The score is separate from battery capacity and cycle count.")
                     .font(.caption).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center).padding(.horizontal)
             }
@@ -117,9 +117,19 @@ struct HomeView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         NavigationLink { CareTipsView() } label: { Label("Care Tips", systemImage: "lightbulb") }
-                        NavigationLink { ChargeHistoryView(store: model.storeForHistory) } label: { Label("Charge History", systemImage: "chart.xyaxis.line") }
+                        NavigationLink {
+                            ChargeHistoryView(store: model.storeForHistory) {
+                                review.cancel()
+                                showingPaywall = true
+                            }
+                        } label: { Label("Charge History", systemImage: "chart.xyaxis.line") }
                         NavigationLink { AlertSettingsView(isActive: !showingPaywall, prefs: model.alertPrefs) { showingPaywall = true } } label: { Label("Alerts", systemImage: "bell.badge") }
                         NavigationLink { TrustView() } label: { Label("Honest by design", systemImage: "checkmark.shield") }
+                        if let url = URL(string: "https://voltsy.vercel.app/privacy.html") {
+                            Link(destination: url) {
+                                Label(String(localized: "Privacy Policy", table: "CrossPromotion"), systemImage: "lock.shield")
+                            }
+                        }
                         if consent.privacyOptionsRequired {
                             Button {
                                 showingPrivacyOptions = true
@@ -226,7 +236,7 @@ struct HomeView: View {
         }
     }
 
-    private func badgeName(_ a: Achievement) -> String {
+    private func badgeName(_ a: Achievement) -> LocalizedStringKey {
         switch a {
         case .goldilocks: "Goldilocks"
         case .coolCustomer: "Cool"

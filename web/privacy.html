@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voltsy Privacy Policy</title>
 <style>
-  :root { --green:#33CC66; --ink:#0e1a13; --muted:#5b6b61; --bg:#f6fbf7; }
+  :root { --green:#126838; --ink:#0e1a13; --muted:#5b6b61; --bg:#f6fbf7; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
          color:var(--ink); background:var(--bg); line-height:1.65; }
   .wrap { max-width:680px; margin:0 auto; padding:44px 20px 64px; }
@@ -43,41 +43,72 @@
   <div class="wrap">
     <a class="home" href="/">← Voltsy</a>
     <h1>Privacy Policy</h1>
-    <p class="upd">Last updated December 17, 2026</p>
+    <p class="upd">Last updated December 19, 2026</p>
 
-    <p>Voltsy ("the app") is a battery-care companion for iPhone. We designed it to keep your data on your device.</p>
+    <p>You can use Voltsy without an account. Voltsy keeps your battery history on your iPhone.
+    We do not upload that history or share it with our advertising or recommendation services.</p>
 
-    <h2>What Voltsy stores</h2>
-    <p><strong>Battery readings on your device.</strong> Voltsy records approximate charge level,
-    charge/unplugged/full state, Low Power Mode, and the system thermal level over time to power Volt's
-    reactions, your care score, streak, and history. This data is stored <strong>only on your device</strong>
-    (and, for the widget and Live Activity, in a private app-group container on your device). We do not upload
-    it to any server. Voltsy has no account. Optional app recommendations use the separate service described below.</p>
+    <h2>What Voltsy saves on your iPhone</h2>
+    <p>Voltsy records the time, approximate charge level, charging state, Low Power Mode and system
+    thermal state when readings are available. These power Volt’s reactions, your care score, charge
+    history, badges, streak and weekly recap. Voltsy does not read Apple’s measured battery health,
+    cycle count, capacity or temperature in degrees.</p>
+    <p>The app also saves your streak progress, alert thresholds, launch counts and timing information
+    to limit how often ads and review requests appear.</p>
 
-    <h2>What Voltsy cannot see</h2>
-    <p>Voltsy uses only Apple's public battery APIs. It <strong>cannot</strong> read Apple's official battery
-    health percentage, cycle count, capacity, voltage, temperature in degrees, or any private hardware data.
-    Every health/care figure shown is an on-device estimate.</p>
+    <h2>Widgets, Live Activities and notifications</h2>
+    <p>Voltsy shares Volt’s latest state with its widget through local storage on your device.
+    A charging Live Activity can show the charge level and an estimated time to target on the Lock
+    Screen and on supported devices in the Dynamic Island.</p>
+    <p>With permission, Voltsy can send local charge and heat alerts and an evening streak reminder.
+    You can turn these off in Settings → Notifications → Voltsy. You can also remove the widget
+    and manage Live Activities in Settings → Apps → Voltsy where available.</p>
 
-    <h2>Advertising (free version only)</h2>
-    <p>The free version shows ads via Google AdMob. To do this, the Google Mobile Ads SDK may access
-    advertising identifiers and device information to serve and measure ads. Depending on your region, you
-    will be asked for consent (GDPR) and, on iOS, for App Tracking Transparency permission; you can decline
-    and still use the app with non-personalized ads.</p>
+    <h2>Advertising and your choices</h2>
+    <p>The free app can show Google AdMob banners in Care Tips, Charge History and Weekly Recap.
+    A full-screen ad may appear when you open the recap. Voltsy checks for free access and whether
+    Google’s consent system permits ad requests before requesting ads.</p>
+    <p>Google’s advertising and consent software may process your IP address and approximate location
+    inferred from it, device identifiers, ads shown, interactions such as taps and video views,
+    crash reports, performance data and other diagnostics. Google uses this information to serve
+    and measure ads, prevent abuse and improve its services. Depending on your choices, device
+    identifiers and interactions may be used for personalized advertising.</p>
     <ul>
-      <li>AdMob: <a href="https://support.google.com/admob/answer/6128543">how Google uses data</a></li>
+      <li><strong>Tracking.</strong> You can decline Apple’s tracking request and keep using Voltsy.
+      Change your choice in Settings → Privacy &amp; Security → Tracking.</li>
+      <li><strong>Ad consent.</strong> Google may show a separate consent form. When available, open
+      the top-right menu in Voltsy and choose <strong>Ad privacy options</strong> to review or withdraw
+      consent. You may still see ads after declining tracking.</li>
     </ul>
-    <p><strong>Voltsy Pro removes Google AdMob ads.</strong> Pro users see no AdMob tracking/consent prompts. Recommendations for our other apps remain available as described below.</p>
+    <p>See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner apps</a>
+    and <a href="https://policies.google.com/technologies/retention">how long Google keeps data</a>.</p>
 
-<h2 id="recommendations">Recommendations for our other apps</h2>
-<p>In the Alerts settings, the app can fetch up to three recommendations for our other apps. The choices depend on the app you are using, App Store availability and iOS compatibility, not on your personal data or activity inside the app. App icons load from Apple’s image servers. Opening a recommendation takes you to the App Store with a campaign label identifying the source app and placement, never a person.</p>
-<p>We count qualified views and successful opens in aggregate. Our service stores daily counts with the source app, recommended app, placement, configuration revision and optional presentation variant. It does not store an account, advertising identifier, device identifier, persistent visitor identifier or personal profile, and it does not receive the app’s private content. These counts cannot tell us who installed an app.</p>
-<p>The recommendation service is hosted by Supabase. Network requests necessarily expose an IP address to the hosting provider for delivery and security; our aggregate counter does not store it. See <a href="https://supabase.com/privacy" rel="noopener noreferrer" target="_blank">Supabase’s privacy policy</a>. Apple processes icon requests and App Store visits under <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer" target="_blank">Apple’s privacy policy</a>.</p>
+    <h2>Voltsy Pro and purchases</h2>
+    <p>Voltsy Pro is an optional one-time purchase that removes AdMob ads. Apple handles payment.
+    Voltsy uses Apple’s StoreKit on your device to check the product and transaction IDs, verification
+    and revocation status when granting or restoring access. We do not receive your payment details.
+    See <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store &amp; Privacy</a>.</p>
 
+    <h2 id="recommendations">Recommendations for our other apps</h2>
+    <p>In both free and Pro versions, Alerts can show up to three recommendations. Selection depends
+    on the source app, App Store availability and iOS compatibility. Icons load from Apple. A link
+    to the App Store includes a campaign label for the source app and placement.</p>
+    <p>We count qualifying views and successful link opens. We keep daily totals by source app,
+    recommended app, placement, configuration revision and optional presentation variant. The counter
+    stores no individual events, IP addresses, user or device identifiers, or personal profiles.
+    We cannot identify an individual installation from these totals.</p>
+    <p>Our hosting provider, Supabase, receives your IP address when handling requests. See
+    <a href="https://supabase.com/privacy">Supabase’s privacy policy</a> and
+    <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
 
-    <h2>Purchases</h2>
-    <p>Voltsy Pro is a one-time purchase processed by Apple. We do not receive your payment details; Apple
-    handles the transaction and tells the app only whether you own Pro.</p>
+    <h2>Keeping and deleting your data</h2>
+    <p>Charge History shows seven days in the free app and 90 days with Pro. Older readings can
+    remain on your device. To remove Voltsy’s local data, choose <strong>Delete App</strong>
+    in iPhone Storage. Offloading the app keeps its data. If you use
+    <a href="https://support.apple.com/en-us/108770">iCloud Backup</a>, your backups may include app data.</p>
+    <p>Deleting Voltsy does not erase existing backups, Apple purchase records or data already processed
+    by other providers. Use the provider links on this page to review their controls. You can also
+    contact us below with privacy questions or requests to access or delete your data.</p>
 
     <h2>Children</h2>
     <p>Voltsy is not directed at children under 13.</p>

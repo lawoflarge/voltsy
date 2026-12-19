@@ -26,7 +26,7 @@ struct VoltChargingLiveActivity: Widget {
             } compactLeading: {
                 Image(systemName: "bolt.fill").foregroundStyle(.yellow)
             } compactTrailing: {
-                Text("\(context.state.percent)%").monospacedDigit()
+                Text("\(context.state.percent)%", tableName: "Charging").monospacedDigit()
             } minimal: {
                 Image(systemName: "bolt.fill").foregroundStyle(.yellow)
             }

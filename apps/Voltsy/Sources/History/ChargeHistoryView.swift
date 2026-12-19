@@ -10,6 +10,7 @@ import Monetization
 
 struct ChargeHistoryView: View {
     let store: BatteryStore
+    let onUpgrade: () -> Void
     @Environment(ProStore.self) private var pro
     @Environment(ConsentManager.self) private var consent
     @State private var points: [ChargePoint] = []
@@ -34,15 +35,19 @@ struct ChargeHistoryView: View {
                     .frame(height: 220)
                 }
             } header: {
-                Text(pro.isPro ? "Last 90 days" : "Last 7 days")
+                if pro.isPro { Text("Last 90 days") } else { Text("Last 7 days") }
             } footer: {
                 Text("Your charge level over time — not battery capacity or health.")
             }
 
             if pro.access == .free {
                 Section {
-                    Label("Unlock full history with Pro", systemImage: "sparkles")
-                        .font(.subheadline.weight(.semibold))
+                    Button(action: onUpgrade) {
+                        Label("Unlock 90 days of history with Pro", systemImage: "sparkles")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .disabled(pro.purchaseInFlight)
                 }
             }
 
