@@ -9,6 +9,19 @@ import Monetization
 struct PaywallView: View {
     let store: ProStore
     @Environment(\.dismiss) private var dismiss
+    @State private var visible = false
+
+    private var status: LocalizedStringKey? {
+        switch store.checkout {
+        case .idle: nil
+        case .pending: "Waiting for purchase approval."
+        case .awaitingAccess: "Your purchase is being confirmed. You can try restoring it."
+        case .unverified: "Apple couldn’t verify this purchase. Try restoring it."
+        case .purchaseFailed: "Purchase interrupted. Restore Purchases to check your access."
+        case .restoreFailed: "Couldn’t restore purchases. Check your connection and try again."
+        case .nothingToRestore: "No Pro purchase was found for this Apple Account."
+        }
+    }
 
     // Every line here must map to code that actually gates on `isPro`. Cosmetics/skins and
     // "deluxe widgets" were advertised without any implementation behind them and are gone;
@@ -46,25 +59,31 @@ struct PaywallView: View {
                 .padding().frame(maxWidth: .infinity)
                 .background(.quaternary, in: RoundedRectangle(cornerRadius: 18))
 
-                Button {
-                    Task { await store.purchase(); if store.isPro { dismiss() } }
-                } label: {
-                    HStack {
-                        if store.purchaseInFlight { ProgressView().tint(.white) }
-                        Text(store.purchaseInFlight ? "Processing…"
-                             : store.displayPrice.isEmpty ? "Unlock Voltsy Pro"
-                             : "Unlock Pro — \(store.displayPrice) once")
-                            .font(.headline)
+                if store.purchaseInFlight {
+                    ProgressView("Checking with the App Store…")
+                } else if store.access == .free {
+                    if store.loadingPrice {
+                        ProgressView("Loading price…")
+                    } else if let offer = store.product {
+                        Button {
+                            Task { await store.purchase(offer, ifPresented: { visible }) }
+                        } label: {
+                            Text("Unlock Pro — \(store.displayPrice) once")
+                                .font(.headline)
+                                .frame(maxWidth: .infinity).padding(.vertical, 14)
+                        }
+                        .buttonStyle(.borderedProminent)
+                    } else {
+                        Button("Retry loading price") { Task { await store.loadPrice() } }
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 14)
                 }
-                .buttonStyle(.borderedProminent)
-                .disabled(store.purchaseInFlight || store.product == nil)
 
-                Button("Restore Purchases") {
-                    Task { await store.restore(); if store.isPro { dismiss() } }
+                if let status, !store.purchaseInFlight {
+                    Text(status).font(.subheadline).multilineTextAlignment(.center)
                 }
-                .font(.subheadline.weight(.semibold))
+                Button("Restore Purchases") { Task { await store.restore() } }
+                    .font(.subheadline.weight(.semibold))
+                    .disabled(store.purchaseInFlight)
 
                 Text("One-time purchase, no subscription. Pro is tied to your Apple ID and restores on every device.")
                     .font(.caption2).foregroundStyle(.secondary)
@@ -76,6 +95,11 @@ struct PaywallView: View {
             Button { dismiss() } label: { Image(systemName: "xmark.circle.fill") }
                 .font(.title2).foregroundStyle(.secondary).padding()
         }
-        .task { if store.product == nil { await store.refresh() } }
+        .onAppear { visible = true }
+        .onDisappear { visible = false }
+        .onChange(of: store.isPro, initial: true) { _, unlocked in
+            if unlocked { dismiss() }
+        }
+        .task { await store.loadPrice() }
     }
 }

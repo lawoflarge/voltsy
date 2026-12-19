@@ -1,6 +1,126 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Check Pro access" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro-Zugang prüfen"
+          }
+        }
+      }
+    },
+    "Waiting for purchase approval." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kauf wartet auf Genehmigung."
+          }
+        }
+      }
+    },
+    "Your purchase is being confirmed. You can try restoring it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Kauf wird bestätigt. Du kannst versuchen, ihn wiederherzustellen."
+          }
+        }
+      }
+    },
+    "Apple couldn’t verify this purchase. Try restoring it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple konnte diesen Kauf nicht bestätigen. Versuche, ihn wiederherzustellen."
+          }
+        }
+      }
+    },
+    "Purchase interrupted. Restore Purchases to check your access." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kauf wurde unterbrochen. Stelle deine Käufe wieder her, um deinen Zugang zu prüfen."
+          }
+        }
+      }
+    },
+    "Couldn’t restore purchases. Check your connection and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käufe konnten nicht wiederhergestellt werden. Prüfe deine Verbindung und versuche es erneut."
+          }
+        }
+      }
+    },
+    "No Pro purchase was found for this Apple Account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diesen Apple Account wurde kein Pro-Kauf gefunden."
+          }
+        }
+      }
+    },
+    "Checking with the App Store…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der App Store wird abgefragt…"
+          }
+        }
+      }
+    },
+    "Loading price…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preis wird geladen…"
+          }
+        }
+      }
+    },
+    "Unlock Pro — %@ once" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro freischalten – einmalig %@"
+          }
+        }
+      }
+    },
+    "Retry loading price" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preis erneut laden"
+          }
+        }
+      }
+    },
+    "Restore Purchases" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käufe wiederherstellen"
+          }
+        }
+      }
+    },
     "~%lld:%02dm left" : {
       "comment" : "Time-left label; e.g. ~1h 20m left",
       "localizations" : {

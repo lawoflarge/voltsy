@@ -4,6 +4,32 @@
 // per P1). Pure — unit-tested. Copy is shared with VoltNotificationEngine.crossingBody.
 import VoltsyCore
 
+/// Keep the last evaluated reading during a short entitlement check. A first
+/// known sample is a baseline even if the Pro thresholds have not arrived yet.
+public struct ChargeAlertTracker: Sendable {
+    private var previous: BatterySample?
+    private var previousThermal: ThermalLevel?
+
+    public init() {}
+
+    public mutating func update(_ sample: BatterySample,
+                                thresholds: (high: Double, low: Double)?) -> VoltMessage? {
+        // Heat has no Pro threshold. Track it independently so a temporary
+        // delay in charging alerts cannot swallow or replay a thermal crossing.
+        let heat = ChargeAlertEngine.heatAlert(previous: previousThermal, current: sample)
+        previousThermal = sample.thermal
+        guard sample.isLevelKnown else { return heat }
+        guard let previous else {
+            self.previous = sample
+            return heat
+        }
+        guard let thresholds else { return heat }
+        self.previous = sample
+        return heat ?? ChargeAlertEngine.levelAlert(previous: previous, current: sample,
+                                                    highThreshold: thresholds.high, lowThreshold: thresholds.low)
+    }
+}
+
 public enum ChargeAlertEngine {
     /// The one-shot alert warranted by the transition from `previous` to `current`, or nil.
     /// Fires only on the crossing edge. A nil `previous` (cold start) never fires, so launch
@@ -11,14 +37,21 @@ public enum ChargeAlertEngine {
     public static func alert(previous: BatterySample?, current: BatterySample,
                              highThreshold: Double = 0.80,
                              lowThreshold: Double = 0.15) -> VoltMessage? {
-        guard current.isLevelKnown else { return nil }
         guard let previous else { return nil }
+        return heatAlert(previous: previous.thermal, current: current)
+            ?? levelAlert(previous: previous, current: current,
+                          highThreshold: highThreshold, lowThreshold: lowThreshold)
+    }
 
-        // Overheating: crossed up into serious thermal.
-        if current.thermal >= .serious, previous.thermal < .serious {
-            return VoltMessage(kind: .overheating,
-                               body: VoltNotificationEngine.crossingBody(kind: .overheating, pct: current.percent))
-        }
+    fileprivate static func heatAlert(previous: ThermalLevel?, current: BatterySample) -> VoltMessage? {
+        guard let previous, current.thermal >= .serious, previous < .serious else { return nil }
+        return VoltMessage(kind: .overheating,
+                           body: VoltNotificationEngine.crossingBody(kind: .overheating, pct: current.percent))
+    }
+
+    fileprivate static func levelAlert(previous: BatterySample, current: BatterySample,
+                                       highThreshold: Double, lowThreshold: Double) -> VoltMessage? {
+        guard current.isLevelKnown else { return nil }
         // Compare at UIDevice.batteryLevel precision. Widening 0.90f to Double
         // otherwise leaves it just below a 90% preference.
         func isHigh(_ sample: BatterySample) -> Bool {

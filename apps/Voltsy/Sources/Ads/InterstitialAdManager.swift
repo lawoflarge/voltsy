@@ -18,7 +18,7 @@ final class InterstitialAdManager: NSObject, FullScreenContentDelegate {
     static let releaseUnit = "ca-app-pub-6563643868702361/9475538486"
     private var ad: InterstitialAd?
     private var onDismiss: (() -> Void)?
-    var isReady: Bool { ad != nil }
+    var isPresenting: Bool { onDismiss != nil }
     private var unitID: String {
         #if DEBUG
         return Self.testUnit
@@ -26,16 +26,31 @@ final class InterstitialAdManager: NSObject, FullScreenContentDelegate {
         return Self.releaseUnit
         #endif
     }
-    func preload() {
-        guard ad == nil else { return }
-        Task { let loaded = try? await InterstitialAd.load(with: unitID, request: Request())
-            self.ad = loaded; loaded?.fullScreenContentDelegate = self }
+    func preload(eligible: () -> Bool) async {
+        guard !Task.isCancelled, eligible(), !isPresenting, ad == nil else { return }
+        let loaded = try? await InterstitialAd.load(with: unitID, request: Request())
+        guard !Task.isCancelled, eligible(), !isPresenting else { return }
+        ad = loaded
+        loaded?.fullScreenContentDelegate = self
     }
-    func present(onDismiss: @escaping () -> Void) {
-        guard let ad, let vc = RootVC.top() else { onDismiss(); return }
-        self.onDismiss = onDismiss; ad.present(from: vc)
+
+    func discard() {
+        if !isPresenting { ad = nil }
     }
-    private func finish() { ad = nil; preload(); let cb = onDismiss; onDismiss = nil; cb?() }
+
+    func present(onDismiss: @escaping () -> Void) -> Bool {
+        guard !isPresenting, let ad, let vc = RootVC.top() else { return false }
+        self.onDismiss = onDismiss
+        ad.present(from: vc)
+        return true
+    }
+
+    private func finish() {
+        ad = nil
+        let callback = onDismiss
+        onDismiss = nil
+        callback?()
+    }
     nonisolated func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) { Task { @MainActor in self.finish() } }
     nonisolated func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) { Task { @MainActor in self.finish() } }
 }

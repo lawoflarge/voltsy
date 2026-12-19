@@ -39,14 +39,14 @@ struct ChargeHistoryView: View {
                 Text("Your charge level over time — not battery capacity or health.")
             }
 
-            if !pro.isPro {
+            if pro.access == .free {
                 Section {
                     Label("Unlock full history with Pro", systemImage: "sparkles")
                         .font(.subheadline.weight(.semibold))
                 }
             }
 
-            if Monetization.AdGate.shouldShowAds(isPro: pro.isPro, hasConsent: consent.canShowAds,
+            if Monetization.AdGate.shouldShowAds(access: pro.access, hasConsent: consent.canShowAds,
                                     completedSessions: consent.sessionCount,
                                     graceSessions: AdConfig.graceSessions) {
                 Section { AdBanner(adUnitID: AdConfig.bannerUnitID).frame(height: 60) }
@@ -54,7 +54,7 @@ struct ChargeHistoryView: View {
         }
         .navigationTitle("Charge History")
         .navigationBarTitleDisplayMode(.inline)
-        .task { reload() }
+        .task(id: windowDays) { reload() }
     }
 
     private func reload() {

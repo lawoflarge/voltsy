@@ -66,4 +66,28 @@ struct StreakLedgerEngineTests {
         let out = StreakLedgerEngine.advance(start, completedDays: [], capacity: 1, calendar: utc)
         #expect(out == start)
     }
+
+    @Test func midweekUpgradeProtectsStreakAfterFreeFreezeWasUsed() {
+        let start = StreakProgress(currentStreak: 7, longestStreak: 9, tokens: 0,
+                                   lastRefillWeek: weekKey(day(2026, 6, 1)),
+                                   lastFinalizedDay: day(2026, 6, 1), lastDayFrozen: true)
+        let out = StreakLedgerEngine.advance(start, completedDays: [(day(2026, 6, 2), false),
+                                                                     (day(2026, 6, 3), false)],
+                                             capacity: 7, calendar: utc)
+        #expect(out.currentStreak == 7)
+        #expect(out.lastDayFrozen)
+        #expect(out.lastFinalizedDay == day(2026, 6, 3))
+    }
+
+    @Test func refundCapsRemainingFreezesAtTheFreeLimit() {
+        let start = StreakProgress(currentStreak: 7, longestStreak: 9, tokens: 6,
+                                   lastRefillWeek: weekKey(day(2026, 6, 1)),
+                                   lastFinalizedDay: day(2026, 6, 1), lastDayFrozen: true)
+        let out = StreakLedgerEngine.advance(start, completedDays: [(day(2026, 6, 2), false),
+                                                                     (day(2026, 6, 3), false)],
+                                             capacity: 1, calendar: utc)
+        #expect(out.currentStreak == 0)
+        #expect(!out.lastDayFrozen)
+        #expect(out.tokens == 0)
+    }
 }

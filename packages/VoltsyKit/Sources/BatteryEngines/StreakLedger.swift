@@ -6,7 +6,7 @@ import VoltsyCore
 
 public enum StreakLedgerEngine {
     /// Fold completed days (oldest first, strictly before today, with data) into the ledger.
-    /// `capacity` is the free-tier token cap (1); a new ISO week refills tokens up to it.
+    /// One weekly freeze is free. Seven cover every day for Pro, including a midweek upgrade.
     public static func advance(_ start: StreakProgress,
                                completedDays: [(day: Date, healthy: Bool)],
                                capacity: Int, calendar: Calendar) -> StreakProgress {
@@ -16,8 +16,13 @@ public enum StreakLedgerEngine {
             let yr = calendar.component(.yearForWeekOfYear, from: entry.day)
             let key = yr * 100 + wk
             if key != p.lastRefillWeek {            // new ISO week -> refill to capacity
-                p.tokens = max(p.tokens, capacity)
+                p.tokens = capacity
                 p.lastRefillWeek = key
+            } else {
+                // A refund caps the remaining balance. A new Pro owner may already
+                // have spent the free freeze, so keep each remaining day protected.
+                p.tokens = min(p.tokens, capacity)
+                if capacity == 7 { p.tokens = max(1, p.tokens) }
             }
             if entry.healthy {
                 p.currentStreak += 1

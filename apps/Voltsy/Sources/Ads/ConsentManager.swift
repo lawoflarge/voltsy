@@ -8,6 +8,7 @@
 // true once ads are permitted; a per-launch session counter feeds AdGate's grace period.
 import SwiftUI
 import AppTrackingTransparency
+import Monetization
 @preconcurrency import GoogleMobileAds
 @preconcurrency import UserMessagingPlatform
 
@@ -16,7 +17,8 @@ import AppTrackingTransparency
 final class ConsentManager {
     private(set) var canShowAds = false
     private(set) var sessionCount: Int
-    private var didStart = false
+    private var sdkStarted = false
+    private var updatingConsent = false
 
     init() {
         let key = "voltsy.sessionCount"
@@ -37,18 +39,27 @@ final class ConsentManager {
     /// One-shot UMP consent (GDPR form where required) + Mobile Ads SDK start.
     /// Runs LAST in the launch sequence: with no consent message published the UMP
     /// form call can stall for a long time, so nothing user-facing may wait on it.
-    func startAds() async {
-        guard !didStart else { return }
-        didStart = true
+    func startAds(for store: ProStore) async {
+        guard store.access == .free, !updatingConsent, !canShowAds else { return }
+        updatingConsent = true
+        defer { updatingConsent = false }
         do {
             try await ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters())
+            guard store.access == .free else { return }
             try await ConsentForm.loadAndPresentIfRequired(from: Self.rootViewController())
         } catch {
-            // Consent failure must never block the app.
+            return
         }
-        guard ConsentInformation.shared.canRequestAds else { return }
-        await MobileAds.shared.start()
-        canShowAds = true
+        await enableAdsIfAllowed(for: store)
+    }
+
+    private func enableAdsIfAllowed(for store: ProStore) async {
+        guard store.access == .free, ConsentInformation.shared.canRequestAds else { return }
+        if !sdkStarted {
+            await MobileAds.shared.start()
+            sdkStarted = true
+        }
+        canShowAds = store.access == .free && ConsentInformation.shared.canRequestAds
     }
 
     /// True inside the EEA/UK, where the UMP privacy options form exists. Gates the
@@ -59,9 +70,15 @@ final class ConsentManager {
 
     /// Re-opens the UMP privacy options form so a granted consent can be withdrawn
     /// as easily as it was given (GDPR Art. 7(3)).
-    func presentPrivacyOptions() async {
-        guard let root = Self.rootViewController() else { return }
-        try? await ConsentForm.presentPrivacyOptionsForm(from: root)
+    func presentPrivacyOptions(for store: ProStore) async {
+        guard !updatingConsent, let root = Self.rootViewController() else { return }
+        updatingConsent = true
+        canShowAds = false
+        defer { updatingConsent = false }
+        do {
+            try await ConsentForm.presentPrivacyOptionsForm(from: root)
+            await enableAdsIfAllowed(for: store)
+        } catch { return }
     }
 
     @MainActor
