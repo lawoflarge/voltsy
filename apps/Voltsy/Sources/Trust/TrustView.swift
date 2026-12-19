@@ -9,12 +9,12 @@ struct TrustView: View {
                 Label("Why Volt never shows a \"battery health %\"", systemImage: "checkmark.shield.fill")
                     .font(.title3.bold())
 
-                row("Apple keeps it private",
-                    "iOS doesn't let any third-party app read your real battery health, cycle count, or capacity. Apps that show those numbers are guessing — and the guesses are often wrong.")
-                row("Where the real number lives",
-                    "Your true Battery Health is in Settings → Battery → Battery Health & Charging. That's the one to trust.")
-                row("Why my % can differ by a few points",
-                    "Since iOS 17, apps only read the level in ~5% steps, so I may show 80% while the status bar shows 78%. That's the OS rounding, not a bug.")
+                row("What Volt can measure",
+                    "Volt estimates your charging habits on this iPhone. It cannot read Apple's battery health, maximum capacity or cycle count.")
+                row("Where to check battery health",
+                    "Open Settings and tap Battery. On iPhone 15 and later, tap Battery Health for maximum capacity and cycle count. On iPhone 14 and earlier, tap Battery Health & Charging for maximum capacity.")
+                row("Why the charge level can differ",
+                    "iOS can round the charge level it shares with apps. You might see 80% here while the status bar shows 78%.")
                 row("What I do instead",
                     "I give honest, on-device estimates and gentle care habits — and I tell you when I'm unsure rather than inventing a number.")
 
@@ -23,7 +23,7 @@ struct TrustView: View {
                         UIApplication.shared.open(url)
                     }
                 } label: {
-                    Label("Open Settings", systemImage: "gear")
+                    Label("Open Voltsy Settings", systemImage: "gear")
                 }
                 .buttonStyle(.borderedProminent)
                 .padding(.top, 4)
@@ -34,7 +34,7 @@ struct TrustView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func row(_ title: String, _ body: String) -> some View {
+    private func row(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.headline)
             Text(body).font(.subheadline).foregroundStyle(.secondary)

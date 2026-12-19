@@ -1,6 +1,7 @@
 // apps/Voltsy/Sources/Screenshots/ScreenshotHost.swift
 //
-// App Store screenshot harness. NOT shipped to users — only rendered when the app is
+#if DEBUG
+// Legacy marketing preview. Available only when a Debug build is
 // launched with `--capture-screen <id>` (the glow-up capture pipeline in
 // scripts/glowup/capture.mjs passes this). Each screen is a deterministic, ad-free,
 // light-mode marketing composition built from the SAME components the real app uses
@@ -380,3 +381,4 @@ private struct ProScreen: View {
         .padding(.horizontal, 26)
     }
 }
+#endif

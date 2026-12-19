@@ -30,7 +30,7 @@ public enum VoltNotificationEngine {
             return VoltMessage(kind: .fullChargeNudge, body: crossingBody(kind: .fullChargeNudge, pct: pct))
         }
         if isEvening, streak > 0, !todayHealthy {
-            return VoltMessage(kind: .streakReminder, body: "Don't let our \(streak)-day streak fizzle — keep me happy today! 🔥")
+            return VoltMessage(kind: .streakReminder, body: String(localized: "Keep our \(streak)-day streak going. Check in with Volt today! 🔥"))
         }
         return nil
     }
@@ -39,9 +39,9 @@ public enum VoltNotificationEngine {
     /// scheduler message above and ChargeAlertEngine, so the wording lives in one place.
     public static func crossingBody(kind: VoltMessage.Kind, pct: Int) -> String {
         switch kind {
-        case .overheating:     return "Phew, I'm getting toasty. Give me a breather? 🥵"
-        case .lowBattery:      return "I'm fading… \(pct)% and dropping. Got a charger? 🔌"
-        case .fullChargeNudge: return "I'm full at \(pct)%. Unplug me to keep my battery young! ✨"
+        case .overheating:     return String(localized: "Phew, I'm getting toasty. Give me a breather? 🥵")
+        case .lowBattery:      return String(localized: "I'm fading… \(pct)% and dropping. Got a charger? 🔌")
+        case .fullChargeNudge: return String(localized: "I'm at \(pct)%. Time to unplug? ✨")
         case .streakReminder:  return ""   // streak copy is contextual; handled in message(...)
         }
     }

@@ -1,0 +1,16 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSUserTrackingUsageDescription" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit deiner Erlaubnis können Werbepartner dir passendere Werbung zeigen. Ohne Tracking kannst du Voltsy weiterhin nutzen. Voltsy Pro ist werbefrei."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

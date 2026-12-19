@@ -16,8 +16,8 @@ struct CareTipsView: View {
                         Image(systemName: tip.icon).font(.title3).frame(width: 28)
                             .foregroundStyle(.green)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(tip.title).font(.headline)
-                            Text(tip.body).font(.subheadline).foregroundStyle(.secondary)
+                            Text(LocalizedStringKey(tip.title)).font(.headline)
+                            Text(LocalizedStringKey(tip.body)).font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
                     .padding(.vertical, 4)

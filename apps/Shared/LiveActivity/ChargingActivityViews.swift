@@ -9,11 +9,12 @@ import VoltsyCore
 import VoltMascot
 
 enum ChargingActivityCopy {
-    static func eta(_ state: VoltActivityAttributes.ContentState) -> String {
-        if state.isComplete { return "Full — you can unplug 💚" }
-        let target = state.targetIsFull ? "full" : "80%"
-        if let m = state.etaMinutes { return "≈\(m) min to \(target)" }
-        return "Charging to \(target)…"
+    static func eta(_ state: VoltActivityAttributes.ContentState) -> LocalizedStringKey {
+        if state.isComplete { return "Full. You can unplug 💚" }
+        if let m = state.etaMinutes {
+            return state.targetIsFull ? "≈\(m) min to full" : "≈\(m) min to 80%"
+        }
+        return state.targetIsFull ? "Charging to full…" : "Charging to 80%…"
     }
 }
 
@@ -25,9 +26,9 @@ struct ChargingLockScreenView: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Image(systemName: "bolt.fill").foregroundStyle(.yellow)
-                    Text("\(state.percent)%").font(.title3.bold().monospacedDigit())
+                    Text("\(state.percent)%", tableName: "Charging").font(.title3.bold().monospacedDigit())
                 }
-                Text(ChargingActivityCopy.eta(state))
+                Text(ChargingActivityCopy.eta(state), tableName: "Charging")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()
@@ -46,7 +47,7 @@ struct ChargingExpandedTrailing: View {
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: "bolt.fill").foregroundStyle(.yellow)
-            Text("\(state.percent)%").font(.title3.bold().monospacedDigit())
+            Text("\(state.percent)%", tableName: "Charging").font(.title3.bold().monospacedDigit())
         }
     }
 }
@@ -54,7 +55,7 @@ struct ChargingExpandedTrailing: View {
 struct ChargingExpandedBottom: View {
     let state: VoltActivityAttributes.ContentState
     var body: some View {
-        Text(ChargingActivityCopy.eta(state))
+        Text(ChargingActivityCopy.eta(state), tableName: "Charging")
             .font(.subheadline).foregroundStyle(.secondary)
             .frame(maxWidth: .infinity)
     }
