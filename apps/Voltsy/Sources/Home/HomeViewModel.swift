@@ -3,6 +3,7 @@ import Foundation
 import VoltsyCore
 import BatteryEngines
 import BatteryStore
+import Monetization
 import WidgetKit
 
 @MainActor
@@ -21,9 +22,11 @@ final class HomeViewModel {
     private(set) var weeklyGreenShare: Double = 0
     private(set) var caption: String = ""
     private(set) var minutesLeft: Int? = nil          // discharge ETA (F5), nil when ungated
-    private var previousSample: BatterySample? = nil
+    private var alertTracker = ChargeAlertTracker()
+    private var alertAccess: ProStore.Access = .unresolved
     let alertPrefs = AlertPreferences()
-    var isPro: Bool = false                            // set by the view from ProStore
+    private var access: ProStore.Access = .unresolved
+    private var lastSampleSaved = false
     private let hasPersistentStore: Bool
     private(set) var hasReviewableRecap = false
     var recapReview = ReviewPromptGate(eligibleFrom: ReviewPromptGate.legacyCooldownEnd(in: .standard))
@@ -42,12 +45,31 @@ final class HomeViewModel {
 
     func tick() { monitor.refresh() }
 
+    func setAlertAccess(_ value: ProStore.Access) {
+        guard value != alertAccess else { return }
+        alertAccess = value
+        checkAlert(monitor.current)
+    }
+
+    func setAccess(_ value: ProStore.Access) {
+        guard value != access else { return }
+        access = value
+        hasReviewableRecap = false
+        guard value != .unresolved else { return }
+        // Recompute the ledger immediately without inserting a second battery sample.
+        updateProgress(monitor.current, recent: recentSamples(fallback: monitor.current))
+    }
+
+    private func recentSamples(fallback sample: BatterySample) -> [BatterySample] {
+        (try? store.samples(since: Date().addingTimeInterval(-60 * 60 * 24 * 30))) ?? [sample]
+    }
+
     /// Called by VoltsyApp after the ATT prompt — launch prompts must never overlap.
     func requestNotificationPermission() async { await notifications.requestPermissionIfNeeded() }
 
     private func ingest(_ sample: BatterySample) {
-        let savedSample = (try? store.append(sample)) != nil
-        let recent = (try? store.samples(since: Date().addingTimeInterval(-60 * 60 * 24 * 30))) ?? [sample]
+        lastSampleSaved = (try? store.append(sample)) != nil
+        let recent = recentSamples(fallback: sample)
         let score = CareScoreEngine.score(from: recent)
         let minutesFull = SessionEngine.minutesAtFull(from: recent)
         voltState = VoltStateMapper.map(level: sample.level, state: sample.state,
@@ -56,6 +78,25 @@ final class HomeViewModel {
         VoltSnapshotStore.write(voltState)              // share with the Home-screen widget
         WidgetCenter.shared.reloadAllTimelines()
         careScore = score
+        updateProgress(sample, recent: recent)
+
+        #if canImport(ActivityKit)
+        liveActivity.sync(samples: recent, voltState: voltState)
+        #endif
+        caption = VoltCaption.text(for: voltState.mood)
+        minutesLeft = DischargeEstimateEngine.minutesToEmpty(from: recent)
+
+        checkAlert(sample)
+    }
+
+    private func checkAlert(_ sample: BatterySample) {
+        let thresholds = alertAccess == .unresolved ? nil : alertPrefs.effective(isPro: alertAccess == .pro)
+        if let alert = alertTracker.update(sample, thresholds: thresholds) {
+            notifications.fireImmediate(alert)
+        }
+    }
+
+    private func updateProgress(_ sample: BatterySample, recent: [BatterySample]) {
         // Finalize completed days (strictly before today, with data) into the persisted ledger.
         let cal = Calendar.current
         let today = cal.startOfDay(for: Date())
@@ -68,12 +109,12 @@ final class HomeViewModel {
             .filter { $0 < today && (lastFinal == nil || $0 > lastFinal!) }
             .sorted()
             .map { (day: $0, healthy: DayHealthEvaluator.evaluate(daySamples: byDay[$0]!).isHealthy) }
-        // Pro buys "unlimited Power Nap streak freezes": at most one token can be spent
-        // per day and the ledger refills every ISO week, so a weekly capacity of 7 is
-        // unlimited in practice. Free stays at the single advertised freeze.
-        progress = StreakLedgerEngine.advance(progress, completedDays: completed,
-                                              capacity: isPro ? 7 : 1, calendar: cal)
-        let savedProgress = (try? store.saveStreakProgress(progress)) != nil
+        var savedProgress = false
+        if let capacity = access.weeklyFreezeCapacity {
+            progress = StreakLedgerEngine.advance(progress, completedDays: completed,
+                                                  capacity: capacity, calendar: cal)
+            savedProgress = (try? store.saveStreakProgress(progress)) != nil
+        }
 
         // Display: finalized streak + provisional +1 if today is already healthy.
         let todaySamples = byDay[today] ?? []
@@ -98,25 +139,11 @@ final class HomeViewModel {
         weeklyGreenShare = GreenZoneEngine.weeklyGreenShare(
             samples: recent.filter { $0.timestamp >= weekAgo }, calendar: cal)
         // A return visit needs real history. A failed fetch falls back to today's sample alone.
-        hasReviewableRecap = hasPersistentStore && savedSample && savedProgress && sample.isLevelKnown
+        hasReviewableRecap = hasPersistentStore && lastSampleSaved && savedProgress && sample.isLevelKnown
             && byDay.keys.contains { $0 >= weekAgo && $0 < today }
-        notifications.scheduleEveningStreakReminder(streak: displayCurrent)
-
-        #if canImport(ActivityKit)
-        liveActivity.sync(samples: recent, voltState: voltState)
-        #endif
-
-        // F4 caption + F5 discharge ETA.
-        caption = VoltCaption.text(for: voltState.mood)
-        minutesLeft = DischargeEstimateEngine.minutesToEmpty(from: recent)
-
-        // F1 one-shot alerts on the transition edge (thresholds per tier, P1).
-        let th = alertPrefs.effective(isPro: isPro)
-        if let alert = ChargeAlertEngine.alert(previous: previousSample, current: sample,
-                                               highThreshold: th.high, lowThreshold: th.low) {
-            notifications.fireImmediate(alert)
+        if savedProgress {
+            notifications.scheduleEveningStreakReminder(streak: displayCurrent)
         }
-        previousSample = sample
     }
 
     var storeForHistory: BatteryStore { store }

@@ -6,7 +6,8 @@ import Monetization
 @main
 struct VoltsyApp: App {
     @Environment(\.scenePhase) private var scenePhase
-    @State private var consentScheduled = false
+    @State private var countedLaunch = false
+    @State private var promptsInFlight = false
     @State private var launchPromptsFinished = false
     @State private var model: HomeViewModel = {
         // App Group is deferred until the Widget/Live Activity ships. Calling shared()
@@ -33,26 +34,35 @@ struct VoltsyApp: App {
                     .environment(interstitial)
             }
         }
-        .onChange(of: scenePhase) { _, newPhase in
-            // Launch permission prompts are strictly sequenced from the first
-            // foreground-active moment (+600ms): ATT → UMP consent → notifications.
-            // Requesting ATT during launch or while another system alert is up makes
-            // iOS drop the prompt silently (Guideline 2.1 rejection 528ae9f3).
-            guard ScreenshotMode.requested == nil, newPhase == .active, !consentScheduled else { return }
-            consentScheduled = true
-            // Interstitial session counter (canonical AdGate cap): bump once per launch so
-            // canShowInterstitial only unlocks from the 2nd session onward.
-            AdGate.bumpSession()
-            Task {
-                try? await Task.sleep(for: .milliseconds(600))
-                if !proStore.isPro { await consent.requestATTIfNeeded() }
-                await model.requestNotificationPermission()
-                if !proStore.isPro {
-                    await consent.startAds()
-                    interstitial.preload()
-                }
-                launchPromptsFinished = true
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            guard ScreenshotMode.requested == nil, phase == .active else { return }
+            if !countedLaunch {
+                countedLaunch = true
+                AdGate.bumpSession()
+            } else {
+                Task { await proStore.retryAccessIfNeeded() }
             }
+            scheduleLaunchPrompts()
+        }
+        .onChange(of: proStore.access) { _, _ in scheduleLaunchPrompts() }
+    }
+
+    // Let the first StoreKit result arrive before asking for ad permissions. System
+    // prompts must be sequenced in the foreground to avoid dropping the ATT sheet.
+    private func scheduleLaunchPrompts() {
+        guard ScreenshotMode.requested == nil, scenePhase == .active, !promptsInFlight,
+              proStore.access != .unresolved,
+              !launchPromptsFinished || (proStore.access == .free && !consent.canShowAds) else { return }
+        promptsInFlight = true
+        Task {
+            defer { promptsInFlight = false }
+            try? await Task.sleep(for: .milliseconds(600))
+            guard UIApplication.shared.applicationState == .active,
+                  proStore.access != .unresolved else { return }
+            if proStore.access == .free { await consent.requestATTIfNeeded() }
+            if !launchPromptsFinished { await model.requestNotificationPermission() }
+            if proStore.access == .free { await consent.startAds(for: proStore) }
+            launchPromptsFinished = true
         }
     }
 }

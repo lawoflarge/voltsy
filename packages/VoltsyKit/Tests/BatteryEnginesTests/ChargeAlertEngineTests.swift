@@ -63,6 +63,59 @@ struct ChargeAlertEngineTests {
         s(Double(Float(percent) / 100), state)
     }
 
+    @Test func resolutionReplaysOneCrossingWithoutLosingTheEdge() {
+        var tracker = ChargeAlertTracker()
+        let thresholds = (high: 0.80, low: 0.15)
+        #expect(tracker.update(reading(79, .charging), thresholds: thresholds) == nil)
+        #expect(tracker.update(reading(80, .charging), thresholds: nil) == nil)
+        #expect(tracker.update(reading(81, .charging), thresholds: nil) == nil)
+        #expect(tracker.update(reading(81, .charging), thresholds: thresholds)?.kind == .fullChargeNudge)
+        #expect(tracker.update(reading(81, .charging), thresholds: thresholds) == nil)
+        #expect(tracker.update(reading(82, .charging), thresholds: thresholds) == nil)
+    }
+
+    @Test func coldStartHighOrUnknownDoesNotTriggerAnAlert() {
+        var tracker = ChargeAlertTracker()
+        #expect(tracker.update(s(-1, .unknown), thresholds: nil) == nil)
+        #expect(tracker.update(reading(95, .charging), thresholds: nil) == nil)
+        #expect(tracker.update(reading(96, .charging), thresholds: (0.8, 0.15)) == nil)
+    }
+
+    @Test func heatCrossingsAreImmediateDuringAnAccessCheckAndDoNotReplay() {
+        var tracker = ChargeAlertTracker()
+        let hot = s(0.75, .charging, .serious)
+        let cool = s(0.76, .charging, .fair)
+        #expect(tracker.update(hot, thresholds: nil) == nil)
+        #expect(tracker.update(cool, thresholds: nil) == nil)
+        #expect(tracker.update(hot, thresholds: nil)?.kind == .overheating)
+        #expect(tracker.update(hot, thresholds: nil) == nil)
+        #expect(tracker.update(hot, thresholds: (0.8, 0.15)) == nil)
+        #expect(tracker.update(cool, thresholds: nil) == nil)
+        #expect(tracker.update(hot, thresholds: nil)?.kind == .overheating)
+        #expect(tracker.update(cool, thresholds: (0.8, 0.15)) == nil)
+    }
+
+    @Test func independentHeatChecksKeepTheDeferredChargeEdge() {
+        var tracker = ChargeAlertTracker()
+        let thresholds = (high: 0.80, low: 0.15)
+        #expect(tracker.update(reading(79, .charging), thresholds: nil) == nil)
+        #expect(tracker.update(s(0.80, .charging, .serious), thresholds: nil)?.kind == .overheating)
+        #expect(tracker.update(reading(81, .charging), thresholds: thresholds)?.kind == .fullChargeNudge)
+        #expect(tracker.update(reading(81, .charging), thresholds: thresholds) == nil)
+    }
+
+    @Test func deferredAlertUsesVerifiedCustomSettingsAndCurrentConditions() {
+        var tracker = ChargeAlertTracker()
+        let thresholds = (high: 0.90, low: 0.20)
+        #expect(tracker.update(reading(79, .charging), thresholds: nil) == nil)
+        #expect(tracker.update(reading(81, .charging), thresholds: thresholds) == nil)
+        #expect(tracker.update(reading(90, .charging), thresholds: nil) == nil)
+        #expect(tracker.update(reading(89, .unplugged), thresholds: thresholds) == nil)
+        #expect(tracker.update(reading(19, .unplugged), thresholds: nil) == nil)
+        #expect(tracker.update(reading(18, .unplugged), thresholds: thresholds)?.kind == .lowBattery)
+        #expect(tracker.update(reading(17, .unplugged), thresholds: thresholds) == nil)
+    }
+
     @Test("one high nudge at every selectable battery percentage", arguments: Array(stride(from: 50, through: 100, by: 5)))
     func exactHigh(_ percent: Int) {
         let threshold = Double(percent) / 100

@@ -20,8 +20,10 @@ struct HomeView: View {
     @Environment(InterstitialAdManager.self) private var interstitial
     @Environment(\.scenePhase) private var phase
 
+    private var adsAllowed: Bool { pro.access == .free && consent.canShowAds }
+
     private var canReadRecap: Bool {
-        phase == .active && launchPromptsFinished && model.hasReviewableRecap
+        phase == .active && launchPromptsFinished && model.hasReviewableRecap && pro.access != .unresolved
             && !showingPaywall && !showingPrivacyOptions && !pro.purchaseInFlight
     }
 
@@ -78,12 +80,11 @@ struct HomeView: View {
                     review.cancel()
                     recapFollowedAd = false
                     // Present ONE capped interstitial at this natural navigational break,
-                    // then open the recap. Gated on !isPro + consent + the AdGate cap;
-                    // silent-degrades to opening the recap directly when no ad is due/ready.
-                    if !pro.isPro && consent.canShowAds && gate.canShowInterstitial {
-                        recapFollowedAd = interstitial.isReady
+                    // then open the recap. Count a presentation only when one actually starts.
+                    if adsAllowed && gate.canShowInterstitial &&
+                        interstitial.present(onDismiss: { showingRecap = true }) {
+                        recapFollowedAd = true
                         gate.recordInterstitial()
-                        interstitial.present { showingRecap = true }
                     } else {
                         showingRecap = true
                     }
@@ -93,12 +94,15 @@ struct HomeView: View {
                 }
                 .buttonStyle(.bordered)
 
-                if !pro.isPro {
+                if pro.access == .free {
                     Button { showingPaywall = true } label: {
                         Label("Go Pro — remove ads forever", systemImage: "sparkles")
                             .font(.subheadline.weight(.semibold))
                     }
                     .buttonStyle(.borderedProminent)
+                } else if !pro.isPro && !pro.purchaseInFlight {
+                    Button("Check Pro access") { showingPaywall = true }
+                        .buttonStyle(.bordered)
                 }
 
                 Text("On-device estimate from your usage — not Apple's measured cycle count or capacity.")
@@ -120,7 +124,7 @@ struct HomeView: View {
                             Button {
                                 showingPrivacyOptions = true
                                 Task {
-                                    await consent.presentPrivacyOptions()
+                                    await consent.presentPrivacyOptions(for: pro)
                                     showingPrivacyOptions = false
                                 }
                             } label: {
@@ -131,8 +135,13 @@ struct HomeView: View {
                     .simultaneousGesture(TapGesture().onEnded { review.cancel() })
                 }
             }
-            .onAppear { model.tick(); model.isPro = pro.isPro }
-            .onChange(of: pro.isPro) { _, newValue in model.isPro = newValue }
+            .onAppear { model.tick() }
+            .onChange(of: pro.access, initial: true) { _, access in model.setAccess(access) }
+            .onChange(of: pro.alertAccess, initial: true) { _, access in model.setAlertAccess(access) }
+            .task(id: adsAllowed && !interstitial.isPresenting) {
+                guard adsAllowed else { interstitial.discard(); return }
+                await interstitial.preload { adsAllowed }
+            }
             .onChange(of: canReadRecap) { _, available in
                 if !available && showingRecap { model.recapReview.cancel() }
             }

@@ -32,7 +32,7 @@ struct AlertSettingsView: View {
                 AppPromotionSection(store: promotions, viewport: isActive ? viewport : .zero)
             }
 
-            if !pro.isPro {
+            if pro.access == .free {
                 Section {
                     Button { onUpgrade() } label: {
                         Label("Customize thresholds with Pro", systemImage: "sparkles")
