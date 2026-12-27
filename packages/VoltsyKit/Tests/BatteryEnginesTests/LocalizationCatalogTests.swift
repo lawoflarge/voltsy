@@ -18,18 +18,45 @@ struct LocalizationCatalogTests {
         let strings: [String: Entry]
     }
 
-    private func german(_ path: String) throws -> [String: String] {
+    private func catalog(_ path: String) throws -> Catalog {
         let tests = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
         let url = tests.appendingPathComponent("../../../../apps/" + path + ".xcstrings")
-        let catalog = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: url))
+        return try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: url))
+    }
+
+    @Test(arguments: [
+        "Voltsy/Resources/Localizable", "Voltsy/Resources/InfoPlist",
+        "Voltsy/Resources/CrossPromotion", "Shared/LiveActivity/Charging",
+    ])
+    func resourcesMatchAcrossLanguages(_ path: String) throws {
+        let languages: Set<String> = [
+            "ar", "bn", "ca", "cs", "da", "de", "el", "en", "es", "es-MX", "fi", "fr",
+            "fr-CA", "gu", "he", "hi", "hr", "hu", "id", "it", "ja", "kn", "ko", "ml",
+            "mr", "ms", "nb", "nl", "or", "pa", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk",
+            "sl", "sv", "ta", "te", "th", "tr", "uk", "ur", "vi", "zh-Hans", "zh-Hant",
+        ]
+        let strings = try catalog(path).strings
+        try #require(!strings.isEmpty)
+        let tokens = /%(@|lld|%)/
+        for (key, entry) in strings {
+            try #require(languages.isSubset(of: entry.localizations.keys), "Missing languages for \(key)")
+            let expected = key.matches(of: tokens).map { String($0.0) }
+            for (language, translation) in entry.localizations {
+                let unit = translation.stringUnit
+                #expect(unit.state == "translated", "\(language) · \(key)")
+                #expect(!unit.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                        "\(language) · \(key)")
+                #expect(unit.value.matches(of: tokens).map { String($0.0) } == expected,
+                        "Format mismatch in \(language) for \(key)")
+            }
+        }
+    }
+
+    private func german(_ path: String) throws -> [String: String] {
+        let catalog = try catalog(path)
         var translations: [String: String] = [:]
         for (key, entry) in catalog.strings {
             let unit = try #require(entry.localizations["de"]?.stringUnit, "Missing German for \(key)")
-            #expect(unit.state == "translated")
-            #expect(!unit.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            let tokens = /%(@|lld|%)/
-            #expect(key.matches(of: tokens).map { String($0.0) } ==
-                    unit.value.matches(of: tokens).map { String($0.0) }, "Format mismatch for \(key)")
             translations[key] = unit.value
         }
         return translations

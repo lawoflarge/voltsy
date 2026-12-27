@@ -43,7 +43,7 @@
     <key>GADApplicationIdentifier</key>
     <string>ca-app-pub-6563643868702361~4806029723</string>
     <key>NSUserTrackingUsageDescription</key>
-    <string>Allow tracking to see more relevant ads. You can keep ads non-personalized — and Voltsy Pro removes ads entirely.</string>
+    <string>If you allow tracking, our ad partners can use your activity across apps and websites to personalize ads. You can decline tracking and still use Voltsy.</string>
     <key>SKAdNetworkItems</key>
     <array>
         <dict>
