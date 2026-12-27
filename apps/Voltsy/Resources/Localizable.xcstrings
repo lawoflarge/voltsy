@@ -11155,288 +11155,288 @@
         }
       }
     },
-    "Keeping me roughly between 20% and 80% is gentler than topping up to 100% or running to empty. Optimized Charging (or an 80–90% limit) does this for you." : {
+    "You can usually unplug before 100%. Optimized Battery Charging can delay charging past 80%." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurze Ladungen zwischen etwa 20 % und 80 % sind für meinen Akku schonender als häufiges Vollladen oder Entladen. Optimiertes Laden oder ein Ladelimit kann dabei helfen."
+            "value" : "Meist kannst du dein iPhone schon vor 100 % vom Strom trennen. Ist optimiertes Laden aktiviert, kann dein iPhone bei 80 % eine Ladepause einlegen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keeping me roughly between 20% and 80% is gentler than topping up to 100% or running to empty. Optimized Charging (or an 80–90% limit) does this for you."
+            "value" : "You can usually unplug before 100%. Optimized Battery Charging can delay charging past 80%."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الحفاظ على شحني بين ⁦20%⁩ و⁦80%⁩ تقريبًا ألطف عليّ من شحني حتى ⁦100%⁩ أو تركي حتى ينفد الشحن تمامًا. يساعدك «شحن البطارية المحسّن» أو حد شحن في نطاق ⁦80–90%⁩ على ذلك."
+            "value" : "يمكنك عادةً فصل الشاحن قبل بلوغ ⁦100%⁩. قد تؤخّر ميزة «شحن البطارية المحسّن» مواصلة الشحن بعد ⁦80%⁩."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "চার্জ মোটামুটি 20% থেকে 80%-এর মধ্যে থাকলে আমার ওপর কম চাপ পড়ে। 100% পর্যন্ত চার্জ দিলে বা একেবারে শেষ করলে বেশি চাপ পড়ে। অপ্টিমাইজড চার্জিং চালু করলে বা চার্জের সীমা 80–90% রাখলে এতে সাহায্য হয়।"
+            "value" : "সাধারণত 100% হওয়ার আগেই চার্জার খুলতে পারেন। অপ্টিমাইজড ব্যাটারি চার্জিং চালু থাকলে 80% হওয়ার পর কিছুক্ষণের জন্য চার্জ বন্ধ থাকতে পারে।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantenir-me entre el 20% i el 80% aproximadament em va millor que arribar al 100% o quedar-me sense càrrega. La càrrega optimitzada o un límit del 80–90% t’hi ajuden."
+            "value" : "Normalment pots desendollar l’iPhone abans del 100%. La càrrega optimitzada pot fer una pausa en arribar al 80%."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Když mě držíš zhruba mezi 20 % a 80 %, je to pro mě šetrnější než nabíjení na 100 % nebo úplné vybití. Pomůže ti s tím optimalizované nabíjení nebo limit 80–90 %."
+            "value" : "iPhone můžeš obvykle odpojit od nabíječky ještě před dosažením 100 %. Funkce optimalizovaného nabíjení může další nabíjení nad 80 % odložit na později."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det er mere skånsomt at holde mig mellem ca. 20 % og 80 % end at lade mig helt op til 100 % eller køre mig helt flad. Optimeret batteriopladning eller en grænse på 80–90 % hjælper dig med det."
+            "value" : "Du kan som regel tage stikket ud, før batteriet når 100 %. Optimeret batteriopladning kan sætte opladningen på pause ved 80 %."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Είναι καλύτερα για μένα να μένω περίπου μεταξύ 20% και 80% παρά να φορτίζω μέχρι το 100% ή να αδειάζω τελείως. Βοηθά η Βελτιστοποιημένη φόρτιση μπαταρίας ή ένα όριο φόρτισης 80–90%."
+            "value" : "Συνήθως μπορείς να αποσυνδέσεις το iPhone πριν φτάσει στο 100%. Η Βελτιστοποιημένη φόρτιση μπαταρίας μπορεί να διακόψει προσωρινά τη φόρτιση στο 80%."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Me sienta mejor mantener la carga entre el 20 % y el 80 % aproximadamente que llegar al 100 % o quedarme sin batería. La carga optimizada o un límite del 80–90 % te ayudan a conseguirlo."
+            "value" : "Por lo general, puedes desenchufar el iPhone antes de que llegue al 100 %. La carga optimizada puede pausar la carga al llegar al 80 %."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Me va mejor si mantienes mi carga entre el 20 % y el 80 % aproximadamente, en vez de llegar al 100 % o dejarme sin batería. La recarga optimizada o un límite del 80–90 % te ayudan a lograrlo."
+            "value" : "Por lo general, puedes desconectar el iPhone antes de que llegue al 100 %. La recarga optimizada puede poner en pausa la carga al llegar al 80 %."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akkuani säästää, kun varaus pysyy suunnilleen välillä 20 % ja 80 % sen sijaan, että se nousisi 100 %:iin tai laskisi nollaan. Optimoitu akun lataus tai 80–90 %:n latausraja auttaa tässä."
+            "value" : "Voit yleensä irrottaa laturin jo ennen kuin akun varaus on 100 %. Optimoitu akun lataus voi keskeyttää latauksen tilapäisesti 80 %:n kohdalla."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "C’est plus doux pour ma batterie de rester entre 20 % et 80 % environ que de monter à 100 % ou de me vider complètement. La recharge optimisée ou une limite de 80–90 % peuvent t’y aider."
+            "value" : "Tu peux généralement débrancher ton iPhone avant que la batterie n’atteigne 100 %. La recharge optimisée peut interrompre la recharge à 80 % et la reprendre plus tard."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ma batterie s’use moins si tu me gardes entre 20 % et 80 % environ au lieu de me charger à 100 % ou de me vider complètement. La recharge optimisée ou une limite de 80–90 % peuvent t’y aider."
+            "value" : "Tu peux généralement débrancher ton iPhone avant d’atteindre 100 %. La recharge optimisée peut suspendre la charge à 80 % pour la reprendre plus tard."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ચાર્જ આશરે 20%થી 80% વચ્ચે રાખવાથી મારી બૅટરી પર ઓછો ભાર પડે છે. 100% સુધી ચાર્જ કરવાથી કે સાવ ખાલી કરવાથી વધુ ભાર પડે છે. ઑપ્ટિમાઇઝ્ડ ચાર્જિંગ કે 80–90%ની મર્યાદા રાખવાથી આમાં મદદ મળે છે."
+            "value" : "સામાન્ય રીતે 100% થાય એ પહેલાં ચાર્જર કાઢી શકો છો. ઑપ્ટિમાઇઝ્ડ બૅટરી ચાર્જિંગ ચાલુ હોય તો 80% પર ચાર્જિંગ થોડા સમય માટે અટકી શકે છે."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "קל לי יותר כשרמת הטעינה נעה בערך בין ⁦20%⁩ ל-⁦80%⁩ מאשר כשטוענים אותי עד ⁦100%⁩ או מרוקנים אותי לגמרי. אפשר להיעזר בטעינת סוללה ממוטבת או במגבלת טעינה של ⁦80–90%⁩."
+            "value" : "בדרך כלל אפשר לנתק את המטען לפני שהסוללה מגיעה ל־⁦100%⁩. טעינת סוללה ממוטבת יכולה להשהות את המשך הטעינה מעבר ל־⁦80%⁩."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "चार्ज लगभग 20% से 80% के बीच रखने से मेरी बैटरी पर कम ज़ोर पड़ता है। 100% तक चार्ज करने या पूरी तरह खाली करने पर ज़्यादा ज़ोर पड़ता है। ऑप्टिमाइज़्ड चार्जिंग या 80–90% की सीमा तय करने से इसमें मदद मिलती है।"
+            "value" : "आमतौर पर आप 100% चार्ज होने से पहले ही चार्जर हटा सकते हैं। ऑप्टिमाइज़्ड बैटरी चार्जिंग चालू होने पर चार्जिंग 80% पर कुछ देर के लिए रुक सकती है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Najviše mi odgovara da napunjenost ostane otprilike između 20 % i 80 %. To me manje opterećuje od punjenja do 100 % ili potpunog pražnjenja. U tome pomaže optimizirano punjenje ili ograničenje od 80–90 %."
+            "value" : "iPhone obično možeš odspojiti s punjača prije nego što se napuni do 100 %. Optimizirano punjenje baterije može privremeno zaustaviti punjenje na 80 %."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jobban kímélsz, ha nagyjából 20% és 80% között tartod a töltöttségemet, mintha 100%-ra töltenél vagy hagynál teljesen lemerülni. Ebben segít az optimalizált töltés vagy a 80–90%-os töltési korlát."
+            "value" : "Általában már a 100% elérése előtt lehúzhatod az iPhone-t a töltőről. Az optimalizált akkutöltés 80%-nál átmenetileg szüneteltetheti a töltést."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Menjaga dayaku di kisaran 20% hingga 80% lebih baik untukku daripada mengisi sampai 100% atau memakainya sampai habis. Pengisian Daya Optimal atau batas pengisian 80–90% bisa membantu."
+            "value" : "Biasanya kamu bisa mencabut pengisi daya sebelum baterai mencapai 100%. Pengisian Daya Optimal dapat menjeda pengisian saat baterai mencapai 80%."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Per me è meglio restare all’incirca tra il 20% e l’80% anziché arrivare al 100% o scaricarmi del tutto. Il caricamento ottimizzato o un limite dell’80–90% ti aiutano a farlo."
+            "value" : "Di solito puoi scollegare l’iPhone prima che la batteria raggiunga il 100%. Il caricamento ottimizzato può mettere in pausa la ricarica all’80%."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "残量を20%から80%くらいに保つほうが、100%まで充電したり空になるまで使ったりするより僕にやさしいんだ。「バッテリー充電の最適化」や充電上限の設定（80〜90%）が役立つよ。"
+            "value" : "たいていは100%になる前に充電器を外しても大丈夫だよ。「バッテリー充電の最適化」がオンだと、80%で充電が一時停止することがあるよ。"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಚಾರ್ಜ್ ಸುಮಾರು 20% ಮತ್ತು 80% ನಡುವೆ ಇದ್ದರೆ ನನ್ನ ಮೇಲೆ ಒತ್ತಡ ಕಡಿಮೆ. 100% ವರೆಗೆ ಚಾರ್ಜ್ ಮಾಡಿದರೆ ಅಥವಾ ಪೂರ್ತಿ ಖಾಲಿ ಮಾಡಿದರೆ ಒತ್ತಡ ಹೆಚ್ಚು. ಆಪ್ಟಿಮೈಸ್ ಮಾಡಿದ ಚಾರ್ಜಿಂಗ್ ಅಥವಾ 80–90% ಮಿತಿ ಇದಕ್ಕೆ ನೆರವಾಗುತ್ತದೆ."
+            "value" : "ಸಾಮಾನ್ಯವಾಗಿ 100% ಚಾರ್ಜ್ ಆಗುವ ಮೊದಲೇ ಚಾರ್ಜರ್ ತೆಗೆಯಬಹುದು. ಆಪ್ಟಿಮೈಸ್ ಮಾಡಿದ ಬ್ಯಾಟರಿ ಚಾರ್ಜಿಂಗ್ ಆನ್ ಇದ್ದರೆ 80% ತಲುಪಿದಾಗ ಚಾರ್ಜಿಂಗ್ ಸ್ವಲ್ಪ ಕಾಲ ನಿಲ್ಲಬಹುದು."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "배터리 잔량을 20%에서 80% 사이로 유지하는 게 100%까지 충전하거나 바닥까지 쓰는 것보다 부담이 적어. ‘최적화된 배터리 충전’을 켜거나 충전 한도를 80~90%로 설정하면 도움이 돼."
+            "value" : "보통 100%가 되기 전에 충전기를 빼도 괜찮아. ‘최적화된 배터리 충전’을 켜 두면 80%에서 충전이 잠시 멈출 수 있어."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ചാർജ് ഏകദേശം 20% മുതൽ 80% വരെ നിലനിർത്തുന്നതാണ് എനിക്ക് നല്ലത്. 100% വരെ ചാർജ് ചെയ്യുന്നതോ പൂർണമായും തീർക്കുന്നതോ കൂടുതൽ ആയാസമുണ്ടാക്കും. ഒപ്റ്റിമൈസ് ചെയ്ത ചാർജിങ്ങോ 80–90% പരിധിയോ ഇതിന് സഹായിക്കും."
+            "value" : "സാധാരണയായി 100% ആകുന്നതിനു മുമ്പേ ചാർജർ ഊരാം. ഒപ്റ്റിമൈസ് ചെയ്ത ബാറ്ററി ചാർജിങ് ഓണാണെങ്കിൽ 80% എത്തുമ്പോൾ ചാർജിങ് കുറച്ചുനേരം നിർത്തിയേക്കാം."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "चार्ज साधारण 20% ते 80% दरम्यान ठेवला तर माझ्यावर कमी ताण येतो. 100% पर्यंत चार्ज केल्याने किंवा पूर्ण संपवल्याने जास्त ताण येतो. ऑप्टिमाइझ केलेलं चार्जिंग वापरल्याने किंवा 80–90% ची मर्यादा ठेवल्याने यासाठी मदत होते."
+            "value" : "साधारणपणे 100% चार्ज होण्याआधीच चार्जर काढला तरी चालतो. ऑप्टिमाइझ केलेलं बॅटरी चार्जिंग सुरू असल्यास 80% वर चार्जिंग काही काळ थांबू शकतं."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mengekalkan cas saya sekitar 20% hingga 80% lebih baik daripada mengecas hingga 100% atau membiarkannya habis. Pengecasan Bateri Dioptimumkan atau had cas 80–90% boleh membantu."
+            "value" : "Biasanya anda boleh mencabut pengecas sebelum bateri mencapai 100%. Pengecasan Bateri Dioptimumkan boleh menjeda pengecasan apabila paras bateri mencapai 80%."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mijn batterij slijt minder als je me ongeveer tussen 20% en 80% houdt dan wanneer je me tot 100% oplaadt of helemaal laat leeglopen. Geoptimaliseerd opladen of een laadlimiet van 80–90% helpt daarbij."
+            "value" : "Je kunt je iPhone meestal al loskoppelen voordat de batterij 100% bereikt. Met geoptimaliseerd opladen kan je iPhone het opladen bij 80% tijdelijk onderbreken."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det er mer skånsomt å holde meg mellom omtrent 20 % og 80 % enn å lade meg opp til 100 % eller la meg gå helt tom. Optimalisert batterilading eller en ladegrense på 80–90 % hjelper deg med det."
+            "value" : "Du kan som regel koble fra laderen før batteriet når 100 %. Optimalisert batterilading kan sette ladingen på pause ved 80 %."
           }
         },
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ଚାର୍ଜ ପ୍ରାୟ 20% ରୁ 80% ଭିତରେ ରଖିଲେ ମୋ ଉପରେ କମ୍ ଚାପ ପଡ଼େ। 100% ଯାଏ ଚାର୍ଜ କଲେ ବା ପୂରା ସାରିଦେଲେ ଅଧିକ ଚାପ ପଡ଼େ। ଅପ୍ଟିମାଇଜ୍ ହୋଇଥିବା ଚାର୍ଜିଂ ବା 80–90% ସୀମା ଏଥିରେ ସାହାଯ୍ୟ କରେ।"
+            "value" : "ସାଧାରଣତଃ 100% ଚାର୍ଜ ହେବା ପୂର୍ବରୁ ଚାର୍ଜର କାଢ଼ିପାରିବେ। ଅପ୍ଟିମାଇଜ୍ ହୋଇଥିବା ବ୍ୟାଟେରି ଚାର୍ଜିଂ ଚାଲୁ ଥିଲେ 80% ରେ ଚାର୍ଜିଂ କିଛି ସମୟ ପାଇଁ ଅଟକିପାରେ।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਚਾਰਜ ਲਗਭਗ 20% ਤੋਂ 80% ਵਿਚਕਾਰ ਰੱਖਣ ਨਾਲ ਮੇਰੇ ’ਤੇ ਘੱਟ ਜ਼ੋਰ ਪੈਂਦਾ ਹੈ। 100% ਤੱਕ ਚਾਰਜ ਕਰਨ ਜਾਂ ਸਾਰਾ ਚਾਰਜ ਮੁਕਾਉਣ ਨਾਲ ਵੱਧ ਜ਼ੋਰ ਪੈਂਦਾ ਹੈ। ਔਪਟੀਮਾਈਜ਼ਡ ਚਾਰਜਿੰਗ ਵਰਤਣ ਜਾਂ 80–90% ਦੀ ਹੱਦ ਰੱਖਣ ਨਾਲ ਇਸ ਵਿੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ।"
+            "value" : "ਆਮ ਤੌਰ ’ਤੇ 100% ਚਾਰਜ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਚਾਰਜਰ ਹਟਾ ਸਕਦੇ ਹੋ। ਜੇ ਔਪਟੀਮਾਈਜ਼ਡ ਬੈਟਰੀ ਚਾਰਜਿੰਗ ਚਾਲੂ ਹੈ ਤਾਂ 80% ’ਤੇ ਚਾਰਜਿੰਗ ਕੁਝ ਸਮੇਂ ਲਈ ਰੁਕ ਸਕਦੀ ਹੈ।"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Najlepiej mi w przedziale od około 20% do 80%. To łagodniejsze dla baterii niż ładowanie do 100% albo rozładowywanie do zera. Pomoże funkcja Zoptymalizowane ładowanie baterii lub limit ładowania 80–90%."
+            "value" : "Zwykle możesz odłączyć ładowarkę, zanim poziom naładowania osiągnie 100%. Zoptymalizowane ładowanie baterii może na pewien czas wstrzymać ładowanie przy 80%."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para mim, é melhor manter a carga entre 20% e 80%, aproximadamente, do que chegar a 100% ou ficar sem bateria. O Carregamento Otimizado ou um limite de 80–90% podem ajudar nisso."
+            "value" : "Em geral, você pode tirar o iPhone da tomada antes de chegar a 100%. O Carregamento Otimizado pode pausar a recarga ao atingir 80%."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manter a carga entre os 20% e os 80%, aproximadamente, faz-me melhor do que chegar aos 100% ou ficar sem bateria. O carregamento otimizado ou um limite de 80–90% podem ajudar."
+            "value" : "Normalmente, podes desligar o iPhone do carregador antes de atingir os 100%. O carregamento otimizado pode interromper a carga por algum tempo aos 80%."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E mai bine pentru mine să menții încărcarea cam între 20% și 80% decât să ajung la 100% sau să mă descarc complet. Te ajută încărcarea optimizată sau o limită de 80–90%."
+            "value" : "De obicei, poți deconecta iPhone-ul de la încărcător înainte ca bateria să ajungă la 100%. Încărcarea optimizată a bateriei poate face o pauză la 80%."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мне легче, когда заряд держится примерно от 20% до 80%, чем когда меня заряжают до 100% или разряжают до нуля. Помогут «Оптимизированная зарядка» или лимит заряда 80–90%."
+            "value" : "Обычно iPhone можно отключить от зарядки, не дожидаясь 100%. Если включена функция «Оптимизированная зарядка», iPhone может приостановить зарядку на уровне 80%."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keď ma udržiavaš približne medzi 20 % a 80 %, je to ku mne šetrnejšie ako nabíjanie na 100 % alebo úplné vybitie. Pomôže ti s tým optimalizované nabíjanie alebo limit 80–90 %."
+            "value" : "iPhone môžeš zvyčajne odpojiť od nabíjačky ešte pred dosiahnutím 100 %. Funkcia optimalizovaného nabíjania môže ďalšie nabíjanie nad 80 % odložiť na neskôr."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Če me ohranjaš približno med 20 % in 80 %, me to manj obremenjuje kot polnjenje do 100 % ali popolna izpraznitev. Pri tem pomaga optimizirano polnjenje ali omejitev na 80–90 %."
+            "value" : "iPhone lahko običajno odklopiš s polnilnika, še preden se napolni do 100 %. Optimizirano polnjenje baterije lahko pri 80 % začasno prekine polnjenje."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det är skonsammare att hålla mig mellan ungefär 20 % och 80 % än att ladda mig till 100 % eller låta mig bli helt tom. Optimerad batteriladdning eller en laddningsgräns på 80–90 % hjälper dig med det."
+            "value" : "Du kan oftast koppla ur laddaren innan batteriet når 100 %. Optimerad batteriladdning kan pausa laddningen vid 80 %."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "சார்ஜை சுமார் 20% முதல் 80% வரை வைத்திருப்பதே எனக்கு நல்லது. 100% வரை சார்ஜ் செய்வதும் முழுவதும் தீர்ப்பதும் எனக்கு அதிகச் சுமை. மேம்படுத்தப்பட்ட சார்ஜிங் அல்லது 80–90% வரம்பு இதற்கு உதவும்."
+            "value" : "பொதுவாக 100% சார்ஜ் ஆகும் முன்பே சார்ஜரை அகற்றலாம். மேம்படுத்தப்பட்ட பேட்டரி சார்ஜிங் இயக்கப்பட்டிருந்தால், 80% ஆனதும் சார்ஜிங் சிறிது நேரம் நிற்கலாம்."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ఛార్జ్ దాదాపు 20% నుంచి 80% మధ్య ఉంటే నాపై భారం తక్కువ. 100% వరకు ఛార్జ్ చేసినా, పూర్తిగా ఖాళీ చేసినా భారం ఎక్కువ. ఆప్టిమైజ్ చేసిన ఛార్జింగ్ లేదా 80–90% పరిమితి ఇందుకు సాయపడుతుంది."
+            "value" : "సాధారణంగా 100% ఛార్జ్ కాకముందే ఛార్జర్‌ను తీసేయవచ్చు. ఆప్టిమైజ్ చేసిన బ్యాటరీ ఛార్జింగ్ ఆన్‌లో ఉంటే 80% దగ్గర ఛార్జింగ్ కొంతసేపు ఆగవచ్చు."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "รักษาระดับแบตไว้ที่ประมาณ 20% ถึง 80% จะถนอมเรามากกว่าชาร์จจนถึง 100% หรือใช้จนหมด เปิด “การชาร์จเพื่อถนอมแบตเตอรี่” หรือตั้งขีดจำกัดการชาร์จไว้ที่ 80–90% ก็ช่วยได้นะ"
+            "value" : "ปกติคุณถอดสายชาร์จก่อนถึง 100% ได้ เมื่อเปิด “การชาร์จเพื่อถนอมแบตเตอรี่” ไว้ iPhone อาจพักการชาร์จไว้ที่ 80% ชั่วคราว"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Şarjımı yaklaşık %20 ile %80 arasında tutmak, %100’e kadar doldurmaktan veya tamamen boşaltmaktan daha az yıpratır. İyileştirilmiş Pil Şarjı ya da %80–90 arası bir şarj sınırı bu konuda yardımcı olur."
+            "value" : "Genellikle pil %100’e ulaşmadan kabloyu çıkarabilirsin. İyileştirilmiş Pil Şarjı, şarj işlemini %80’de bir süre duraklatabilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мені легше, коли рівень заряду тримається приблизно від 20% до 80%, ніж коли мене заряджають до 100% або розряджають до нуля. Допоможе оптимізоване заряджання або ліміт заряду 80–90%."
+            "value" : "Зазвичай iPhone можна від’єднати від зарядного пристрою, не чекаючи 100%. Функція «Оптимізоване заряджання» може тимчасово призупинити заряджання на рівні 80%."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "چارج تقریباً ⁦20%⁩ سے ⁦80%⁩ کے درمیان رکھنے سے مجھ پر کم بوجھ پڑتا ہے۔ ⁦100%⁩ تک چارج کرنے یا سارا چارج ختم کرنے سے زیادہ بوجھ پڑتا ہے۔ آپٹمائزڈ چارجنگ استعمال کرنے یا ⁦80–90%⁩ کی حد مقرر کرنے سے اس میں مدد ملتی ہے۔"
+            "value" : "عام طور پر آپ ⁦100%⁩ چارج ہونے سے پہلے ہی چارجر ہٹا سکتے ہیں۔ آپٹمائزڈ بیٹری چارجنگ آن ہو تو ⁦80%⁩ پر چارجنگ کچھ دیر کے لیے رک سکتی ہے۔"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giữ mức pin khoảng 20% đến 80% sẽ nhẹ nhàng hơn cho mình so với sạc đến 100% hoặc dùng cạn pin. Bạn có thể bật Sạc pin được tối ưu hóa hoặc đặt giới hạn sạc ở 80–90%."
+            "value" : "Bạn thường có thể rút sạc trước khi pin đạt 100%. Khi bật Sạc pin được tối ưu hóa, iPhone có thể tạm dừng sạc ở mức 80%."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "让我的电量大致保持在 20% 到 80% 之间，比充到 100% 或用到没电更温和。开启“优化电池充电”或将充电上限设为 80–90% 可以帮上忙。"
+            "value" : "通常不用等到电量达到 100% 就可以拔掉充电线。开启“优化电池充电”后，iPhone 可能会在电量达到 80% 时暂停充电，稍后再继续。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "讓我的電量大致維持在 20% 到 80% 之間，比充到 100% 或把電用光更溫和。開啟「最佳化電池充電」或將充電上限設為 80–90% 都有幫助。"
+            "value" : "通常不用等到電量達到 100% 才拔掉充電線。開啟「最佳化電池充電」後，iPhone 可能會在電量達到 80% 時暫停充電，稍後再繼續。"
           }
         }
       }
@@ -14587,7 +14587,7 @@
         }
       }
     },
-    "Charging overnight won't \"overcharge\" me — modern iPhones stop at 100%. It's the heat and sitting at 100% for hours that add up, which Optimized Charging avoids." : {
+    "It’s OK to charge overnight. Optimized Battery Charging can reduce the time your battery spends fully charged." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14598,103 +14598,103 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Charging overnight won't \"overcharge\" me — modern iPhones stop at 100%. It's the heat and sitting at 100% for hours that add up, which Optimized Charging avoids."
+            "value" : "It’s OK to charge overnight. Optimized Battery Charging can reduce the time your battery spends fully charged."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "شحن البطارية طوال الليل لا يعرّضني «للشحن الزائد». تتوقف أجهزة iPhone الحديثة عن الشحن عند ⁦100%⁩. ما يرهقني مع الوقت هو الحرارة والبقاء عند ⁦100%⁩ لساعات طويلة. يقلّل «شحن البطارية المحسّن» مدة بقائي مشحونًا بالكامل."
+            "value" : "لا بأس بشحن البطارية طوال الليل. قد تقلّل ميزة «شحن البطارية المحسّن» الوقت الذي تبقى فيه البطارية مشحونة بالكامل."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "সারারাত চার্জে রাখলেও আমার অতিরিক্ত চার্জ হয় না। এখনকার iPhone 100% হলে চার্জ নেওয়া বন্ধ করে। গরম আর ঘণ্টার পর ঘণ্টা 100% চার্জে থাকলেই ধীরে ধীরে ক্ষতি হয়। অপ্টিমাইজড চার্জিং তা এড়াতে সাহায্য করে।"
+            "value" : "সারা রাত চার্জে রাখা যায়। অপ্টিমাইজড ব্যাটারি চার্জিং চালু থাকলে ব্যাটারি পুরো চার্জে থাকার সময় কমতে পারে।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carregar-me a la nit no em sobrecarrega. Els iPhone actuals aturen la càrrega al 100%. La calor i passar hores al 100% em desgasten amb el temps. La càrrega optimitzada ajuda a evitar-ho."
+            "value" : "Pots deixar l’iPhone carregant tota la nit. La càrrega optimitzada pot reduir el temps que la bateria es manté al 100%."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přes noc se „nepřebiju“. Moderní iPhone přestane nabíjet při 100 %. Postupně mi škodí teplo a dlouhé hodiny na 100 %. Tomu pomáhá předejít optimalizované nabíjení."
+            "value" : "iPhone můžeš nabíjet i přes noc. Optimalizované nabíjení může zkrátit dobu, po kterou je baterie plně nabitá."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeg bliver ikke overopladet, når du lader mig op om natten. Nyere iPhone-modeller stopper ved 100 %. Varme og mange timer på 100 % slider på mig over tid. Optimeret batteriopladning hjælper med at undgå det."
+            "value" : "Du kan godt oplade din iPhone natten over. Optimeret batteriopladning kan forkorte den tid, batteriet er fuldt opladet."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν κινδυνεύω από «υπερφόρτιση» τη νύχτα. Τα σύγχρονα iPhone σταματούν να φορτίζουν στο 100%. Η ζέστη και οι πολλές ώρες στο 100% με φθείρουν με τον καιρό. Η Βελτιστοποιημένη φόρτιση μπαταρίας μειώνει τον χρόνο που μένω πλήρως φορτισμένος."
+            "value" : "Μπορείς να φορτίζεις το iPhone όλη τη νύχτα. Η Βελτιστοποιημένη φόρτιση μπαταρίας μπορεί να μειώσει τον χρόνο που η μπαταρία παραμένει πλήρως φορτισμένη."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cargarme por la noche no me sobrecarga. Los iPhone actuales dejan de cargar al llegar al 100 %. El calor y pasar horas al 100 % me desgastan con el tiempo. La carga optimizada ayuda a evitarlo."
+            "value" : "Puedes dejar el iPhone cargando toda la noche. La carga optimizada puede reducir el tiempo que la batería permanece al 100 %."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cargarme toda la noche no me sobrecarga. Los iPhone actuales dejan de cargarse al llegar al 100 %. El calor y pasar horas al 100 % me desgastan con el tiempo. La recarga optimizada ayuda a evitarlo."
+            "value" : "Puedes dejar el iPhone cargando toda la noche. La recarga optimizada puede reducir el tiempo que la batería permanece al 100 %."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yön yli lataaminen ei ylilataa minua. Uusissa iPhone-malleissa lataus loppuu, kun varaus on 100 %. Kuumuus ja tuntikausien odottelu 100 %:n varauksessa kuluttavat minua ajan mittaan. Optimoitu akun lataus auttaa välttämään tätä."
+            "value" : "Voit ladata iPhonen yön yli. Optimoitu akun lataus voi lyhentää aikaa, jonka akku on täyteen ladattuna."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Me recharger la nuit ne risque pas de me surcharger. Les iPhone récents arrêtent la recharge à 100 %. La chaleur et les heures passées à 100 % finissent par m’user. La recharge optimisée aide à éviter ça."
+            "value" : "Tu peux laisser ton iPhone se recharger toute la nuit. La recharge optimisée peut réduire le temps que la batterie passe à pleine charge."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Me charger la nuit ne risque pas de me surcharger. Les iPhone récents arrêtent la charge à 100 %. La chaleur et les heures passées à 100 % finissent par m’user. La recharge optimisée aide à l’éviter."
+            "value" : "Tu peux laisser ton iPhone en charge toute la nuit. La recharge optimisée peut réduire la durée pendant laquelle la batterie reste entièrement chargée."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "આખી રાત ચાર્જ કરવાથી હું ઓવરચાર્જ થતો નથી. આજના iPhoneમાં 100% પર ચાર્જિંગ અટકી જાય છે. ગરમી અને કલાકો સુધી 100% ચાર્જ રહેવાથી ધીમે ધીમે અસર થાય છે. ઑપ્ટિમાઇઝ્ડ ચાર્જિંગ આને ટાળવામાં મદદ કરે છે."
+            "value" : "આખી રાત ચાર્જર જોડેલું રાખી શકો છો. ઑપ્ટિમાઇઝ્ડ બૅટરી ચાર્જિંગથી બૅટરી પૂરેપૂરી ચાર્જ થયેલી રહે તે સમય ઘટી શકે છે."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "טעינה בלילה לא גורמת ל״טעינת יתר״. במכשירי iPhone מודרניים הטעינה נעצרת ב-⁦100%⁩. מה ששוחק אותי עם הזמן הוא החום ושעות ארוכות ב-⁦100%⁩. טעינת סוללה ממוטבת מקצרת את הזמן שבו הסוללה מלאה."
+            "value" : "אפשר להטעין את ה־iPhone כל הלילה. טעינת סוללה ממוטבת יכולה לקצר את הזמן שבו הסוללה טעונה במלואה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "रात भर चार्ज करने से मैं ओवरचार्ज नहीं होता। आजकल के iPhone में 100% पर चार्जिंग रुक जाती है। गर्मी और घंटों 100% पर रहने से धीरे-धीरे असर पड़ता है। ऑप्टिमाइज़्ड चार्जिंग इससे बचने में मदद करती है।"
+            "value" : "आप iPhone को रात भर चार्ज पर छोड़ सकते हैं। ऑप्टिमाइज़्ड बैटरी चार्जिंग से बैटरी के पूरी तरह चार्ज रहने का समय कम हो सकता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preko noći se neću „prepuniti”. Noviji modeli uređaja iPhone prestaju se puniti na 100 %. S vremenom mi štete toplina i sati provedeni na 100 %. Optimizirano punjenje pomaže to izbjeći."
+            "value" : "iPhone možeš puniti preko noći. Optimizirano punjenje baterije može skratiti vrijeme tijekom kojeg je baterija potpuno napunjena."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Éjszaka sem töltődöm túl. Az újabb iPhone-modellek 100%-nál leállítják a töltést. A hő és a 100%-on töltött hosszú órák idővel megviselnek. Az optimalizált töltés segít ezt elkerülni."
+            "value" : "Nyugodtan töltheted az iPhone-t éjszaka is. Az optimalizált akkutöltés lerövidítheti azt az időt, amíg az akkumulátor teljesen fel van töltve."
           }
         },
         "id" : {
@@ -14706,7 +14706,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ricaricarmi di notte non mi sovraccarica. Gli iPhone moderni interrompono la ricarica al 100%. A lungo andare, il calore e le ore passate al 100% mi usurano. Il caricamento ottimizzato aiuta a evitarlo."
+            "value" : "Puoi lasciare l’iPhone in carica tutta la notte. Il caricamento ottimizzato può ridurre il tempo in cui la batteria resta completamente carica."
           }
         },
         "ja" : {
@@ -14718,7 +14718,7 @@
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ರಾತ್ರಿಯಿಡೀ ಚಾರ್ಜ್ ಮಾಡಿದರೂ ನಾನು ಅಗತ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚು ಚಾರ್ಜ್ ಆಗುವುದಿಲ್ಲ. ಇಂದಿನ iPhone ಮಾದರಿಗಳಲ್ಲಿ 100% ಆದಾಗ ಚಾರ್ಜಿಂಗ್ ನಿಲ್ಲುತ್ತದೆ. ಬಿಸಿ ಮತ್ತು ಗಂಟೆಗಟ್ಟಲೆ 100% ಚಾರ್ಜ್ ಇರುವುದು ಕ್ರಮೇಣ ಹಾನಿ ಮಾಡುತ್ತವೆ. ಆಪ್ಟಿಮೈಸ್ ಮಾಡಿದ ಚಾರ್ಜಿಂಗ್ ಇದನ್ನು ತಪ್ಪಿಸಲು ನೆರವಾಗುತ್ತದೆ."
+            "value" : "ರಾತ್ರಿಯಿಡೀ iPhone ಅನ್ನು ಚಾರ್ಜ್‌ಗೆ ಹಾಕಿಡಬಹುದು. ಆಪ್ಟಿಮೈಸ್ ಮಾಡಿದ ಬ್ಯಾಟರಿ ಚಾರ್ಜಿಂಗ್‌ನಿಂದ ಬ್ಯಾಟರಿ ಪೂರ್ಣ ಚಾರ್ಜ್‌ನಲ್ಲಿರುವ ಸಮಯ ಕಡಿಮೆಯಾಗಬಹುದು."
           }
         },
         "ko" : {
@@ -14730,13 +14730,13 @@
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "രാത്രി മുഴുവൻ ചാർജ് ചെയ്താലും ഞാൻ അമിതമായി ചാർജാകില്ല. ഇന്നത്തെ iPhone മോഡലുകളിൽ 100% ആകുമ്പോൾ ചാർജിങ് നിൽക്കും. ചൂടും മണിക്കൂറുകളോളം 100% ചാർജിൽ തുടരുന്നതുമാണ് ക്രമേണ ദോഷം ചെയ്യുന്നത്. ഒപ്റ്റിമൈസ് ചെയ്ത ചാർജിങ് അത് ഒഴിവാക്കാൻ സഹായിക്കും."
+            "value" : "രാത്രി മുഴുവൻ iPhone ചാർജിൽ ഇടാം. ഒപ്റ്റിമൈസ് ചെയ്ത ബാറ്ററി ചാർജിങ് വഴി ബാറ്ററി പൂർണ ചാർജിൽ തുടരുന്ന സമയം കുറഞ്ഞേക്കാം."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "रात्रभर चार्ज केलं तरी मी ओव्हरचार्ज होत नाही. आताचे iPhone 100% वर चार्जिंग थांबवतात. उष्णता आणि तासन्‌तास 100% चार्ज राहणं याचा हळूहळू परिणाम होतो. ऑप्टिमाइझ केलेलं चार्जिंग हे टाळायला मदत करतं."
+            "value" : "iPhone रात्रभर चार्जिंगला लावून ठेवला तरी चालतो. ऑप्टिमाइझ केलेल्या बॅटरी चार्जिंगमुळे बॅटरी पूर्ण चार्ज असण्याचा कालावधी कमी होऊ शकतो."
           }
         },
         "ms" : {
@@ -14748,85 +14748,85 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als je me ’s nachts oplaadt, raak ik niet overladen. Moderne iPhones stoppen bij 100%. Warmte en urenlang op 100% blijven zorgen op den duur voor slijtage. Geoptimaliseerd opladen helpt dit te voorkomen."
+            "value" : "Je kunt je iPhone gerust ’s nachts opladen. Geoptimaliseerd opladen kan de tijd verkorten dat de batterij volledig is opgeladen."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Å lade om natten fører ikke til overlading. Nyere iPhone-modeller stopper ved 100 %. Varme og mange timer på 100 % sliter på meg over tid. Optimalisert batterilading bidrar til å unngå dette."
+            "value" : "Det er greit å lade iPhone over natten. Optimalisert batterilading kan redusere tiden batteriet er fulladet."
           }
         },
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ରାତିସାରା ଚାର୍ଜ କଲେ ବି ମୁଁ ଆବଶ୍ୟକତାଠାରୁ ଅଧିକ ଚାର୍ଜ ହୁଏ ନାହିଁ। ଏବେକାର iPhone ରେ 100% ହେଲେ ଚାର୍ଜିଂ ବନ୍ଦ ହୁଏ। ଗରମ ଓ ଘଣ୍ଟା ଘଣ୍ଟା ଧରି 100% ଚାର୍ଜ ରହିବା ଧୀରେ ଧୀରେ କ୍ଷତି କରେ। ଅପ୍ଟିମାଇଜ୍ ହୋଇଥିବା ଚାର୍ଜିଂ ଏହା ଏଡ଼ାଇବାରେ ସାହାଯ୍ୟ କରେ।"
+            "value" : "ରାତିସାରା iPhone ଚାର୍ଜରେ ରଖିପାରିବେ। ଅପ୍ଟିମାଇଜ୍ ହୋଇଥିବା ବ୍ୟାଟେରି ଚାର୍ଜିଂ ଯୋଗୁଁ ବ୍ୟାଟେରି ପୂରା ଚାର୍ଜରେ ରହିବା ସମୟ କମିପାରେ।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਰਾਤ ਭਰ ਚਾਰਜ ਕਰਨ ਨਾਲ ਮੈਂ ਓਵਰਚਾਰਜ ਨਹੀਂ ਹੁੰਦਾ। ਅੱਜਕੱਲ੍ਹ ਦੇ iPhone ਵਿੱਚ 100% ’ਤੇ ਚਾਰਜਿੰਗ ਰੁਕ ਜਾਂਦੀ ਹੈ। ਗਰਮੀ ਅਤੇ ਘੰਟਿਆਂ ਤੱਕ 100% ਚਾਰਜ ਰਹਿਣ ਦਾ ਹੌਲੀ-ਹੌਲੀ ਅਸਰ ਪੈਂਦਾ ਹੈ। ਔਪਟੀਮਾਈਜ਼ਡ ਚਾਰਜਿੰਗ ਇਸ ਤੋਂ ਬਚਾਉਂਦੀ ਹੈ।"
+            "value" : "ਤੁਸੀਂ iPhone ਰਾਤ ਭਰ ਚਾਰਜ ’ਤੇ ਛੱਡ ਸਕਦੇ ਹੋ। ਔਪਟੀਮਾਈਜ਼ਡ ਬੈਟਰੀ ਚਾਰਜਿੰਗ ਨਾਲ ਬੈਟਰੀ ਦੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਚਾਰਜ ਰਹਿਣ ਦਾ ਸਮਾਂ ਘਟ ਸਕਦਾ ਹੈ।"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nocne ładowanie mnie nie przeładuje. Nowsze modele iPhone’a przestają się ładować przy 100%. To ciepło i wiele godzin na poziomie 100% stopniowo zużywają baterię. Zoptymalizowane ładowanie baterii skraca czas na pełnym naładowaniu."
+            "value" : "Możesz ładować iPhone’a przez noc. Zoptymalizowane ładowanie baterii może skrócić czas, przez który bateria pozostaje w pełni naładowana."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carregar durante a noite não me sobrecarrega. Os modelos recentes de iPhone param de carregar em 100%. Com o tempo, o calor e as horas em 100% me desgastam. O Carregamento Otimizado ajuda a evitar isso."
+            "value" : "Tudo bem deixar o iPhone carregando à noite. O Carregamento Otimizado pode reduzir o tempo que a bateria fica com carga completa."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carregar-me durante a noite não me sobrecarrega. Os modelos recentes de iPhone param de carregar aos 100%. Com o tempo, o calor e as horas passadas a 100% desgastam-me. O carregamento otimizado ajuda a evitar isso."
+            "value" : "Podes deixar o iPhone a carregar durante a noite. O carregamento otimizado pode reduzir o tempo em que a bateria se mantém totalmente carregada."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Încărcarea peste noapte nu mă supraîncarcă. Modelele recente de iPhone opresc încărcarea la 100%. Căldura și orele petrecute la 100% mă uzează în timp. Încărcarea optimizată ajută la evitarea acestor efecte."
+            "value" : "Poți lăsa iPhone-ul la încărcat peste noapte. Încărcarea optimizată poate reduce timpul în care bateria rămâne complet încărcată."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зарядка на ночь не приводит к избыточному заряду. Современные модели iPhone прекращают зарядку при 100%. Со временем меня изнашивают нагрев и долгие часы при 100% заряда. «Оптимизированная зарядка» сокращает время на полном заряде."
+            "value" : "iPhone можно оставлять на зарядке на ночь. «Оптимизированная зарядка» может сократить время, в течение которого аккумулятор остаётся полностью заряженным."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cez noc sa „neprebijem“. Moderný iPhone sa pri 100 % prestane nabíjať. Postupne mi škodí teplo a dlhé hodiny na 100 %. Optimalizované nabíjanie tomu pomáha predchádzať."
+            "value" : "iPhone môžeš nabíjať aj cez noc. Optimalizované nabíjanie môže skrátiť čas, počas ktorého je batéria úplne nabitá."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Če me polniš čez noč, se ne bom »prenapolnil«. Sodobni iPhone se pri 100 % neha polniti. Sčasoma mi škodijo vročina in dolge ure pri 100 %. Optimizirano polnjenje pomaga to preprečiti."
+            "value" : "iPhone lahko polniš tudi čez noč. Optimizirano polnjenje lahko skrajša čas, ko je baterija povsem napolnjena."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jag blir inte överladdad om du laddar mig över natten. Nyare iPhone-modeller slutar ladda vid 100 %. Värme och många timmar på 100 % sliter på mig med tiden. Optimerad batteriladdning hjälper till att undvika det."
+            "value" : "Det går bra att ladda din iPhone över natten. Optimerad batteriladdning kan förkorta tiden som batteriet är fulladdat."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "இரவு முழுவதும் சார்ஜ் செய்தாலும் அளவுக்கு மீறி சார்ஜ் ஆகாது. இப்போதைய iPhone மாடல்களில் 100% ஆனதும் சார்ஜிங் நின்றுவிடும். வெப்பமும் பல மணி நேரம் 100% சார்ஜில் இருப்பதும்தான் நாளடைவில் பாதிக்கும். மேம்படுத்தப்பட்ட சார்ஜிங் இதைத் தவிர்க்க உதவும்."
+            "value" : "இரவு முழுவதும் iPhone-ஐ சார்ஜ் செய்யலாம். மேம்படுத்தப்பட்ட பேட்டரி சார்ஜிங் மூலம் பேட்டரி முழு சார்ஜில் இருக்கும் நேரத்தைக் குறைக்க முடியும்."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "రాత్రంతా ఛార్జ్ చేసినా అవసరానికి మించి ఛార్జ్ కాను. ఇప్పటి iPhone మోడళ్లలో 100% వద్ద ఛార్జింగ్ ఆగుతుంది. వేడి, గంటల తరబడి 100% ఛార్జ్‌తో ఉండటం క్రమంగా హాని చేస్తాయి. ఆప్టిమైజ్ చేసిన ఛార్జింగ్ దీన్ని నివారించడంలో సాయపడుతుంది."
+            "value" : "రాత్రంతా iPhone‌ను ఛార్జింగ్‌లో ఉంచవచ్చు. ఆప్టిమైజ్ చేసిన బ్యాటరీ ఛార్జింగ్ వల్ల బ్యాటరీ పూర్తి ఛార్జ్‌తో ఉండే సమయం తగ్గవచ్చు."
           }
         },
         "th" : {
@@ -14838,37 +14838,37 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gece boyunca şarjda kalırsam “aşırı şarj” olmam. Yeni iPhone modelleri %100’e ulaşınca şarjı durdurur. Beni zamanla yıpratan şey ısı ve saatlerce %100’de kalmak. İyileştirilmiş Pil Şarjı tam dolu kaldığım süreyi kısaltır."
+            "value" : "iPhone’unu gece boyunca şarjda bırakabilirsin. İyileştirilmiş Pil Şarjı, pilin tam dolu kaldığı süreyi kısaltabilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заряджання вночі не призведе до надмірного заряду. Сучасні моделі iPhone припиняють заряджання на 100%. З часом мене зношують нагрівання й довгі години зі 100% заряду. Оптимізоване заряджання скорочує час на повному заряді."
+            "value" : "iPhone можна залишати на заряджанні на ніч. Оптимізоване заряджання може скоротити час, протягом якого акумулятор залишається повністю зарядженим."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رات بھر چارج کرنے سے میں اوورچارج نہیں ہوتا۔ آج کل کے iPhone پر ⁦100%⁩ ہوتے ہی چارجنگ رک جاتی ہے۔ گرمی اور گھنٹوں ⁦100%⁩ پر رہنے کا رفتہ رفتہ اثر پڑتا ہے۔ آپٹمائزڈ چارجنگ اس سے بچنے میں مدد دیتی ہے۔"
+            "value" : "آپ رات بھر iPhone چارج پر لگا چھوڑ سکتے ہیں۔ آپٹمائزڈ بیٹری چارجنگ سے بیٹری کے مکمل چارج رہنے کا وقت کم ہو سکتا ہے۔"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sạc qua đêm không khiến mình bị “sạc quá mức”. Các mẫu iPhone hiện nay dừng sạc ở 100%. Nhiệt và việc giữ pin ở 100% hàng giờ mới là những yếu tố gây hao mòn dần. Sạc pin được tối ưu hóa giúp giảm thời gian pin ở mức đầy."
+            "value" : "Bạn có thể sạc iPhone qua đêm. Tính năng Sạc pin được tối ưu hóa có thể rút ngắn thời gian pin ở mức đầy."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "整夜充电不会让我“过充”，现在的 iPhone 充到 100% 就会停止充电。高温和长时间保持 100% 电量才会逐渐造成损耗。“优化电池充电”有助于缩短满电时间。"
+            "value" : "可以给 iPhone 整夜充电。“优化电池充电”有助于缩短电池保持满电的时间。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "充一整晚不會讓我「過度充電」，現在的 iPhone 充到 100% 就會停止充電。高溫和長時間維持 100% 電量才會逐漸造成損耗。「最佳化電池充電」能縮短維持滿電的時間。"
+            "value" : "可以讓 iPhone 充電一整晚。「最佳化電池充電」有助於縮短電池維持滿電的時間。"
           }
         }
       }
