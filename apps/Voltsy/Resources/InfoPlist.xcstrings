@@ -6,7 +6,283 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit deiner Erlaubnis können Werbepartner dir passendere Werbung zeigen. Ohne Tracking kannst du Voltsy weiterhin nutzen. Voltsy Pro ist werbefrei."
+            "value" : "Wenn du Tracking erlaubst, können unsere Werbepartner deine Aktivitäten in Apps und auf Websites nutzen, um Werbung zu personalisieren. Du kannst das Tracking ablehnen und Voltsy weiter nutzen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you allow tracking, our ad partners can use your activity across apps and websites to personalize ads. You can decline tracking and still use Voltsy."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا سمحت بالتتبع، يمكن لشركائنا الإعلانيين استخدام نشاطك عبر التطبيقات والمواقع الإلكترونية لتخصيص الإعلانات. يمكنك رفض التتبع ومواصلة استخدام Voltsy."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ট্র্যাকিংয়ের অনুমতি দিলে আমাদের বিজ্ঞাপন সহযোগীরা বিভিন্ন অ্যাপ ও ওয়েবসাইটে আপনার কার্যকলাপ অনুযায়ী বিজ্ঞাপন দেখাতে পারবে। ট্র্যাকিংয়ের অনুমতি না দিলেও আপনি Voltsy ব্যবহার করতে পারবেন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si permets el seguiment, els nostres socis publicitaris poden utilitzar la teva activitat en diferents apps i llocs web per personalitzar els anuncis. Pots rebutjar el seguiment i continuar utilitzant Voltsy."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokud sledování povolíte, naši reklamní partneři můžou používat údaje o vaší aktivitě v různých aplikacích a na webech k přizpůsobení reklam. Sledování můžete odmítnout a Voltsy používat dál."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis du tillader sporing, kan vores annoncepartnere bruge din aktivitet på tværs af apps og websteder til at tilpasse annoncer. Du kan afvise sporing og stadig bruge Voltsy."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αν επιτρέψεις την ανίχνευση, οι διαφημιστικοί συνεργάτες μας μπορούν να χρησιμοποιούν τη δραστηριότητά σου σε εφαρμογές και ιστότοπους για να εξατομικεύουν τις διαφημίσεις. Μπορείς να αρνηθείς την ανίχνευση και να συνεχίσεις να χρησιμοποιείς το Voltsy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si permites el rastreo, nuestros socios publicitarios pueden usar tu actividad en apps y sitios web para personalizar los anuncios. Puedes rechazar el rastreo y seguir usando Voltsy."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si permites el rastreo, nuestros socios publicitarios pueden usar tu actividad en distintas apps y sitios web para personalizar los anuncios. Puedes rechazar el rastreo y seguir usando Voltsy."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos sallit seurannan, mainoskumppanimme voivat käyttää toimintaasi eri apeissa ja verkkosivustoilla mainosten yksilöintiin. Voit kieltää seurannan ja jatkaa Voltsyn käyttöä."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si tu autorises le suivi, nos partenaires publicitaires peuvent utiliser ton activité dans les apps et sur les sites Web pour personnaliser les annonces. Tu peux refuser le suivi et continuer d’utiliser Voltsy."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si tu autorises le suivi, nos partenaires publicitaires peuvent utiliser ton activité dans les apps et sur les sites web pour personnaliser les publicités. Tu peux refuser le suivi et continuer à utiliser Voltsy."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે ટ્રૅક કરવાની પરવાનગી આપો તો અમારા જાહેરાત ભાગીદારો જુદી જુદી ઍપ અને વેબસાઇટ પરની તમારી પ્રવૃત્તિનો ઉપયોગ તમને અનુરૂપ જાહેરાતો બતાવવા માટે કરી શકે છે. તમે ટ્રૅક કરવાની પરવાનગી આપ્યા વિના પણ Voltsy વાપરી શકો છો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אם יינתן אישור למעקב, שותפי הפרסום שלנו יוכלו להשתמש בפעילות שלך ביישומים ובאתרים שונים כדי להתאים לך מודעות. אפשר לסרב למעקב ולהמשיך להשתמש ב-Voltsy."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर आप ट्रैकिंग की अनुमति देते हैं, तो हमारे विज्ञापन पार्टनर अलग-अलग ऐप्स और वेबसाइटों पर आपकी गतिविधि का इस्तेमाल विज्ञापनों को आपकी रुचि के मुताबिक़ ढालने के लिए कर सकते हैं। आप ट्रैकिंग की अनुमति दिए बिना भी Voltsy इस्तेमाल कर सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako dopustiš praćenje, naši oglašivački partneri mogu upotrebljavati podatke o tvojoj aktivnosti u različitim aplikacijama i na web-stranicama za prilagodbu oglasa. Možeš odbiti praćenje i nastaviti upotrebljavati Voltsy."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha engedélyezed a követést, hirdetési partnereink felhasználhatják a különböző appokban és webhelyeken végzett tevékenységedet a hirdetések személyre szabásához. Ha elutasítod a követést, továbbra is használhatod a Voltsyt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika Anda mengizinkan pelacakan, mitra iklan kami dapat menggunakan aktivitas Anda di berbagai app dan situs web untuk mempersonalisasi iklan. Anda dapat menolak pelacakan dan tetap menggunakan Voltsy."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se consenti il tracciamento, i nostri partner pubblicitari possono usare la tua attività su app e siti web per personalizzare gli annunci. Puoi rifiutare il tracciamento e continuare a usare Voltsy."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トラッキングを許可すると、提携する広告会社が複数のアプリやWebサイトでの利用状況をもとに、広告をパーソナライズできるようになります。トラッキングを許可しなくてもVoltsyを利用できます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನೀವು ಟ್ರ್ಯಾಕಿಂಗ್‌ಗೆ ಅನುಮತಿ ನೀಡಿದರೆ, ನಿಮಗೆ ತಕ್ಕ ಜಾಹೀರಾತುಗಳನ್ನು ತೋರಿಸಲು ನಮ್ಮ ಜಾಹೀರಾತು ಪಾಲುದಾರರು ವಿವಿಧ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿನ ನಿಮ್ಮ ಚಟುವಟಿಕೆಯನ್ನು ಬಳಸಬಹುದು. ಟ್ರ್ಯಾಕಿಂಗ್‌ಗೆ ಅನುಮತಿ ನೀಡದಿದ್ದರೂ ನೀವು Voltsy ಬಳಸಬಹುದು."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추적을 허용하면 광고 파트너가 여러 앱과 웹사이트에서의 활동을 맞춤형 광고에 사용할 수 있습니다. 추적을 허용하지 않아도 Voltsy를 계속 사용할 수 있습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ട്രാക്കിങ് അനുവദിച്ചാൽ, നിങ്ങൾക്ക് അനുയോജ്യമായ പരസ്യങ്ങൾ കാണിക്കാൻ ഞങ്ങളുടെ പരസ്യ പങ്കാളികൾക്ക് വിവിധ ആപ്പുകളിലും വെബ്സൈറ്റുകളിലുമുള്ള നിങ്ങളുടെ പ്രവർത്തനം ഉപയോഗിക്കാം. ട്രാക്കിങ് അനുവദിക്കാതെയും നിങ്ങൾക്ക് Voltsy ഉപയോഗിക്കാം."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुम्ही ट्रॅकिंगला परवानगी दिल्यास, आमचे जाहिरात भागीदार तुमच्या आवडीनुसार जाहिराती दाखवण्यासाठी तुम्ही विविध ॲप्समध्ये आणि वेबसाइटवर काय करता याची माहिती वापरू शकतात. ट्रॅकिंगची परवानगी दिली नाही तरी तुम्ही Voltsy वापरू शकता."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika anda membenarkan penjejakan, rakan pengiklanan kami boleh menggunakan aktiviti anda merentas app dan tapak web untuk memperibadikan iklan. Anda boleh menolak penjejakan dan terus menggunakan Voltsy."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je tracking toestaat, kunnen onze advertentiepartners je activiteit in apps en op websites gebruiken om advertenties op jou af te stemmen. Je kunt tracking weigeren en Voltsy blijven gebruiken."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis du tillater sporing, kan annonsepartnerne våre bruke aktiviteten din på tvers av apper og nettsteder til å tilpasse annonser. Du kan si nei til sporing og fortsatt bruke Voltsy."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପଣ ଟ୍ରାକିଂ ପାଇଁ ଅନୁମତି ଦେଲେ, ଆମ ବିଜ୍ଞାପନ ସହଯୋଗୀମାନେ ଆପଣଙ୍କ ପସନ୍ଦ ଅନୁସାରେ ବିଜ୍ଞାପନ ଦେଖାଇବା ପାଇଁ ବିଭିନ୍ନ ଆପ୍ ଓ ୱେବସାଇଟରେ ଆପଣଙ୍କ କାର୍ଯ୍ୟକଳାପର ତଥ୍ୟ ବ୍ୟବହାର କରିପାରିବେ। ଟ୍ରାକିଂ ପାଇଁ ଅନୁମତି ନ ଦେଲେ ମଧ୍ୟ ଆପଣ Voltsy ବ୍ୟବହାର କରିପାରିବେ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜੇ ਤੁਸੀਂ ਟ੍ਰੈਕਿੰਗ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਤਾਂ ਸਾਡੇ ਇਸ਼ਤਿਹਾਰ ਭਾਈਵਾਲ ਵੱਖ-ਵੱਖ ਐਪਾਂ ਤੇ ਵੈੱਬਸਾਈਟਾਂ ’ਤੇ ਤੁਹਾਡੀ ਸਰਗਰਮੀ ਨੂੰ ਤੁਹਾਡੀ ਪਸੰਦ ਮੁਤਾਬਕ ਇਸ਼ਤਿਹਾਰ ਦਿਖਾਉਣ ਲਈ ਵਰਤ ਸਕਦੇ ਹਨ। ਟ੍ਰੈਕਿੰਗ ਦੀ ਇਜਾਜ਼ਤ ਦਿੱਤੇ ਬਿਨਾਂ ਵੀ ਤੁਸੀਂ Voltsy ਵਰਤ ਸਕਦੇ ਹੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli zezwolisz na śledzenie, nasi partnerzy reklamowi będą mogli wykorzystywać Twoją aktywność w różnych aplikacjach i witrynach do personalizacji reklam. Możesz nie wyrazić zgody na śledzenie i nadal korzystać z Voltsy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você permitir o rastreamento, nossos parceiros de publicidade poderão usar sua atividade em apps e sites para personalizar os anúncios. Você pode recusar o rastreamento e continuar usando o Voltsy."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se permitires o seguimento, os nossos parceiros de publicidade podem usar a tua atividade em apps e sites para personalizar os anúncios. Podes recusar o seguimento e continuar a utilizar a app Voltsy."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dacă permiți urmărirea, partenerii noștri de publicitate pot folosi activitatea ta din aplicații și de pe site-uri pentru a personaliza reclamele. Poți refuza urmărirea și folosi în continuare aplicația Voltsy."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если вы разрешите отслеживание, наши рекламные партнёры смогут использовать ваши действия в разных приложениях и на сайтах для персонализации рекламы. Можно запретить отслеживание и продолжать пользоваться Voltsy."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ak povolíte sledovanie, naši reklamní partneri môžu vašu aktivitu v rôznych apkách a na webových stránkach použiť na prispôsobenie reklám. Sledovanie môžete odmietnuť a Voltsy používať aj naďalej."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Če dovoliš sledenje, lahko naši oglaševalski partnerji tvojo dejavnost v aplikacijah in na spletnih mestih uporabijo za prilagajanje oglasov. Sledenje lahko zavrneš in še vedno uporabljaš aplikacijo Voltsy."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om du tillåter spårning kan våra annonspartner använda uppgifter om din aktivitet i olika appar och på webbplatser för att anpassa annonser till dig. Du kan neka spårning och ändå använda Voltsy."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கண்காணிப்பை அனுமதித்தால், எங்கள் விளம்பரக் கூட்டாளர்கள் பல்வேறு செயலிகளிலும் இணையதளங்களிலும் உங்கள் செயல்பாட்டைப் பயன்படுத்தி உங்களுக்கு ஏற்ற விளம்பரங்களைக் காட்டலாம். கண்காணிப்புக்கு அனுமதி அளிக்காமலும் Voltsy செயலியைப் பயன்படுத்தலாம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీరు ట్రాకింగ్‌కు అనుమతిస్తే, మా ప్రకటన భాగస్వాములు వివిధ యాప్‌లు, వెబ్‌సైట్లలో మీ కార్యకలాపాలను ఉపయోగించి ప్రకటనలను మీ ఆసక్తులకు అనుగుణంగా మార్చవచ్చు. ట్రాకింగ్‌కు అనుమతి ఇవ్వకపోయినా మీరు Voltsyని ఉపయోగించవచ్చు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากคุณอนุญาตให้ติดตาม พันธมิตรโฆษณาของเราสามารถใช้กิจกรรมของคุณในแอปและเว็บไซต์ต่าง ๆ เพื่อปรับโฆษณาให้เหมาะกับคุณได้ คุณปฏิเสธการติดตามและใช้ Voltsy ต่อได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takibe izin verirseniz reklam iş ortaklarımız, reklamları kişiselleştirmek için uygulamalardaki ve web sitelerindeki etkinliklerinizi kullanabilir. Takibi reddetseniz de Voltsy’yi kullanmaya devam edebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо ви дозволите відстеження, наші рекламні партнери зможуть використовувати ваші дії в різних програмах і на сайтах для персоналізації реклами. Можна відмовитися від відстеження й далі користуватися Voltsy."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اگر آپ ٹریکنگ کی اجازت دیں تو ہمارے اشتہاری شراکت دار مختلف ایپس اور ویب سائٹس پر آپ کی سرگرمی استعمال کر کے آپ کی پسند کے مطابق اشتہارات دکھا سکتے ہیں۔ آپ ٹریکنگ کی اجازت دیے بغیر بھی Voltsy استعمال کر سکتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu bạn cho phép theo dõi, các đối tác quảng cáo của chúng tôi có thể dùng hoạt động của bạn trên các ứng dụng và trang web để cá nhân hóa quảng cáo. Bạn có thể từ chối cho phép theo dõi và tiếp tục dùng Voltsy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果你允许跟踪，我们的广告合作伙伴可以利用你在不同 App 和网站上的活动来提供个性化广告。即使拒绝跟踪，你也可以继续使用 Voltsy。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果你允許追蹤，我們的廣告合作夥伴可以使用你在不同 App 和網站上的活動來提供個人化廣告。即使拒絕追蹤，你也可以繼續使用 Voltsy。"
           }
         }
       }
