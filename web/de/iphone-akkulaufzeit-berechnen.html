@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin">
+<title>iPhone-Akkulaufzeit berechnen – wie lange hält der Akku noch? | Voltsy</title>
+<meta name="description" content="Schätze mit zwei Akkuständen und dem Zeitabstand, wie lange dein iPhone noch bis 15 % und bis 0 % durchhält. Kostenlos und direkt im Browser.">
+<meta property="og:title" content="Wie lange hält mein iPhone-Akku noch?">
+<meta property="og:description" content="Gib zwei Akkustände ein und schätze, wie viel Zeit dir bis 15 % und bis 0 % bleibt.">
+<meta property="og:site_name" content="Voltsy">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://voltsy.vercel.app/de/iphone-akkulaufzeit-berechnen.html">
+<meta property="og:image" content="https://voltsy.vercel.app/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Volt, das grüne Akku-Maskottchen von Voltsy">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/aso-tokens.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/battery-hours.css">
+<script type="module" src="/battery-hours.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Voltsy Akkulaufzeit-Rechner für das iPhone",
+  "description": "Berechnet aus zwei Akkuständen und dem Zeitabstand die geschätzte Restlaufzeit bis 15 % und bis 0 % bei gleichbleibendem Verbrauch.",
+  "url": "https://voltsy.vercel.app/de/iphone-akkulaufzeit-berechnen.html",
+  "inLanguage": "de",
+  "applicationCategory": "UtilitiesApplication",
+  "browserRequirements": "JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+<!-- aso:head:start -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#40B860">
+<meta name="apple-itunes-app" content="app-id=6778094814, affiliate-data=pt=128877661&amp;ct=laufzeit-de-banner&amp;mt=8, app-argument=https://voltsy.vercel.app/de/iphone-akkulaufzeit-berechnen.html">
+<link rel="canonical" href="https://voltsy.vercel.app/de/iphone-akkulaufzeit-berechnen.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<!-- aso:head:end -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap-wide">
+      <a class="brandmark" href="/"><img src="/icon-192.png" width="30" height="30" alt=""> Voltsy</a>
+      <nav aria-label="Weitere Tipps"><a href="/de/iphone-ladeerinnerung-80-prozent.html">80-%-Ladeerinnerung</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap-wide calculator">
+      <div class="question">
+        <span class="eyebrow">Akkulaufzeit berechnen</span>
+        <h1>Wie lange hält mein iPhone-Akku noch?</h1>
+        <p class="lede">Lies den Akkustand zweimal im Abstand von 5 bis 30 Minuten ab. Lade dein iPhone in dieser Zeit nicht auf.</p>
+      </div>
+
+      <div id="laufzeit">
+        <fieldset disabled>
+          <legend class="sr-only">Akkustände in Prozent und Zeitabstand in Minuten</legend>
+          <div class="tools">
+            <strong id="mode">Rechenbeispiel</strong>
+            <button type="button">Eigene Werte eingeben</button>
+          </div>
+          <div class="readings">
+            <label>Vorher<span class="sr-only"> in Prozent</span>
+              <span class="entry">
+                <input id="before" inputmode="numeric" autocomplete="off" enterkeyhint="next" value="80" aria-describedby="feedback">
+                <span aria-hidden="true">%</span>
+              </span>
+            </label>
+            <label>Jetzt<span class="sr-only"> in Prozent</span>
+              <span class="entry">
+                <input id="current" inputmode="numeric" autocomplete="off" enterkeyhint="next" value="75" aria-describedby="feedback">
+                <span aria-hidden="true">%</span>
+              </span>
+            </label>
+            <label>Abstand<span class="sr-only"> in Minuten</span>
+              <span class="entry">
+                <input id="elapsed" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="10" aria-describedby="feedback">
+                <span aria-hidden="true">Min.</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="estimate" role="status" aria-atomic="true">
+          <div id="times">
+            <p>Geschätzte Restlaufzeit bis 0 %</p>
+            <strong id="empty">2 Std. 30 Min.</strong>
+            <div class="cell" aria-hidden="true"></div>
+            <p class="reserve">Bis 15 % Reserve <strong id="reserve">2 Std.</strong></p>
+          </div>
+          <p id="feedback" hidden></p>
+        </div>
+        <noscript><p class="note">Für eigene Werte brauchst du JavaScript. Unten steht der Rechenweg.</p></noscript>
+        <p class="note">Die Seite liest deinen Akku nicht aus. Deine Eingaben bleiben im Browser.</p>
+      </div>
+
+      <div class="download">
+        <p><strong>Ohne Ablesen und Eintippen?</strong><br>Voltsy schätzt die Zeit bis 0 % direkt auf dem iPhone.</p>
+        <div class="cta">
+          <a class="aso-badge" data-aso-cta="laufzeit-de" href="https://apps.apple.com/app/id6778094814?ct=laufzeit-de&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-de.svg" alt="Voltsy im App Store laden" width="165" height="55"></a>
+          <span class="cta-meta">Kostenlos ab iOS 26.<br>Pro ist optional.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap guide">
+      <h2>Was sagen die beiden Zeiten aus?</h2>
+      <p>Die Rechnung geht davon aus, dass dein iPhone weiter genauso viel Strom verbraucht wie zwischen den beiden Messungen. Die Zeit bis 15 % hilft dir, eine Reserve einzuplanen. Die Zeit bis 0 % ist eine Hochrechnung. Du musst den Akku dafür nicht leerlaufen lassen.</p>
+      <p>Schon ein Wechsel vom Lesen zur Navigation kann die Restlaufzeit deutlich verkürzen. Bei nur einem Prozentpunkt Unterschied wirkt sich die Rundung der Anzeige besonders stark aus. Miss dann noch einmal über einen längeren Zeitraum von höchstens 30 Minuten.</p>
+      <h2>So rechnest du das Beispiel nach</h2>
+      <p>Der Akkustand fällt in 10 Minuten von 80 % auf 75 %. Das sind 5 Prozentpunkte. Für einen Prozentpunkt braucht das iPhone bei diesem Verbrauch also 2 Minuten.</p>
+      <ul>
+        <li><strong>Bis 15 %</strong> bleiben 60 Prozentpunkte. Das ergibt 120 Minuten oder 2 Stunden.</li>
+        <li><strong>Bis 0 %</strong> bleiben 75 Prozentpunkte. Das ergibt 150 Minuten oder 2 Stunden und 30 Minuten.</li>
+      </ul>
+      <p>Für deine Werte teilst du die vergangenen Minuten durch die verlorenen Prozentpunkte und multiplizierst das Ergebnis mit den verbleibenden Prozentpunkten bis zum Ziel.</p>
+      <div class="in-app">
+        <div>
+          <h2>Wo finde ich die Restlaufzeit in Voltsy?</h2>
+          <p>Öffne Voltsy, während dein iPhone nicht lädt. Auf dem Startbildschirm erscheint unter Volts Spruch eine Sanduhr mit der geschätzten Zeit bis 0 %. Dafür braucht Volt mehrere Messwerte und einen sinkenden Akkustand über mindestens 5 Minuten.</p>
+          <p>Wenn die Anzeige fehlt, warte auf weitere Messwerte. iOS entscheidet, wann die App im Hintergrund aktiv sein darf. Die Schätzung kann sich mit deiner Nutzung ändern.</p>
+          <p>Die zweite Zeit bis 15 % berechnet nur diese Webseite. In der kostenlosen App kannst du dich bei 15 % benachrichtigen lassen. Mit Pro kannst du die Schwelle ändern.</p>
+          <a href="/de/iphone-ladeerinnerung-80-prozent.html">So funktionieren die Ladeerinnerungen</a>
+        </div>
+        <a class="full-shot" href="/shots/ui-01.webp">
+          <span class="handset"><img src="/shots/ui-01-560.webp" srcset="/shots/ui-01-560.webp 560w, /shots/ui-01-840.webp 840w, /shots/ui-01.webp 1320w" sizes="210px" width="1320" height="2868" decoding="async" loading="lazy" alt="Englische Beispielansicht von Voltsy mit der Sanduhr unter Volts Spruch. Ansicht vergrößern."></span>
+        </a>
+      </div>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <nav class="flinks" aria-label="Weitere Informationen" lang="en">
+        <a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a>
+      </nav>
+      <p>© 2026 Levin Schwab</p>
+    </div>
+  </footer>
+  <script defer src="/analytics.js"></script>
+</body>
+</html>
