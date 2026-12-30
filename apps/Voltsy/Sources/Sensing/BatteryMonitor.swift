@@ -29,10 +29,10 @@ public final class BatteryMonitor {
         onSample(current)
     }
 
-    /// Call from a SwiftUI TimelineView tick to pick up rounding changes the OS didn't post.
+    /// Recheck on foreground entry as well as device notifications.
     public func refresh() {
         let sample = BatteryMonitor.snapshot()
-        guard sample != current else { return }
+        guard sample.shouldRecord(after: current) else { return }
         current = sample
         onSample(sample)
     }

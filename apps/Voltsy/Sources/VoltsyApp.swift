@@ -54,6 +54,7 @@ struct VoltsyApp: App {
                 countedLaunch = true
                 AdGate.bumpSession()
             } else {
+                model.tick()
                 Task { await proStore.retryAccessIfNeeded() }
             }
             scheduleLaunchPrompts()

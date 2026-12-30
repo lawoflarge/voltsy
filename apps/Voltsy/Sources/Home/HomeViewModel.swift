@@ -11,8 +11,7 @@ import WidgetKit
 final class HomeViewModel {
     private let store: BatteryStore
     private(set) var monitor: BatteryMonitor!
-    private(set) var voltState: VoltState =
-        VoltState(mood: .content, bellyFill: 0.5, tint: .green)
+    private(set) var voltState: VoltState?
     private(set) var careScore: CareScore =
         CareScore(value: nil, confidence: .insufficient(accruedCycles: 0, needed: 3), tint: .green)
     private(set) var streak: StreakState =
@@ -71,21 +70,28 @@ final class HomeViewModel {
         lastSampleSaved = (try? store.append(sample)) != nil
         let recent = recentSamples(fallback: sample)
         let score = CareScoreEngine.score(from: recent)
-        let minutesFull = SessionEngine.minutesAtFull(from: recent)
-        voltState = VoltStateMapper.map(level: sample.level, state: sample.state,
-                                        thermal: sample.thermal, lowPowerMode: sample.lowPowerMode,
-                                        minutesAtFull: minutesFull, tint: score.tint)
-        VoltSnapshotStore.write(voltState)              // share with the Home-screen widget
-        WidgetCenter.shared.reloadAllTimelines()
         careScore = score
         updateProgress(sample, recent: recent)
+        if sample.isLevelKnown {
+            let state = VoltStateMapper.map(level: sample.level, state: sample.state,
+                                            thermal: sample.thermal, lowPowerMode: sample.lowPowerMode,
+                                            minutesAtFull: SessionEngine.minutesAtFull(from: recent), tint: score.tint)
+            voltState = state
+            VoltSnapshotStore.write(state)
+            WidgetCenter.shared.reloadAllTimelines()
+            caption = VoltCaption.text(for: state.mood)
+            minutesLeft = DischargeEstimateEngine.minutesToEmpty(from: recent)
+        } else {
+            // Keep the widget's last measured state. Do not publish a synthetic fill.
+            voltState = nil
+            caption = ""
+            minutesLeft = nil
+        }
 
         #if canImport(ActivityKit)
-        liveActivity.sync(samples: recent, voltState: voltState)
+        // Cable state is still meaningful when iOS cannot supply the level.
+        liveActivity.sync(current: sample, samples: recent, voltState: voltState)
         #endif
-        caption = VoltCaption.text(for: voltState.mood)
-        minutesLeft = DischargeEstimateEngine.minutesToEmpty(from: recent)
-
         checkAlert(sample)
     }
 

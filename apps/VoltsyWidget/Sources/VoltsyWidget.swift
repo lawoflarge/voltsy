@@ -6,17 +6,17 @@ import VoltMascot
 
 struct VoltEntry: TimelineEntry {
     let date: Date
-    let state: VoltState
+    let state: VoltState?
 }
 
 struct VoltProvider: TimelineProvider {
-    private var fallback: VoltState { VoltState(mood: .content, bellyFill: 0.6, tint: .green) }
-    func placeholder(in context: Context) -> VoltEntry { VoltEntry(date: Date(), state: fallback) }
+    private var preview: VoltState { VoltState(mood: .content, bellyFill: 0.6, tint: .green) }
+    func placeholder(in context: Context) -> VoltEntry { VoltEntry(date: Date(), state: preview) }
     func getSnapshot(in context: Context, completion: @escaping (VoltEntry) -> Void) {
-        completion(VoltEntry(date: Date(), state: VoltSnapshotStore.read() ?? fallback))
+        completion(VoltEntry(date: Date(), state: context.isPreview ? preview : VoltSnapshotStore.read()))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<VoltEntry>) -> Void) {
-        let entry = VoltEntry(date: Date(), state: VoltSnapshotStore.read() ?? fallback)
+        let entry = VoltEntry(date: Date(), state: VoltSnapshotStore.read())
         let next = Calendar.current.date(byAdding: .minute, value: 30, to: Date()) ?? Date()
         completion(Timeline(entries: [entry], policy: .after(next)))
     }
@@ -25,8 +25,14 @@ struct VoltProvider: TimelineProvider {
 struct VoltsyWidgetEntryView: View {
     var entry: VoltEntry
     var body: some View {
-        VoltView(state: entry.state, size: 96)
-            .containerBackground(.background, for: .widget)
+        Group {
+            if let state = entry.state {
+                VoltView(state: state, size: 96)
+            } else {
+                Label("Volt", systemImage: "questionmark.circle")
+            }
+        }
+        .containerBackground(.background, for: .widget)
     }
 }
 
