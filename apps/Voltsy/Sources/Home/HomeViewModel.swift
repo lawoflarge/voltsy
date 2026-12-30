@@ -42,7 +42,12 @@ final class HomeViewModel {
         }
     }
 
-    func tick() { monitor.refresh() }
+    func tick() {
+        monitor.refresh()
+        // An unchanged reading skips ingest, even after a long pause or clock change.
+        let age = Date().timeIntervalSince(monitor.current.timestamp)
+        if !(0...SessionEngine.gapThreshold).contains(age) { minutesLeft = nil }
+    }
 
     func setAlertAccess(_ value: ProStore.Access) {
         guard value != alertAccess else { return }
@@ -80,7 +85,8 @@ final class HomeViewModel {
             VoltSnapshotStore.write(state)
             WidgetCenter.shared.reloadAllTimelines()
             caption = VoltCaption.text(for: state.mood)
-            minutesLeft = DischargeEstimateEngine.minutesToEmpty(from: recent)
+            // History is chronological. After a clock rollback its last row may be in the future.
+            minutesLeft = recent.last == sample ? DischargeEstimateEngine.minutesToEmpty(from: recent) : nil
         } else {
             // Keep the widget's last measured state. Do not publish a synthetic fill.
             voltState = nil
