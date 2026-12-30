@@ -144,6 +144,21 @@ section { padding: 6px 0 4px; }
 }
 .cta-meta { font-size: 14px; color: var(--muted); max-width: 24em; }
 
+.guide-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 22px 0;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.guide-cta p { flex: 1 1 17rem; min-width: 0; font-size: 16px; margin: 0; }
+.guide-cta p a { display: block; width: fit-content; margin-top: 4px; text-underline-offset: 3px; }
+.guide-cta a:focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 3px; }
+
 /* ---------- Panels ---------- */
 
 .panel {
