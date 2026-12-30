@@ -23,21 +23,24 @@ final class ChargingActivityController {
     /// marks the activity stale and dims it — honest about not having fresh data.
     private static let staleAfter: TimeInterval = 60 * 60
 
-    func sync(samples: [BatterySample], voltState: VoltState) {
-        guard let latest = samples.filter({ $0.isLevelKnown })
-            .max(by: { $0.timestamp < $1.timestamp }) else { return }
-
-        switch latest.state {
+    func sync(current: BatterySample, samples: [BatterySample], voltState: VoltState?) {
+        // History is useful only for the estimate. Never recover the cable
+        // state or the displayed percentage from an earlier stored reading.
+        switch current.state {
         case .charging:
-            let toFull = latest.level >= 0.8
-            let eta = ChargeEstimateEngine.minutesToLevel(toFull ? 1.0 : 0.8, from: samples)
+            guard current.isLevelKnown, let voltState else { return }
+            let toFull = current.level >= 0.8
+            let eta = samples.last == current
+                ? ChargeEstimateEngine.minutesToLevel(toFull ? 1.0 : 0.8, from: samples)
+                : nil
             present(VoltActivityAttributes.ContentState(
-                voltState: voltState, percent: latest.percent,
+                voltState: voltState, percent: current.percent,
                 etaMinutes: eta, targetIsFull: toFull, isComplete: false),
                 startIfAbsent: true)
         case .full:
+            guard current.isLevelKnown, let voltState else { return }
             present(VoltActivityAttributes.ContentState(
-                voltState: voltState, percent: 100,
+                voltState: voltState, percent: current.percent,
                 etaMinutes: nil, targetIsFull: true, isComplete: true),
                 startIfAbsent: false)   // don't spawn a banner for an already-full battery
         case .unplugged, .unknown:

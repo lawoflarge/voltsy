@@ -147,6 +147,43 @@ struct ChargeAlertEngineTests {
         #expect(ChargeAlertEngine.alert(previous: nil, current: full) == nil)
     }
 
+    @Test func reconnectingAtAnAlreadyHighOrLowLevelIsNotACrossing() {
+        let charged = reading(85, .charging)
+        let low = reading(12, .unplugged)
+        #expect(ChargeAlertEngine.alert(previous: reading(85, .unplugged), current: charged) == nil)
+        #expect(ChargeAlertEngine.alert(previous: reading(12, .charging), current: low) == nil)
+        #expect(ChargeAlertEngine.alert(previous: reading(88, .unplugged), current: charged) == nil)
+        #expect(ChargeAlertEngine.alert(previous: reading(10, .charging), current: low) == nil)
+    }
+
+    @Test func unavailableReadingsBreakTheChainAndResolutionCannotReplayIt() {
+        let thresholds = (high: 0.8, low: 0.15)
+        for interrupted in [s(-1, .unknown), s(0.7, .unknown), s(-1, .charging), s(1.2, .charging)] {
+            let below = reading(78, .charging)
+            let above = reading(82, .charging)
+            #expect(ChargeAlertEngine.alert(previous: interrupted, current: above) == nil)
+            #expect(ChargeAlertEngine.alert(previous: below, current: interrupted) == nil)
+            var tracker = ChargeAlertTracker()
+            #expect(tracker.update(below, thresholds: thresholds) == nil)
+            #expect(tracker.update(interrupted, thresholds: nil) == nil)
+            #expect(tracker.update(above, thresholds: thresholds) == nil)
+            #expect(tracker.update(below, thresholds: thresholds) == nil)
+            #expect(tracker.update(above, thresholds: thresholds)?.kind == .fullChargeNudge)
+            #expect(tracker.update(above, thresholds: thresholds) == nil)
+        }
+    }
+
+    @Test func onlyOneShotBatteryAlertsAreEligibleForForegroundBanners() {
+        for kind in [VoltMessage.Kind.overheating, .fullChargeNudge, .lowBattery] {
+            #expect(VoltMessage.isChargeAlert(identifier: kind.notificationIdentifier))
+            #expect(!VoltMessage.isChargeAlert(identifier: kind.notificationIdentifier + ".unrelated"))
+        }
+        for id in ["voltsy.streak.evening", "voltsy.alert.", "voltsy.alert.unknown",
+                   VoltMessage.Kind.streakReminder.notificationIdentifier] {
+            #expect(!VoltMessage.isChargeAlert(identifier: id))
+        }
+    }
+
     @Test("unknown level never fires")
     func unknown() {
         #expect(ChargeAlertEngine.alert(previous: s(0.5, .unplugged), current: s(-1, .unknown)) == nil)

@@ -16,6 +16,15 @@ public struct BatterySample: Codable, Sendable, Equatable {
         self.thermal = thermal
     }
 
-    public var isLevelKnown: Bool { level >= 0 }
+    /// On a refresh, keep the first reading of the day and elapsed minutes at
+    /// full charge. A burst of duplicate notifications adds no new information.
+    public func shouldRecord(after previous: BatterySample, calendar: Calendar = .current) -> Bool {
+        state != previous.state || thermal != previous.thermal || lowPowerMode != previous.lowPowerMode ||
+        isLevelKnown != previous.isLevelKnown || (isLevelKnown && level != previous.level) ||
+        (state == .full && isLevelKnown && timestamp.timeIntervalSince(previous.timestamp) >= 60) ||
+        !calendar.isDate(timestamp, inSameDayAs: previous.timestamp)
+    }
+
+    public var isLevelKnown: Bool { (0...1).contains(level) }
     public var percent: Int { isLevelKnown ? Int((level * 100).rounded()) : 0 }
 }

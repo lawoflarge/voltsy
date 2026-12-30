@@ -18,7 +18,10 @@ public struct ChargeAlertTracker: Sendable {
         // delay in charging alerts cannot swallow or replay a thermal crossing.
         let heat = ChargeAlertEngine.heatAlert(previous: previousThermal, current: sample)
         previousThermal = sample.thermal
-        guard sample.isLevelKnown else { return heat }
+        guard sample.isLevelKnown, sample.state != .unknown else {
+            previous = nil
+            return heat
+        }
         guard let previous else {
             self.previous = sample
             return heat
@@ -51,23 +54,20 @@ public enum ChargeAlertEngine {
 
     fileprivate static func levelAlert(previous: BatterySample, current: BatterySample,
                                        highThreshold: Double, lowThreshold: Double) -> VoltMessage? {
-        guard current.isLevelKnown else { return nil }
+        guard previous.isLevelKnown, current.isLevelKnown,
+              previous.state != .unknown, current.state != .unknown else { return nil }
         // Compare at UIDevice.batteryLevel precision. Widening 0.90f to Double
         // otherwise leaves it just below a 90% preference.
-        func isHigh(_ sample: BatterySample) -> Bool {
-            (sample.state == .charging || sample.state == .full) &&
-                sample.isLevelKnown && Float(sample.level) >= Float(highThreshold)
-        }
-        func isLow(_ sample: BatterySample) -> Bool {
-            sample.state == .unplugged && sample.isLevelKnown && Float(sample.level) <= Float(lowThreshold)
-        }
-        // iOS may report the final level as .full without a 100% .charging sample.
-        if isHigh(current), !isHigh(previous) {
+        let before = Float(previous.level), now = Float(current.level)
+        // Merely changing the cable state is not a level crossing. iOS may
+        // report the final level as .full without a 100% .charging sample.
+        if (current.state == .charging || current.state == .full),
+           before < Float(highThreshold), now >= Float(highThreshold) {
             return VoltMessage(kind: .fullChargeNudge,
                                body: VoltNotificationEngine.crossingBody(kind: .fullChargeNudge, pct: current.percent))
         }
         // Low alert: unplugged and crossed down through the low threshold.
-        if isLow(current), !isLow(previous) {
+        if current.state == .unplugged, before > Float(lowThreshold), now <= Float(lowThreshold) {
             return VoltMessage(kind: .lowBattery,
                                body: VoltNotificationEngine.crossingBody(kind: .lowBattery, pct: current.percent))
         }

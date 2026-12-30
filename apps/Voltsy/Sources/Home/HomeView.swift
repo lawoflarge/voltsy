@@ -36,7 +36,7 @@ struct HomeView: View {
     }
 
     private var tintColor: Color {
-        switch model.voltState.tint { case .green: .green; case .amber: .orange; case .red: .red }
+        switch model.careScore.tint { case .green: .green; case .amber: .orange; case .red: .red }
     }
 
     var body: some View {
@@ -55,15 +55,35 @@ struct HomeView: View {
                         .rotationEffect(.degrees(-90))
                         .frame(width: 232, height: 232)
                         .animation(.easeInOut, value: model.greenShareToday)
-                    VoltView(state: model.voltState, size: 200)
+                    if let state = model.voltState {
+                        VoltView(state: state, size: 200)
+                    } else {
+                        Image(systemName: "questionmark.circle")
+                            .font(.largeTitle).foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .frame(height: 240)
 
-                Text(LocalizedStringKey(model.voltState.mood.rawValue.capitalized)).font(.title2.bold())
+                if let state = model.voltState {
+                    VStack(spacing: 6) {
+                        HStack(spacing: 6) {
+                            Text("Charge")
+                            Text(model.monitor.current.level, format: .percent.precision(.fractionLength(0)))
+                                .monospacedDigit()
+                        }
+                        .font(.title2.bold())
+                        .accessibilityElement(children: .combine)
+                        Text(LocalizedStringKey(state.mood.rawValue.capitalized)).font(.headline)
+                    }
 
-                Text(LocalizedStringKey(model.caption))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center).padding(.horizontal)
+                    Text(LocalizedStringKey(model.caption))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center).padding(.horizontal)
+                } else {
+                    Text("Waiting for your first battery reading.")
+                        .multilineTextAlignment(.center)
+                }
 
                 if let mins = model.minutesLeft {
                     Label("~\(mins / 60)h \(mins % 60)m left", systemImage: "hourglass")

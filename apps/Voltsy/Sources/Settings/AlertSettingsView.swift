@@ -16,11 +16,13 @@ struct AlertSettingsView: View {
         PromotionViewport { viewport in
         Form {
             Section {
-                Stepper("Unplug nudge at \(prefs.highPercent)%",
-                        value: $prefs.highPercent, in: 50...100, step: 5)
+                let high = pro.alertAccess == .pro ? $prefs.highPercent : .constant(AlertPreferences.defaultHighPercent)
+                let low = pro.alertAccess == .pro ? $prefs.lowPercent : .constant(AlertPreferences.defaultLowPercent)
+                Stepper("Unplug nudge at \(high.wrappedValue)%",
+                        value: high, in: 50...100, step: 5)
                     .disabled(!pro.isPro)
-                Stepper("Low alert at \(prefs.lowPercent)%",
-                        value: $prefs.lowPercent, in: 5...40, step: 5)
+                Stepper("Low alert at \(low.wrappedValue)%",
+                        value: low, in: 5...40, step: 5)
                     .disabled(!pro.isPro)
             } header: {
                 Text("Charge alerts")

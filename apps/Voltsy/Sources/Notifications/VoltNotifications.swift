@@ -1,14 +1,29 @@
 // apps/Voltsy/Sources/Notifications/VoltNotifications.swift
-// Thin scheduler: permission + a daily evening streak-protection nudge. Volt-voiced copy.
-// The richer state nudges (VoltNotificationEngine) feed the Live Activity / foreground later.
+// Schedules the daily streak reminder and one-shot battery alerts.
 import Foundation
 import UserNotifications
 import BatteryEngines
 
 @MainActor
-final class VoltNotifications {
+final class VoltNotifications: NSObject, UNUserNotificationCenterDelegate {
     private let center = UNUserNotificationCenter.current()
     private let streakID = "voltsy.streak.evening"
+
+    override init() {
+        super.init()
+        center.delegate = self
+    }
+
+    // Use the existing notification for the foreground banner. iOS controls
+    // presentation, including Focus, without a second in-app interruption.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                            willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        let request = notification.request
+        guard request.trigger == nil, VoltMessage.isChargeAlert(identifier: request.identifier) else { return [] }
+        let settings = await center.notificationSettings()
+        guard settings.authorizationStatus == .authorized, settings.alertSetting == .enabled else { return [] }
+        return .banner
+    }
 
     /// Suspends until the user responds so the caller can sequence launch prompts.
     func requestPermissionIfNeeded() async {
@@ -37,7 +52,7 @@ final class VoltNotifications {
         let content = UNMutableNotificationContent()
         content.body = message.body
         content.sound = .default
-        let request = UNNotificationRequest(identifier: "voltsy.alert.\(message.kind.rawValue)",
+        let request = UNNotificationRequest(identifier: message.kind.notificationIdentifier,
                                             content: content, trigger: nil)
         Task { try? await center.add(request) }
     }

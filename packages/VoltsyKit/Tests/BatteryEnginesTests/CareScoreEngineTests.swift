@@ -44,6 +44,29 @@ struct CareScoreEngineTests {
         #expect(score.tint == .green)
     }
 
+    @Test func returningAtFullChargeObservesElapsedTimeWithoutRepeatingTheNudge() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let history = cycles(7, thermal: .nominal)
+        let start = calendar.startOfDay(for: history.last!.timestamp).addingTimeInterval(86_400 + 3600)
+        func full(after seconds: TimeInterval) -> BatterySample {
+            BatterySample(timestamp: start.addingTimeInterval(seconds), level: 1, state: .full,
+                          lowPowerMode: false, thermal: .nominal)
+        }
+        let first = full(after: 0), resumed = full(after: 70 * 60), later = full(after: 90 * 60)
+        #expect(!full(after: 5).shouldRecord(after: first, calendar: calendar))
+        #expect(resumed.shouldRecord(after: first, calendar: calendar))
+        #expect(later.shouldRecord(after: resumed, calendar: calendar))
+        let observed = history + [first, resumed]
+        let minutes = SessionEngine.minutesAtFull(from: observed)
+        #expect(minutes == 70)
+        #expect(VoltStateMapper.map(level: 1, state: .full, thermal: .nominal, lowPowerMode: false,
+                                    minutesAtFull: minutes, tint: .green).mood == .overcharged)
+        #expect(SessionEngine.sessions(from: [first, resumed]).isEmpty)
+        #expect(ChargeAlertEngine.alert(previous: first, current: resumed) == nil)
+        #expect(CareScoreEngine.score(from: observed + [later]).value == 99)
+    }
+
     @Test("heat exposure lowers the score and drops it out of the green band")
     func heatHurts() {
         let clean = CareScoreEngine.score(from: cycles(7, thermal: .nominal))

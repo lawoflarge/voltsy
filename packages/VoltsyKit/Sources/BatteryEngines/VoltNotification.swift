@@ -8,7 +8,14 @@ import VoltsyCore
 public struct VoltMessage: Sendable, Equatable {
     public enum Kind: String, Sendable, Equatable {
         case overheating, lowBattery, fullChargeNudge, streakReminder
+
+        public var notificationIdentifier: String { "voltsy.alert.\(rawValue)" }
     }
+    public static func isChargeAlert(identifier: String) -> Bool {
+        let kinds: [Kind] = [.lowBattery, .fullChargeNudge, .overheating]
+        return kinds.contains { $0.notificationIdentifier == identifier }
+    }
+
     public let kind: Kind
     public let body: String
     public init(kind: Kind, body: String) { self.kind = kind; self.body = body }

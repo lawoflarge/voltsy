@@ -7,7 +7,7 @@ import BatteryEngines
 import Monetization
 
 struct WeeklyRecapView: View {
-    let voltState: VoltState
+    let voltState: VoltState?
     let weeklyGreenShare: Double?
     let streak: Int
     let badges: Int
@@ -30,7 +30,9 @@ struct WeeklyRecapView: View {
     private var recapCard: some View {
         VStack(spacing: 20) {
             Text("This week with Volt").font(.title2.bold())
-            VoltView(state: voltState, size: 160).frame(height: 170)
+            if let voltState {
+                VoltView(state: voltState, size: 160).frame(height: 170)
+            }
             VStack(spacing: 6) {
                 if let weeklyGreenShare {
                     let percent = Int((weeklyGreenShare * 100).rounded())
