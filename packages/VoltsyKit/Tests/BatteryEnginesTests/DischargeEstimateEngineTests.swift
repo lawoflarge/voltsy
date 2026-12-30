@@ -51,6 +51,40 @@ struct DischargeEstimateEngineTests {
         #expect(DischargeEstimateEngine.dischargeRatePerMinute(from: samples) == nil)
     }
 
+    @Test("a single reading after a gap or interrupted discharge cannot reuse an old rate")
+    func interruptedRun() {
+        let start = s(0, 0.80, .unplugged), end = s(10, 0.75, .unplugged)
+        let resume = s(20, 0.70, .unplugged)
+        for samples in [
+            [start, end, s(60, 0.50, .unplugged)],
+            [start, end, s(15, 0.75, .charging), resume],
+            [start, end, s(15, 0.75, .unknown), resume],
+            [start, end, s(15, -1, .unplugged)]
+        ] {
+            #expect(DischargeEstimateEngine.dischargeRatePerMinute(from: samples) == nil)
+            #expect(DischargeEstimateEngine.minutesToEmpty(from: samples) == nil)
+        }
+    }
+
+    @Test("contradictory latest readings suppress discharge ETA in either order")
+    func conflictingReadings() {
+        let start = s(0, 0.80, .unplugged), end = s(10, 0.75, .unplugged)
+        for other in [s(10, 0.70, .unplugged), s(10, 0.75, .charging)] {
+            for samples in [[start, end, other], [start, other, end]] {
+                #expect(DischargeEstimateEngine.dischargeRatePerMinute(from: samples) == nil)
+                #expect(DischargeEstimateEngine.minutesToEmpty(from: samples) == nil)
+            }
+        }
+        #expect(DischargeEstimateEngine.minutesToEmpty(from: [end, start, end]) == 150)
+    }
+
+    @Test("a fresh discharge can start after a gap and include the exact gap threshold")
+    func resumedDischarge() {
+        let samples = [s(0, 0.80, .unplugged), s(90, 0.40, .unplugged), s(10, 0.75, .unplugged),
+                       s(60, 0.50, .unplugged)]
+        #expect(DischargeEstimateEngine.minutesToEmpty(from: samples) == 120)
+    }
+
     @Test("ETA never reports below 1 minute")
     func neverBelowOne() {
         // fast drain: 80% → 21% over 10 min → 0.059/min; from 21% to 20% is < 1 min → floored to 1

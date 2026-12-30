@@ -62,6 +62,41 @@ struct ChargeEstimateEngineTests {
         #expect(abs(rate! - (0.30 / 50)) < 1e-6) // 0.006, from the recent run only
     }
 
+    @Test("a single reading after a gap or interrupted charge cannot reuse an old rate")
+    func interruptedRun() {
+        let start = s(0, 0.30, .charging), end = s(10, 0.35, .charging)
+        let resume = s(20, 0.40, .charging)
+        for samples in [
+            [s(60, 0.50, .charging), start, end],
+            [start, end, s(15, 0.35, .unplugged), resume],
+            [start, end, s(15, 0.35, .full), resume],
+            [start, end, s(15, -1, .unknown), resume],
+            [start, end, s(15, -1, .charging)]
+        ] {
+            #expect(ChargeEstimateEngine.chargeRatePerMinute(from: samples) == nil)
+            #expect(ChargeEstimateEngine.minutesToLevel(0.80, from: samples) == nil)
+        }
+    }
+
+    @Test("contradictory latest readings suppress charging ETA in either order")
+    func conflictingReadings() {
+        let start = s(0, 0.30, .charging), end = s(10, 0.35, .charging)
+        for other in [s(10, 0.45, .charging), s(10, 0.35, .unplugged)] {
+            for samples in [[start, end, other], [start, other, end]] {
+                #expect(ChargeEstimateEngine.chargeRatePerMinute(from: samples) == nil)
+                #expect(ChargeEstimateEngine.minutesToLevel(0.80, from: samples) == nil)
+            }
+        }
+        #expect(ChargeEstimateEngine.minutesToLevel(0.80, from: [end, start, end]) == 90)
+    }
+
+    @Test("charge estimates restart with fresh readings after unplugging")
+    func resumedCharge() {
+        let samples = [s(25, 0.45, .charging), s(0, 0.30, .charging), s(10, 0.35, .charging),
+                       s(15, 0.35, .unplugged), s(20, 0.40, .charging)]
+        #expect(ChargeEstimateEngine.minutesToLevel(0.80, from: samples) == 35)
+    }
+
     @Test("ETA never reports below 1 minute")
     func neverBelowOne() {
         // fast charge: 20% → 79% over 10 min → 0.059/min; from 79% to 80% is < 1 min → floored to 1

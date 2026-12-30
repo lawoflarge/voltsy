@@ -43,6 +43,26 @@ public enum SessionEngine {
         return result
     }
 
+    /// Charts drop single readings and skip unknowns. A live estimate must instead
+    /// end at the latest reading and stop at any interruption or ambiguous timestamp.
+    static func currentRun(from samples: [BatterySample], state: BatteryChargeState) -> BatterySession? {
+        var readings = samples.sorted { $0.timestamp > $1.timestamp }[...]
+        guard let end = readings.first, end.state == state, end.isLevelKnown,
+              let kind = kind(for: state) else { return nil }
+
+        var start = end
+        while let sample = readings.first, sample.state == state, sample.isLevelKnown,
+              start.timestamp.timeIntervalSince(sample.timestamp) <= gapThreshold {
+            let simultaneous = readings.prefix { $0.timestamp == sample.timestamp }
+            guard simultaneous.allSatisfy({ $0.state == state && $0.level == sample.level }) else { break }
+            start = sample
+            readings = readings.dropFirst(simultaneous.count)
+        }
+        guard start.timestamp < end.timestamp else { return nil }
+        return BatterySession(kind: kind, start: start.timestamp, end: end.timestamp,
+                              startLevel: start.level, endLevel: end.level)
+    }
+
     /// Minutes of the most recent contiguous tail where state == .full.
     public static func minutesAtFull(from samples: [BatterySample]) -> Int {
         let sorted = samples.sorted { $0.timestamp < $1.timestamp }

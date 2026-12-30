@@ -12,21 +12,19 @@ public enum ChargeEstimateEngine {
     /// Charge rate as fraction-of-full per minute (> 0), from the most recent contiguous
     /// charge run. nil when the latest sample is not charging, or the run is too short / flat.
     public static func chargeRatePerMinute(from samples: [BatterySample]) -> Double? {
-        let known = samples.filter { $0.isLevelKnown }.sorted { $0.timestamp < $1.timestamp }
-        guard known.last?.state == .charging else { return nil }
-        guard let run = SessionEngine.sessions(from: samples).last, run.kind == .charge else { return nil }
+        estimate(from: samples)?.rate
+    }
+
+    private static func estimate(from samples: [BatterySample]) -> (rate: Double, level: Double)? {
+        guard let run = SessionEngine.currentRun(from: samples, state: .charging) else { return nil }
         guard run.duration >= minimumSpan, run.levelDelta > 0 else { return nil }
-        return run.levelDelta / (run.duration / 60)
+        return (run.levelDelta / (run.duration / 60), run.endLevel)
     }
 
     /// Estimated whole minutes from the latest known level to `target` (0...1) at the current
     /// charge rate. nil when not charging, already at/above target, or the rate isn't trustworthy.
     public static func minutesToLevel(_ target: Double, from samples: [BatterySample]) -> Int? {
-        // Compute the rate first: it early-exits in the common not-charging case before we
-        // bother finding the current level (no redundant second filter/sort of the window).
-        guard let rate = chargeRatePerMinute(from: samples) else { return nil }
-        guard let current = samples.filter({ $0.isLevelKnown })
-            .max(by: { $0.timestamp < $1.timestamp })?.level, current < target else { return nil }
+        guard let (rate, current) = estimate(from: samples), current < target else { return nil }
         // Round to the nearest minute (the ETA is shown as "≈"): ceil would amplify the
         // tiny floating-point error in the level subtraction into a spurious extra minute.
         return max(1, Int(((target - current) / rate).rounded()))
