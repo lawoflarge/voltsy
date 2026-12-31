@@ -1,17 +1,17 @@
-# Voltsy Pricing
+# Voltsy pricing
 
-Voltsy: Battery Care Buddy for iOS (iPhone).
+Voltsy is a free iPhone app with one optional purchase. Check the App Store for the price in your region.
 
 ## Free
-- Price: $0
-- Includes: Volt the battery mascot with live charge reactions, charge alerts, the daily care streak with a free Power Nap freeze, science-based care tips, achievements, a Home Screen widget, and a Lock Screen Live Activity.
-- The free version is supported by ads.
+
+- See Volt react to your battery level and review seven days of charge history.
+- Get reminders when charging reaches 80% or the unplugged battery drops to 15%. Allow notifications and keep Voltsy open so it can detect the change.
+- Follow the daily care streak and earn badges.
+- Add Volt to the Home Screen and follow a charging session with a Live Activity.
+- The free version can show ads.
 
 ## Voltsy Pro
-- Price: 4.99 US dollars in the United States, a one-time purchase (non-consumable). No subscription, no recurring charge.
-- Unlocks: zero ads forever, full charge history, custom alert thresholds, and unlimited Power Nap streak freezes.
 
-## Notes
-- Voltsy is free to download; Voltsy Pro is optional and bought once.
-- The App Store shows local-currency equivalents at checkout.
-- Source of truth: https://apps.apple.com/us/app/voltsy-battery-care-buddy/id6778094814
+A one-time purchase of $4.99 in the United States removes ads and includes 90 days of charge history, custom charge alert thresholds, and unlimited Power Nap streak freezes. There is no subscription.
+
+[View Voltsy on the App Store](https://apps.apple.com/app/id6778094814?pt=128877661&ct=voltsy_pricing_md&mt=8)

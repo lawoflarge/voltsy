@@ -26,7 +26,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SCREENS = path.join(__dirname, "screens");
 const FONTS = path.join(__dirname, "fonts");
 const OUT = path.join(__dirname, "out");
-const FRAMED = path.join(OUT, ".framed");
+
 const ICON = path.resolve(
   __dirname, "..", "..",
   "apps", "Voltsy", "Resources", "Assets.xcassets", "AppIcon.appiconset", "AppIcon-1024.png"
@@ -44,6 +44,15 @@ const LOCALE = argVal("locale", "en-US");
 
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, "config.json"), "utf8"))[APP];
 if (!config) throw new Error(`No config for app "${APP}"`);
+const stage = argVal("stage", null);
+if (args.includes("--stage") && (!/^asc-[a-zA-Z0-9]{6}$/.test(stage) ||
+    !/^[a-z]{2}-[A-Z]{2}$/.test(LOCALE) || !Object.hasOwn(config.locales, LOCALE))) {
+  throw new Error("Unsupported poster stage or locale.");
+}
+const destination = stage ? path.join(OUT, stage, LOCALE) : OUT;
+fs.mkdirSync(OUT, { recursive: true });
+const tmp = fs.mkdtempSync(path.join(OUT, ".composite-"));
+const FRAMED = path.join(tmp, "framed");
 const P = config.palette;
 const W = config.size.w;   // 1290
 const H = config.size.h;   // 2796
@@ -230,9 +239,7 @@ function frameHTML(f) {
 }
 
 async function main() {
-  fs.mkdirSync(OUT, { recursive: true });
-  const tmp = path.join(OUT, ".tmp");
-  fs.mkdirSync(tmp, { recursive: true });
+  fs.mkdirSync(destination, { recursive: true });
 
   const localeMap = (config.locales || {})[LOCALE] || {};
   let frames = config.frames;
@@ -250,7 +257,7 @@ async function main() {
     await page.evaluate(async () => { await document.fonts.ready; });
     const raw = path.join(tmp, `${f.id}.png`);
     await page.screenshot({ path: raw, clip: { x: 0, y: 0, width: W, height: H } });
-    const final = path.join(OUT, `${f.id}.png`);
+    const final = path.join(destination, `${f.id}.png`);
     execFileSync("sips", ["-z", String(H), String(W), raw, "--out", final], { stdio: "ignore" });
     const dim = execFileSync("sips", ["-g", "pixelWidth", "-g", "pixelHeight", final]).toString();
     console.log(`  ${f.id}  ${/pixelWidth: (\d+)/.exec(dim)[1]}x${/pixelHeight: (\d+)/.exec(dim)[1]}  (${f.layout})`);
@@ -258,7 +265,7 @@ async function main() {
 
   await browser.close();
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log(`\nRendered ${frames.length} frame(s) -> ${OUT}`);
+  console.log(`\nRendered ${frames.length} frame(s) -> ${destination}`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

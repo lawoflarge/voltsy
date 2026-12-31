@@ -62,7 +62,7 @@
           "eyebrow": "MEET VOLT",
           "headline": "Your battery's new best friend",
           "accent": "best friend",
-          "subline": "A cute buddy who reacts to your real battery — and helps it last longer."
+          "subline": "Watch Volt wake up when you plug in and get sleepy as your battery runs low."
         },
         "02-moods": {
           "eyebrow": "LIVE REACTIONS",
@@ -74,7 +74,7 @@
           "eyebrow": "CHARGE SMART",
           "headline": "Know exactly when to unplug",
           "accent": "when to unplug",
-          "subline": "Gentle alerts at 80% and on low battery keep Volt — and your battery — in the healthy zone."
+          "subline": "Keep Voltsy open for a reminder when your charge reaches 80%."
         },
         "04-care": {
           "eyebrow": "DAILY CARE",
@@ -86,13 +86,13 @@
           "eyebrow": "ALWAYS WITH YOU",
           "headline": "Volt lives on your Home Screen",
           "accent": "Home Screen",
-          "subline": "A widget and Live Activity show Volt's mood and charge at a glance — no need to open the app."
+          "subline": "See Volt on your Home Screen. Follow the charge percentage in a Live Activity."
         },
         "06-pro": {
           "eyebrow": "VOLTSY PRO",
-          "headline": "One tap. No ads. Forever.",
+          "headline": "One purchase. No ads.",
           "accent": "No ads.",
-          "subline": "Unlock full history, premium cosmetics and deluxe widgets with a one-time purchase. No subscription.",
+          "subline": "Get 90 days of charge history, custom alerts and unlimited streak freezes. No subscription.",
           "cta": "Download Voltsy"
         }
       },
@@ -101,7 +101,7 @@
           "eyebrow": "DARF ICH VORSTELLEN: VOLT",
           "headline": "Der beste Freund deines Akkus",
           "accent": "beste Freund",
-          "subline": "Ein süßer Begleiter, der auf deinen echten Akku reagiert — und ihm hilft, länger zu halten."
+          "subline": "Beim Laden wird Volt munter. Wenn der Akkustand sinkt, wird er müde."
         },
         "02-moods": {
           "eyebrow": "LIVE-REAKTIONEN",
@@ -111,9 +111,9 @@
         },
         "03-alert": {
           "eyebrow": "SCHLAU LADEN",
-          "headline": "Wisse genau, wann ausstecken",
-          "accent": "wann ausstecken",
-          "subline": "Sanfte Hinweise bei 80% und bei niedrigem Stand halten Volt — und deinen Akku — gesund."
+          "headline": "Zeit zum Ausstecken",
+          "accent": "Ausstecken",
+          "subline": "Lass Voltsy geöffnet, damit du bei 80 % Ladung eine Erinnerung bekommst."
         },
         "04-care": {
           "eyebrow": "TÄGLICHE PFLEGE",
@@ -125,13 +125,14 @@
           "eyebrow": "IMMER DABEI",
           "headline": "Volt lebt auf deinem Home-Bildschirm",
           "accent": "Home-Bildschirm",
-          "subline": "Widget und Live-Aktivität zeigen Volts Stimmung und Ladestand auf einen Blick — ohne die App zu öffnen."
+          "subline": "Sieh Volt auf dem Home-Bildschirm und den Ladestand in Prozent in der Live-Aktivität."
         },
         "06-pro": {
+          "screen": "06-pro-de.png",
           "eyebrow": "VOLTSY PRO",
-          "headline": "Ein Tipp. Keine Werbung. Für immer.",
+          "headline": "Einmal kaufen. Keine Werbung.",
           "accent": "Keine Werbung.",
-          "subline": "Volle Historie, Premium-Kosmetik und Deluxe-Widgets per Einmalkauf. Kein Abo.",
+          "subline": "90 Tage Ladeverlauf, eigene Ladehinweise und unbegrenzte Pausen für deine Serie. Kein Abo.",
           "cta": "Voltsy laden"
         }
       }

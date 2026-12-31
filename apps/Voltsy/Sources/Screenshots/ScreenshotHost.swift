@@ -334,51 +334,14 @@ private struct WidgetScreen: View {
 // MARK: - 6. Pro — one-time unlock
 
 private struct ProScreen: View {
-    private let perks: [(String, String)] = [
-        ("bolt.slash.fill", "Zero ads, forever"),
-        ("clock.arrow.circlepath", "Full battery history & insights"),
-        ("snowflake", "Unlimited Power Nap streak freezes"),
-        ("paintpalette.fill", "Premium Volt cosmetics & skins"),
-        ("rectangle.3.group.fill", "Deluxe widgets & Live Activity"),
-    ]
     var body: some View {
-        VStack(spacing: 20) {
-            Spacer(minLength: 18)
-            VoltView(state: VoltState(mood: .energetic, bellyFill: 1.0, tint: .green), size: 132)
-                .frame(height: 146)
-
-            VStack(spacing: 6) {
-                Text("Keep Volt happy forever").font(.title.bold())
-                    .multilineTextAlignment(.center)
-                Text("Pay once. Never see an ad again.")
-                    .font(.subheadline).foregroundStyle(.secondary)
-            }
-
-            VStack(alignment: .leading, spacing: 15) {
-                ForEach(perks, id: \.1) { perk in
-                    HStack(spacing: 13) {
-                        Image(systemName: perk.0).font(.headline).foregroundStyle(brandGreen).frame(width: 26)
-                        Text(perk.1).font(.subheadline)
-                        Spacer()
-                    }
-                }
-            }
-            .padding(18).frame(maxWidth: .infinity)
-            .background(brandGreen.opacity(0.08), in: RoundedRectangle(cornerRadius: 20))
-
-            Text("Unlock Pro — €4.99 once")
-                .font(.headline).foregroundStyle(.white)
-                .frame(maxWidth: .infinity).padding(.vertical, 16)
-                .background(brandGreen, in: RoundedRectangle(cornerRadius: 16))
-
-            Text("Restore Purchases").font(.subheadline.weight(.semibold)).foregroundStyle(brandGreen)
-
-            Text("One-time purchase, no subscription. Tied to your Apple ID.")
-                .font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
-
-            Spacer(minLength: 16)
+        VStack(spacing: 22) {
+            ProBenefits()
+            Text("One-time purchase, no subscription. Pro is tied to your Apple ID and restores on every device.")
+                .font(.caption2).foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
         }
-        .padding(.horizontal, 26)
+        .padding()
     }
 }
 #endif
