@@ -6,6 +6,43 @@ import VoltsyCore
 import VoltMascot
 import Monetization
 
+// Use the same localized benefits on the purchase sheet and in offline store previews.
+struct ProBenefits: View {
+    private let perks: [(String, LocalizedStringKey)] = [
+        ("bolt.slash.fill", "Zero ads, forever"),
+        ("clock.arrow.circlepath", "90 days of charge history"),
+        ("snowflake", "Unlimited Power Nap streak freezes"),
+        ("bell.badge", "Custom charge alert thresholds"),
+    ]
+
+    var body: some View {
+        VStack(spacing: 22) {
+            VoltView(state: VoltState(mood: .energetic, bellyFill: 1.0, tint: .green), size: 130)
+                .frame(height: 140).padding(.top, 12)
+
+            VStack(spacing: 6) {
+                Text("Keep Volt happy forever").font(.title.bold())
+                    .multilineTextAlignment(.center)
+                Text("Pay once. Never see an ad again.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(perks, id: \.0) { perk in
+                    HStack(spacing: 12) {
+                        Image(systemName: perk.0).font(.headline)
+                            .foregroundStyle(.green).frame(width: 26)
+                        Text(perk.1).font(.subheadline)
+                        Spacer()
+                    }
+                }
+            }
+            .padding().frame(maxWidth: .infinity)
+            .background(.quaternary, in: RoundedRectangle(cornerRadius: 18))
+        }
+    }
+}
+
 struct PaywallView: View {
     let store: ProStore
     @Environment(\.dismiss) private var dismiss
@@ -23,41 +60,10 @@ struct PaywallView: View {
         }
     }
 
-    // Every line here must map to code that actually gates on `isPro`. Cosmetics/skins and
-    // "deluxe widgets" were advertised without any implementation behind them and are gone;
-    // the custom alert thresholds are a real Pro gate that was never named.
-    private let perks: [(String, LocalizedStringKey)] = [
-        ("bolt.slash.fill", "Zero ads, forever"),
-        ("clock.arrow.circlepath", "90 days of charge history"),
-        ("snowflake", "Unlimited Power Nap streak freezes"),
-        ("bell.badge", "Custom charge alert thresholds"),
-    ]
-
     var body: some View {
         ScrollView {
             VStack(spacing: 22) {
-                VoltView(state: VoltState(mood: .energetic, bellyFill: 1.0, tint: .green), size: 130)
-                    .frame(height: 140).padding(.top, 12)
-
-                VStack(spacing: 6) {
-                    Text("Keep Volt happy forever").font(.title.bold())
-                        .multilineTextAlignment(.center)
-                    Text("Pay once. Never see an ad again.")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                }
-
-                VStack(alignment: .leading, spacing: 14) {
-                    ForEach(perks, id: \.0) { perk in
-                        HStack(spacing: 12) {
-                            Image(systemName: perk.0).font(.headline)
-                                .foregroundStyle(.green).frame(width: 26)
-                            Text(perk.1).font(.subheadline)
-                            Spacer()
-                        }
-                    }
-                }
-                .padding().frame(maxWidth: .infinity)
-                .background(.quaternary, in: RoundedRectangle(cornerRadius: 18))
+                ProBenefits()
 
                 if store.purchaseInFlight {
                     ProgressView("Checking with the App Store…")

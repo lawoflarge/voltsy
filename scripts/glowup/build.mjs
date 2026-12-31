@@ -1,26 +1,13 @@
-// NetGuard App Store "Glow-Up" — one-command orchestrator.
-//
-// Pipeline:
-//   Stage A  capture    native SwiftUI screens via simctl         (opt-in: --capture)
-//   Stage B  composite  light-canvas posters @ 1290x2796         (compositor.mjs)
-//   Stage C  stage      copy frames into out/asc/<locale>/
-//             for each locale in config.locales (fan-out to all 10)
-//   Stage D  validate   `asc screenshots validate` per locale
-//   Stage E  upload     `asc screenshots upload --replace` to an editable App Store
-//             version (opt-in: --upload --version <x.y.z>)
-//
-// The captured screens live in ./screens and are committed.  By default Stage A
-// is SKIPPED and we re-composite from them (fast, deterministic).
-//
-// Usage:
-//   node build.mjs --app netguard                              # composite + validate (en-US only)
-//   node build.mjs --app netguard --all-locales               # composite + validate all 10 locales
-//   node build.mjs --app netguard --locale de-DE              # composite + validate one locale
-//   node build.mjs --app netguard --capture                   # re-capture first, then composite
-//   node build.mjs --app netguard --frames 01-hero            # one frame only
-//   node build.mjs --app netguard --all-locales --upload --version 1.4.0   # upload (state-gated)
+// Voltsy App Store posters. Capture and upload are both opt-in.
+// The default renderer uses the committed screen captures.
+//   node build.mjs --app voltsy                             # validate en-US
+//   node build.mjs --app voltsy --all-locales               # validate English and German
+//   node build.mjs --app voltsy --locale de-DE --frames 06-pro
+//   node build.mjs --app voltsy --capture                   # regenerate before rendering
+// Upload also requires --upload --version <x.y.z> and a complete set for each locale.
 
 import fs from "node:fs";
+import { parseArgs } from "node:util";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -28,26 +15,51 @@ import { execFileSync } from "node:child_process";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(__dirname, "out");
 
-const args = process.argv.slice(2);
-const has = (f) => args.includes(`--${f}`);
-const val = (name, dflt) => {
-  const i = args.indexOf(`--${name}`);
-  return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : dflt;
-};
+const { values, tokens } = parseArgs({
+  strict: true, tokens: true,
+  options: {
+    app: { type: "string" },
+    frames: { type: "string" },
+    locale: { type: "string" },
+    "all-locales": { type: "boolean" },
+    "device-type": { type: "string" },
+    capture: { type: "boolean" },
+    upload: { type: "boolean" },
+    version: { type: "string" },
+    "no-replace": { type: "boolean" },
+  },
+});
+const seen = new Set();
+for (const token of tokens) {
+  if (token.kind !== "option" || seen.has(token.name) || token.value?.trim() === "") {
+    throw new Error("Provide each option once and use nonempty values.");
+  }
+  seen.add(token.name);
+}
+const APP          = values.app;
+const FRAMES       = values.frames;
+const LOCALE_ARG   = values.locale;
+const ALL_LOCALES  = values["all-locales"];
+const DEVICE_TYPE  = values["device-type"] ?? "IPHONE_67";
+const DO_CAPTURE   = values.capture;
+const DO_UPLOAD    = values.upload;
+const UPLOAD_VER   = values.version;
+const REPLACE      = !values["no-replace"];
 
-const APP          = val("app", "netguard");
-const FRAMES       = val("frames", null);
-const LOCALE_ARG   = val("locale", null);       // single-locale override
-const ALL_LOCALES  = has("all-locales");
-const DEVICE_TYPE  = val("device-type", "IPHONE_67");  // 1290x2796 → APP_IPHONE_67
-const DO_CAPTURE   = has("capture");
-const DO_UPLOAD    = has("upload");
-const UPLOAD_VER   = val("version", null);
-const REPLACE      = !has("no-replace");
+if (APP !== "voltsy" || DEVICE_TYPE !== "IPHONE_67") {
+  throw new Error("These 1290 × 2796 posters require --app voltsy and IPHONE_67.");
+}
+if (LOCALE_ARG && ALL_LOCALES) throw new Error("Choose either --locale or --all-locales.");
 
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, "config.json"), "utf8"))[APP];
 if (!config) throw new Error(`No config for app "${APP}"`);
-const APP_ID = process.env.ASC_APP_ID || config.appId;
+const APP_ID = config.appId;
+if (DO_UPLOAD && process.env.ASC_APP_ID && process.env.ASC_APP_ID !== APP_ID) {
+  throw new Error("ASC_APP_ID must match the configured app.");
+}
+if (DO_UPLOAD && !/^\d+(?:\.\d+){0,2}$/.test(UPLOAD_VER ?? "")) {
+  throw new Error("--upload requires an explicit --version.");
+}
 
 // Determine which locales to process
 const ALL_LOCALE_KEYS = Object.keys(config.locales || {});
@@ -60,26 +72,37 @@ if (ALL_LOCALES) {
   locales = ["en-US"];
 }
 
+if (!locales.length || locales.some((key) => !/^[a-z]{2}-[A-Z]{2}$/.test(key) || !ALL_LOCALE_KEYS.includes(key))) {
+  throw new Error("Choose a supported locale before rendering.");
+}
+if (FRAMES && (DO_UPLOAD || FRAMES.split(",").some((id) => !config.frames.some((f) => f.id === id.trim())))) {
+  throw new Error("Use existing frame IDs for previews only. Upload requires a fresh complete render.");
+}
+
+const selected = new Set(FRAMES?.split(",").map((id) => id.trim()) ?? config.frames.map((f) => f.id));
+const expected = [...selected].map((id) => id + ".png").sort();
+if (DO_UPLOAD && expected.length !== 6) throw new Error("Upload requires all six posters.");
+
 const run = (cmd, cmdArgs, opts = {}) => {
   console.log(`\n$ ${cmd} ${cmdArgs.join(" ")}`);
   return execFileSync(cmd, cmdArgs, { stdio: "inherit", cwd: __dirname, ...opts });
 };
 
 // ── state guard for upload ────────────────────────────────────────────────────
-function assertEditableVersion(appId, version) {
-  const out = execFileSync("asc", ["versions", "list", "--app", appId, "--output", "json"]).toString();
-  const v = JSON.parse(out).find((x) => x.versionString === version);
-  if (!v) throw new Error(`version ${version} not found in ASC`);
-  const editable = ["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED"];
-  if (!editable.includes(v.appStoreState)) {
-    throw new Error(
-      `ABORT: ${version} is ${v.appStoreState}; screenshots need an editable version ` +
-      `(PREPARE_FOR_SUBMISSION or DEVELOPER_REJECTED). ` +
-      `Uploading to a non-editable version requires a NEW version + full re-review. ` +
-      `Create/select an editable version first.`
-    );
+function editableVersionID(appId, version) {
+  const response = execFileSync("asc", [
+    "versions", "list", "--app", appId, "--version", version,
+    "--platform", "IOS", "--output", "json",
+  ]);
+  const { data } = JSON.parse(response.toString());
+  const entry = data?.[0];
+  const info = entry?.attributes;
+  if (data?.length !== 1 || entry?.type !== "appStoreVersions" || !entry.id ||
+      info?.platform !== "IOS" || info.versionString !== version ||
+      !["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED"].includes(info.appStoreState)) {
+    throw new Error("Expected one editable iOS version for this app.");
   }
-  console.log(`  version ${version} is ${v.appStoreState} — editable, proceeding.`);
+  return entry.id;
 }
 
 // ── Stage A: capture ──────────────────────────────────────────────────────────
@@ -90,87 +113,45 @@ if (DO_CAPTURE) {
   console.log("== Stage A: capture SKIPPED (using committed ./screens) ==");
 }
 
-// ── Stage B: composite for each locale ───────────────────────────────────────
-console.log("\n== Stage B: composite posters ==");
+// Stage B/C: render each locale directly into its own clean set.
+if (fs.lstatSync(OUT, { throwIfNoEntry: false })?.isSymbolicLink()) {
+  throw new Error("Use a local output directory for staging.");
+}
+fs.mkdirSync(OUT, { recursive: true });
+// The CLI scans all children. A separate directory per run keeps validated files isolated.
+const ascRoot = fs.mkdtempSync(path.join(OUT, "asc-"));
 for (const locale of locales) {
-  console.log(`\n  locale: ${locale}`);
-  const compArgs = ["compositor.mjs", "--app", APP, "--locale", locale];
+  const compArgs = ["compositor.mjs", "--app", APP, "--locale", locale, "--stage", path.basename(ascRoot)];
   if (FRAMES) compArgs.push("--frames", FRAMES);
   run("node", compArgs);
 }
 
-// ── Stage C: stage for ASC fan-out (all locales) ─────────────────────────────
-console.log("\n== Stage C: stage for ASC ==");
-const ascRoot = path.join(OUT, "asc");
-fs.rmSync(ascRoot, { recursive: true, force: true });
-
-for (const locale of locales) {
-  const ascDir = path.join(ascRoot, locale);
-  fs.mkdirSync(ascDir, { recursive: true });
-  const pngs = fs.readdirSync(OUT)
-    .filter((f) => /^\d\d-.*\.png$/.test(f))
-    .sort();
-  if (pngs.length === 0) {
-    throw new Error(`No output PNGs found in ${OUT} for locale ${locale}. Did Stage B succeed?`);
-  }
-  for (const f of pngs) fs.copyFileSync(path.join(OUT, f), path.join(ascDir, f));
-  console.log(`  staged ${pngs.length} frame(s) -> out/asc/${locale}/`);
-}
-
 // ── Stage D: validate each locale ────────────────────────────────────────────
 console.log("\n== Stage D: validate (asc preflight) ==");
-let allValid = true;
 for (const locale of locales) {
   const ascDir = path.join(ascRoot, locale);
-  // Assert all 6 frames are present
-  const staged = fs.readdirSync(ascDir).filter((f) => /\.png$/.test(f));
-  if (staged.length !== 6) {
-    console.error(`  WARN: ${locale} has ${staged.length} posters (expected 6): ${staged.join(", ")}`);
-    allValid = false;
+  const files = fs.readdirSync(ascDir, { withFileTypes: true });
+  const names = files.map((item) => item.name).sort();
+  if (!files.every((item) => item.isFile()) || names.length !== expected.length ||
+      names.some((name, i) => name !== expected[i])) {
+    throw new Error("Unexpected screenshots staged for " + locale);
   }
-  try {
-    run("asc", ["screenshots", "validate", "--path", ascDir, "--device-type", DEVICE_TYPE, "--output", "table"]);
-  } catch {
-    allValid = false;
-    console.error(`  asc validate failed for ${locale}`);
-  }
+  run("asc", ["screenshots", "validate", "--path", ascDir, "--device-type", DEVICE_TYPE, "--output", "table"]);
 }
 
 // ── Stage E: upload (state-gated, opt-in) ────────────────────────────────────
 if (DO_UPLOAD) {
   console.log("\n== Stage E: upload to App Store Connect ==");
-  if (!allValid) {
-    console.error("  ABORT: validation did not pass for all locales. Fix issues then re-run with --upload.");
-    process.exit(1);
-  }
-  if (!UPLOAD_VER) {
-    console.error("  ABORT: --upload requires --version <x.y.z>.");
-    process.exit(1);
-  }
-  // State gate: abort if the version is not editable
-  assertEditableVersion(APP_ID, UPLOAD_VER);
-
-  for (const locale of locales) {
-    const ascDir = path.join(ascRoot, locale);
-    const staged = fs.readdirSync(ascDir).filter((f) => /\.png$/.test(f));
-    if (staged.length !== 6) {
-      throw new Error(`ABORT: ${locale} has ${staged.length}/6 posters — will not upload an incomplete set.`);
-    }
-    console.log(`\n  uploading ${locale} (${staged.length} posters)...`);
-    const upArgs = [
-      "screenshots", "upload",
-      "--app", APP_ID,
-      "--version", UPLOAD_VER,
-      "--device-type", DEVICE_TYPE,
-      "--path", ascDir,
-    ];
-    if (REPLACE) upArgs.push("--replace");
-    run("asc", upArgs);
-    console.log(`  uploaded ${locale}`);
-  }
+  const versionId = editableVersionID(APP_ID, UPLOAD_VER);
+  const upArgs = [
+    "screenshots", "upload", "--app", APP_ID, "--version-id", versionId,
+    "--platform", "IOS", "--device-type", DEVICE_TYPE, "--path", ascRoot,
+  ];
+  if (REPLACE) upArgs.push("--replace");
+  run("asc", upArgs);
   console.log(`\nUploaded ${locales.length} locale(s) to ${APP_ID} v${UPLOAD_VER} (${DEVICE_TYPE}).`);
 } else {
   console.log("\n== Stage E: upload SKIPPED (pass --upload --version <x.y.z>) ==");
 }
 
-console.log(`\nDone. Posters in ${OUT}/  (staged for ASC in out/asc/)`);
+console.log(`\nDone. Posters staged in ${ascRoot}/`);

@@ -27,7 +27,8 @@ const SCREENS_MAP = [
   ["03-alert",  "alert"],
   ["04-care",   "care"],
   ["05-widget", "widget"],
-  ["06-pro",    "pro"],
+  ["06-pro",    "pro", "en", "en_US"],
+  ["06-pro-de", "pro", "de", "de_DE"],
 ];
 
 const sh = (c, a, o = {}) => execFileSync(c, a, { stdio: "inherit", ...o });
@@ -81,12 +82,16 @@ try {
 } catch {}
 
 console.log("\n== Stage A.3: per-frame captures ==");
-for (const [id, screen] of SCREENS_MAP) {
+for (const [id, screen, language, locale] of SCREENS_MAP) {
   try { sh("xcrun", ["simctl", "terminate", SIM, BUNDLE]); } catch {}
-  sh("xcrun", ["simctl", "launch", SIM, BUNDLE, "--capture-screen", screen]);
+  const localization = language ? ["-AppleLanguages", `("${language}")`, "-AppleLocale", locale] : [];
+  sh("xcrun", ["simctl", "launch", SIM, BUNDLE, "--capture-screen", screen, ...localization]);
   sh("bash", ["-lc", "sleep 3"]);
   const outFile = path.join(SCREENS, `${id}.png`);
   sh("xcrun", ["simctl", "io", SIM, "screenshot", outFile]);
+  if (id === "06-pro") {
+    fs.copyFileSync(outFile, path.join(REPO, "marketing/screenshots/04-pro-paywall.png"));
+  }
   console.log(`  captured ${id} -> screens/${id}.png`);
 }
 try { sh("xcrun", ["simctl", "terminate", SIM, BUNDLE]); } catch {}
