@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { firstNudge } from "../web/charge-replay.js";
 
 test("first reading, crossing, exact match and repeated reading", () => {
@@ -20,3 +21,20 @@ test("the example mirrors Voltsy’s charging comparison at every available sett
     assert.equal(firstNudge(readings, target), expected);
   }
 });
+
+for (const [guide, channel] of [
+  ["unplug-at-80-percent-reminder", "unplug"],
+  ["de/iphone-ladeerinnerung-80-prozent", "unplug-de"],
+]) {
+  test("the Safari banner preserves the " + channel + " guide and has its own App Store campaign", () => {
+    const html = readFileSync(new URL("../web/" + guide + ".html", import.meta.url), "utf8");
+    const banners = [...html.matchAll(/<meta name="apple-itunes-app" content="([^"]+)"/g)];
+    assert.equal(banners.length, 1);
+    const [app, tracking, link] = banners[0][1].split(", ");
+    assert.equal(app, "app-id=6778094814");
+    assert.equal(link, "app-argument=https://voltsy.vercel.app/" + guide + ".html");
+    const params = new URLSearchParams(tracking.replaceAll("&amp;", "&").replace(/^affiliate-data=/, ""));
+    assert.deepEqual(Object.fromEntries(params), { pt: "128877661", ct: channel + "-banner", mt: "8" });
+    assert.ok(html.includes("?ct=" + channel + "&amp;mt=8&amp;pt=128877661"));
+  });
+}
