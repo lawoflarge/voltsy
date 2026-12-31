@@ -1,16 +1,6 @@
 // apps/Voltsy/Sources/LiveActivity/ChargingActivityController.swift
-// Drives the charging Live Activity from the live sample stream: start on plug-in,
-// update as the charge/ETA changes, end on unplug. Local updates only (no push).
-//
-// State is read from ActivityKit itself (`Activity.activities`), not a private flag, so the
-// controller self-heals: it never spawns a duplicate after an app relaunch mid-charge, and a
-// user-dismissed activity is re-created on the next charging sample rather than going silent.
-//
-// Concurrency: `Activity` is not treated as Sendable by the strict-concurrency checker, so we
-// never let a main-actor-isolated `Activity` value cross into a nonisolated `update`/`end` call.
-// Existence is checked via a Bool (`activities.isEmpty`); the activity itself is fetched *inside*
-// the nonisolated Task. sync() is MainActor-serialized and samples arrive seconds apart, so the
-// fire-and-forget update/end Tasks cannot realistically interleave — no serial queue needed for v1.
+// Drive the charging Live Activity locally. Read existing IDs from ActivityKit
+// so a relaunched app can adopt the current banner.
 #if canImport(ActivityKit)
 import Foundation
 import ActivityKit
@@ -19,58 +9,56 @@ import BatteryEngines
 
 @MainActor
 final class ChargingActivityController {
-    /// If no update arrives within this window (e.g. the app is killed mid-charge), the system
-    /// marks the activity stale and dims it — honest about not having fresh data.
     private static let staleAfter: TimeInterval = 60 * 60
+    private var session = ChargingActivitySession()
+    private var ending: Set<String> = []
+    private var latestUpdate: Task<Void, Never>?
 
-    func sync(current: BatterySample, samples: [BatterySample], voltState: VoltState?) {
-        // History is useful only for the estimate. Never recover the cable
-        // state or the displayed percentage from an earlier stored reading.
-        switch current.state {
-        case .charging:
-            guard current.isLevelKnown, let voltState else { return }
-            let toFull = current.level >= 0.8
-            let eta = samples.last == current
-                ? ChargeEstimateEngine.minutesToLevel(toFull ? 1.0 : 0.8, from: samples)
-                : nil
-            present(VoltActivityAttributes.ContentState(
-                voltState: voltState, percent: current.percent,
-                etaMinutes: eta, targetIsFull: toFull, isComplete: false),
-                startIfAbsent: true)
-        case .full:
-            guard current.isLevelKnown, let voltState else { return }
-            present(VoltActivityAttributes.ContentState(
-                voltState: voltState, percent: current.percent,
-                etaMinutes: nil, targetIsFull: true, isComplete: true),
-                startIfAbsent: false)   // don't spawn a banner for an already-full battery
-        case .unplugged, .unknown:
-            Self.endAll()
+    func sync(current: BatterySample, event: ChargingActivitySession.Event, voltState: VoltState?) {
+        let ids = Activity<VoltActivityAttributes>.activities.map(\.id).filter { !ending.contains($0) }
+        let action = session.action(for: current, event: event, exists: !ids.isEmpty,
+                                    enabled: ActivityAuthorizationInfo().areActivitiesEnabled)
+        switch action {
+        case .none:
+            return
+        case .end:
+            end(ids)
+        case .request(let eta), .update(let eta):
+            guard let voltState else { return }
+            let full = current.state == .full
+            let content = VoltActivityAttributes.ContentState(
+                voltState: voltState, percent: current.percent, etaMinutes: eta,
+                targetIsFull: full || current.level >= 0.8, isComplete: full)
+            let staleDate = Date().addingTimeInterval(Self.staleAfter)
+            if let id = ids.first {
+                // Send readings in observation order, even after a clock change.
+                let previous = latestUpdate
+                latestUpdate = Task {
+                    await previous?.value
+                    guard !ending.contains(id) else { return }
+                    for activity in Activity<VoltActivityAttributes>.activities where activity.id == id {
+                        await activity.update(ActivityContent(state: content, staleDate: staleDate))
+                    }
+                }
+            } else {
+                do {
+                    _ = try Activity<VoltActivityAttributes>.request(
+                        attributes: VoltActivityAttributes(),
+                        content: ActivityContent(state: content, staleDate: staleDate))
+                    session.didStart()
+                } catch {
+                    // A request before the first active scene can fail. Leave it pending.
+                }
+            }
         }
     }
 
-    private func present(_ content: VoltActivityAttributes.ContentState, startIfAbsent: Bool) {
-        if !Activity<VoltActivityAttributes>.activities.isEmpty {
-            Self.updateCurrent(content)
-        } else if startIfAbsent, ActivityAuthorizationInfo().areActivitiesEnabled {
-            _ = try? Activity.request(
-                attributes: VoltActivityAttributes(),
-                content: ActivityContent(state: content, staleDate: Self.stale()))
-        }
-    }
-
-    private static func stale() -> Date { Date().addingTimeInterval(staleAfter) }
-
-    private static func updateCurrent(_ content: VoltActivityAttributes.ContentState) {
-        let staleDate = stale()
+    private func end(_ ids: [String]) {
+        // A quick reconnect can start a different activity before this task runs.
+        ending.formUnion(ids)
         Task {
-            guard let activity = Activity<VoltActivityAttributes>.activities.first else { return }
-            await activity.update(ActivityContent(state: content, staleDate: staleDate))
-        }
-    }
-
-    private static func endAll() {
-        Task {
-            for activity in Activity<VoltActivityAttributes>.activities {
+            defer { ending.subtract(ids) }
+            for activity in Activity<VoltActivityAttributes>.activities where ids.contains(activity.id) {
                 await activity.end(nil, dismissalPolicy: .immediate)
             }
         }

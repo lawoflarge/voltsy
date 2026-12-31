@@ -50,11 +50,11 @@ struct VoltsyApp: App {
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             guard !isCapturing, phase == .active else { return }
+            model.tick(onActivation: true)
             if !countedLaunch {
                 countedLaunch = true
                 AdGate.bumpSession()
             } else {
-                model.tick()
                 Task { await proStore.retryAccessIfNeeded() }
             }
             scheduleLaunchPrompts()

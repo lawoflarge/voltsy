@@ -42,8 +42,14 @@ final class HomeViewModel {
         }
     }
 
-    func tick() {
+    func tick(onActivation: Bool = false) {
+        let previous = monitor.current
         monitor.refresh()
+        #if canImport(ActivityKit)
+        if onActivation, monitor.current == previous {
+            liveActivity.sync(current: monitor.current, event: .foreground, voltState: voltState)
+        }
+        #endif
         // An unchanged reading skips ingest, even after a long pause or clock change.
         let age = Date().timeIntervalSince(monitor.current.timestamp)
         if !(0...SessionEngine.gapThreshold).contains(age) { minutesLeft = nil }
@@ -96,7 +102,7 @@ final class HomeViewModel {
 
         #if canImport(ActivityKit)
         // Cable state is still meaningful when iOS cannot supply the level.
-        liveActivity.sync(current: sample, samples: recent, voltState: voltState)
+        liveActivity.sync(current: sample, event: .reading(recent), voltState: voltState)
         #endif
         checkAlert(sample)
     }
