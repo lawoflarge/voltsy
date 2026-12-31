@@ -40,3 +40,12 @@ test("German widget buttons and Safari banner share the existing provider with d
   assert.ok(html.includes(`app-id=6778094814, affiliate-data=pt=${provider}&amp;ct=widget-de-banner&amp;mt=8, app-argument=${origin + de}`));
   assert.ok(html.includes('src="/analytics.js"'));
 });
+
+test("widget troubleshooting also covers builds that show a default character before the first saved reading", () => {
+  const html = page(de);
+  assert.equal(/Fragezeichen/i.test(html), false);
+  assert.equal(/question mark/i.test(page("llms.txt")), false);
+  assert.match(html, /zuletzt gespeicherten Ladestand/);
+  assert.match(html, /iOS entscheidet, wann/);
+  assert.match(html, /ohne Zahl/);
+});
