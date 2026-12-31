@@ -38,3 +38,20 @@ for (const [guide, channel] of [
     assert.ok(html.includes("?ct=" + channel + "&amp;mt=8&amp;pt=128877661"));
   });
 }
+
+test("the charge example and both visible answers agree with the home page metadata", () => {
+  const page = name => readFileSync(new URL("../web/" + name + ".html", import.meta.url), "utf8");
+  const home = page("index");
+  const guide = page("iphone-battery-percentage-widget");
+  const faqs = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).find(record => record["@type"] === "FAQPage");
+  for (const q of ["Does Voltsy show my battery percentage?", "Why does Voltsy read a different number than the status bar?"]) {
+    const entry = faqs.mainEntity.find(row => row.name === q);
+    assert.ok(home.includes("<h3>" + q + "</h3>\n        <p>" + entry.acceptedAnswer.text + "</p>"));
+  }
+  assert.ok(home.includes('href="/iphone-battery-percentage-widget.html#charging-time"'));
+  assert.ok(guide.includes('id="charging-time"'));
+  assert.match(guide, /Live Activities enabled/);
+  assert.match(guide, /at least five minutes/);
+  assert.match(guide, /60% to 65% in ten minutes[\s\S]+about 30 minutes/);
+});
