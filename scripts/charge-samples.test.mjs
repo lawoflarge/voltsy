@@ -65,7 +65,8 @@ test("changing only the last sample mirrors GreenZoneEngine and the Goldilocks t
 test("the score tracks the current stretch at full charge and points to both Settings labels", () => {
   const sessions = read("packages/VoltsyKit/Sources/BatteryEngines/SessionEngine.swift");
   const score = read("packages/VoltsyKit/Sources/BatteryEngines/CareScoreEngine.swift");
-  assert.ok(sessions.includes("last.state == .full else { return 0 }"));
+  assert.match(sessions, /observedMinutes\(in: sorted, latestRunOnly: true\) \{ \$0\.state == \.full \}/);
+  assert.ok(score.includes("SessionEngine.minutesAtFull(from: sorted)"));
   assert.ok(score.includes("overchargeGraceMinutes = 60.0"));
   assert.ok(home.includes("current stretch at full charge"));
   const faq = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
