@@ -8,6 +8,7 @@
 <meta name="description" content="Meet Volt, an iPhone battery pet with eight moods. Try the free 80% unplug reminder demo and see how Voltsy tracks charging habits on your iPhone.">
 <link rel="stylesheet" href="/aso-tokens.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/charge-samples.css">
 
 <script type="application/ld+json">
 {
@@ -19,7 +20,7 @@
       "name": "Can Voltsy show my iPhone's real battery health?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, and no other iPhone app can either. iOS does not hand third party apps Apple's measured battery health percentage, cycle count or capacity. Voltsy reads four things: the charge level, whether you are charging or unplugged, whether Low Power Mode is on, and the system thermal state. For the official figure open Settings, then Battery, then Battery Health and Charging."
+        "text": "No. Voltsy estimates charging habits using charge levels, charging states and thermal readings. To see Apple’s battery health measurement, open Settings, then Battery. Choose Battery Health on iPhone 15 or later, or Battery Health & Charging on iPhone 14 or earlier."
       }
     },
     {
@@ -51,7 +52,7 @@
       "name": "What is the 20% to 80% zone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Charging to full puts a lithium ion cell into a high voltage state, and running it near empty stresses it too. Time spent between roughly 20% and 80% is the gentlest on the battery. Voltsy draws a ring that fills with the share of today you spent inside that band, and nudges you to unplug when you charge past the upper threshold."
+        "text": "The ring around Volt shows the share of today’s known readings in that range. Readings of 20% and 80% both count. Voltsy skips unknown levels and gives each recorded level equal weight, even when readings are hours apart. A day qualifies for the Goldilocks badge at 90% or higher."
       }
     },
     {
@@ -226,16 +227,23 @@
       breakdown of iPhone battery health and what apps can see</a>.</p>
 
       <div class="rule" aria-hidden="true"></div>
-      <h2>The zone Volt cares about</h2>
-      <p>Charging to full pushes a lithium ion cell into a high voltage state, and running it near empty
-      stresses it from the other side. The middle is the cheap place to live.</p>
-    <div class="zone" role="img" aria-label="A charge level bar. Below 20 percent and above 80 percent are the stressful ends. The band from 20 to 80 percent is the easy zone.">
-      <div class="seg low"><b>0 to 20%</b><span>Deep drains wear the cell</span></div>
-      <div class="seg ok"><b>20 to 80%</b><span>The easy zone. Volt stays green here</span></div>
-      <div class="seg high"><b>80 to 100%</b><span>High voltage, more strain when held</span></div>
-    </div>
-      <p class="note">Voltsy draws a ring that fills with the share of today you spent inside that band,
-      and awards the Goldilocks badge on a day you stayed inside it for at least 90% of the readings.</p>
+      <h2>Can you earn the Goldilocks badge?</h2>
+      <p>Look for the ring around Volt in the free app. It shows what fraction of today’s known
+      battery readings fall between <b>20% and 80%</b>. Both ends count. Reach 90% or more
+      in range for Goldilocks.</p>
+      <p>Try a sample day with eight readings in range and one at 15%.</p>
+      <fieldset class="charge-example">
+        <legend>Choose the last reading</legend>
+        <input type="radio" name="charge-sample" id="reading-80" checked><label for="reading-80">80%</label>
+        <input type="radio" name="charge-sample" id="reading-85"><label for="reading-85">85%</label>
+        <input type="radio" name="charge-sample" id="reading-unknown"><label for="reading-unknown">Unknown</label>
+        <output aria-live="polite" aria-atomic="true">
+          <span class="reading-80"><b style="--arc: 324deg">90%</b> <span><strong>9 of 10 in range</strong> 80% counts. This day qualifies for Goldilocks.</span></span>
+          <span class="reading-85"><b style="--arc: 288deg">80%</b> <span><strong>8 of 10 in range</strong> 85% is too high. This day falls short of 90%.</span></span>
+          <span class="reading-unknown"><b style="--arc: 320deg">≈89%</b> <span><strong>8 of 9 in range</strong> Voltsy skips the unknown reading. You’re just short of 90%.</span></span>
+        </output>
+      </fieldset>
+      <p class="note">Each reading has the same weight, even hours apart. Volt’s color comes from the separate Battery Care score.</p>
 
       <div class="rule" aria-hidden="true"></div>
       <h2>What Voltsy actually does</h2>
@@ -264,13 +272,15 @@
       </div>
 
       <div class="rule" aria-hidden="true"></div>
-      <h2>The Battery Care score, and what it is not</h2>
-      <p>Voltsy scores your <b>habits</b>, not your hardware. It starts at 100 and subtracts for time
-      spent hot, for discharges that end near empty, and for hours held at full beyond a one hour grace.
-      Until Voltsy has watched about three charge cycles of your own use, it shows no number at all
-      rather than a made up one.</p>
-      <p class="note">If you want your battery's measured condition, that lives in Settings, then
-      Battery, then Battery Health and Charging. Voltsy points you there inside the app.</p>
+      <h2>When will my Battery Care score appear?</h2>
+      <p>You can use the ring while Voltsy says “Getting to know your battery…”
+      The score needs the equivalent of three full discharges in the past 30 days.
+      Partial discharges count, so keep charging as usual.</p>
+      <p>The score estimates your charging habits. It starts at 100 and subtracts points for heat,
+      deep discharges and time beyond the first hour of the current stretch at full charge.
+      As soon as Voltsy records an unplugged reading, that last deduction clears.</p>
+      <p class="note">For Apple’s battery health measurement, open Settings, then Battery.
+      Choose Battery Health on iPhone 15 or later, or Battery Health &amp; Charging on iPhone 14 or earlier.</p>
     <div class="cta">
       <a class="aso-badge" href="https://apps.apple.com/app/id6778094814?ct=features&amp;mt=8&amp;pt=128877661" data-aso-cta="features">
         <img src="/app-store-badge.svg" width="165" height="55" alt="Download Voltsy on the App Store">
@@ -282,8 +292,8 @@
       <div class="grid two">
         <div class="panel">
           <h3>You charge overnight and worry about it</h3>
-          <p>Sleeping plugged in is not the problem. Sitting at 100% for hours is the cost, and Voltsy
-          counts those hours honestly instead of scaring you about them.</p>
+          <p>Check your charge history in the morning. Gaps are possible because iOS controls when
+          Voltsy can take readings in the background.</p>
         </div>
         <div class="panel">
           <h3>Your iPhone has no Charge Limit setting</h3>
@@ -317,7 +327,7 @@
         <h2>Frequently asked questions</h2>
       <div class="panel">
         <h3>Can Voltsy show my iPhone's real battery health?</h3>
-        <p>No, and no other iPhone app can either. iOS does not hand third party apps Apple's measured battery health percentage, cycle count or capacity. Voltsy reads four things: the charge level, whether you are charging or unplugged, whether Low Power Mode is on, and the system thermal state. For the official figure open Settings, then Battery, then Battery Health and Charging.</p>
+        <p>No. Voltsy estimates charging habits using charge levels, charging states and thermal readings. To see Apple’s battery health measurement, open Settings, then Battery. Choose Battery Health on iPhone 15 or later, or Battery Health &amp; Charging on iPhone 14 or earlier.</p>
       </div>
       <div class="panel">
         <h3>Is Voltsy free?</h3>
@@ -333,7 +343,7 @@
       </div>
       <div class="panel">
         <h3>What is the 20% to 80% zone?</h3>
-        <p>Charging to full puts a lithium ion cell into a high voltage state, and running it near empty stresses it too. Time spent between roughly 20% and 80% is the gentlest on the battery. Voltsy draws a ring that fills with the share of today you spent inside that band, and nudges you to unplug when you charge past the upper threshold.</p>
+        <p>The ring around Volt shows the share of today’s known readings in that range. Readings of 20% and 80% both count. Voltsy skips unknown levels and gives each recorded level equal weight, even when readings are hours apart. A day qualifies for the Goldilocks badge at 90% or higher.</p>
       </div>
       <div class="panel">
         <h3>Does Voltsy nag me?</h3>
