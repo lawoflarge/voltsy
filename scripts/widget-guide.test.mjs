@@ -8,6 +8,25 @@ const en = "iphone-battery-percentage-widget.html";
 const de = "de/iphone-akku-widget.html";
 const related = ["de/iphone-ladeerinnerung-80-prozent.html", "de/iphone-akkulaufzeit-berechnen.html"];
 
+const germanGuides = [de, ...related];
+for (const file of germanGuides) {
+  test(file + " keeps German guide links and identifies English footer destinations", () => {
+    const html = page(file);
+    assert.match(html, /<html lang="de">/);
+    const main = html.match(/<main>([\s\S]*?)<\/main>/)[1];
+    for (const other of germanGuides) {
+      if (other !== file) assert.ok(main.includes(`href="/${other}"`), other);
+    }
+
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    assert.match(footer, /<nav class="flinks" aria-label="Weitere Informationen">/);
+    for (const [href, label] of [["/", "Startseite"], ["/privacy.html", "Datenschutz"], ["/support.html", "Hilfe"]]) {
+      assert.match(page(href === "/" ? "index.html" : href.slice(1)), /<html lang="en">/);
+      assert.ok(footer.includes(`<a href="${href}" hreflang="en">${label} (Englisch)</a>`), href);
+    }
+  });
+}
+
 test("widget guides link to each other, both German guides, and one canonical page per language", () => {
   for (const [file, other] of [[en, de], [de, en]]) {
     const html = page(file);
