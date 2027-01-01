@@ -76,3 +76,36 @@ test("the score tracks the current stretch at full charge and points to both Set
   assert.ok(answer.includes("Battery Health & Charging on iPhone 14 or earlier"));
   assert.ok(home.includes("<p>" + answer.replaceAll("&", "&amp;") + "</p>"));
 });
+
+test("support and the comparison guide give the correct Settings label for each model", () => {
+  for (const file of ["support.html", "battery-health-apps-compared.html"]) {
+    const page = read("web/" + file).replace(/\s+/g, " ");
+    assert.ok(page.includes("Battery Health on iPhone 15 or later"), file);
+    assert.ok(page.includes("Battery Health &amp; Charging on iPhone 14 or earlier"), file);
+  }
+});
+
+test("the charging guide separates the daily ring from Volt’s color", () => {
+  const guide = read("web/extend-iphone-battery-life.html").replace(/\s+/g, " ");
+  assert.ok(!guide.includes("Volt stays green here"));
+  assert.ok(guide.includes("Below 20%") && guide.includes("Above 80%"));
+  assert.ok(guide.includes("today’s known readings"));
+  assert.ok(guide.includes("Volt’s color comes from the separate Battery Care score"));
+});
+
+test("the charging guide links to the instructions before the sample choices", () => {
+  const guide = read("web/extend-iphone-battery-life.html");
+  assert.ok(guide.includes('href="/#goldilocks"'));
+  assert.equal(home.split('id="goldilocks"').length - 1, 1);
+  assert.match(home, /<h2 id="goldilocks">[^<]+<\/h2>[\s\S]*?<fieldset class="charge-example">/);
+});
+
+test("the guide explains Apple's controls before offering the optional reminder", () => {
+  const page = read("web/extend-iphone-battery-life.html");
+  const lead = page.slice(page.indexOf("<h1>"), page.indexOf("<h2>1."));
+  assert.ok(lead.includes("iPhone 15 or later"));
+  assert.ok(lead.includes("Battery Health &amp; Charging"));
+  assert.ok(lead.indexOf('data-aso-cta="charging-guide"') > lead.indexOf("Battery Health"));
+  assert.ok(lead.includes("late or") && lead.includes("missed"));
+  assert.equal(page.split('data-aso-cta="charging-guide"').length - 1, 1);
+});
