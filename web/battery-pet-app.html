@@ -8,6 +8,8 @@
 <meta name="description" content="Volt is a battery character that changes with your charge, heat and Low Power Mode. All eight moods with their exact triggers, plus the care streak and the five badges.">
 <link rel="stylesheet" href="/aso-tokens.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/mood-demo.css">
+<script type="module" src="/mood-demo.js"></script>
 <!-- aso:head:start -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -49,105 +51,122 @@
   <main>
     <div class="wrap hero">
       <span class="eyebrow">Meet Volt</span>
-      <h1>A Battery Pet App for iPhone: Meet Volt</h1>
-      <p class="lede">Volt is a little green battery who lives in Voltsy. His expressions change with your
-      charge level, your iPhone’s thermal state and Low Power Mode.</p>
+      <h1>Your iPhone battery pet</h1>
+      <p class="lede">Volt’s expression changes with your charge, heat and Low Power Mode.</p>
 
       <aside class="guide-cta" aria-label="Voltsy for iPhone">
-        <p><strong>Give Volt a spot on your Home Screen.</strong> His body fills as you charge. Open Voltsy to see his latest mood.
+        <p><strong>Get all eight moods free.</strong>
           <a href="/unplug-at-80-percent-reminder.html#replay">Watch Volt’s reminder demo</a>
         </p>
         <a class="aso-badge" href="https://apps.apple.com/app/id6778094814?ct=pet-guide&amp;mt=8&amp;pt=128877661" data-aso-cta="pet-guide">
           <img src="/app-store-badge.svg" width="165" height="55" alt="Download Voltsy on the App Store">
         </a>
+        <div id="mood-demo" hidden>
+          <div class="mood-preview">
+            <span class="volt-face" aria-hidden="true"></span>
+            <div>
+              <span class="eyebrow">Sample reading</span>
+              <div role="status" aria-atomic="true"></div>
+            </div>
+          </div>
+          <label class="mood-level">Charge
+            <input id="sample-charge" type="range" min="5" max="100" step="5" value="25">
+          </label>
+          <label class="mood-source">State
+            <select id="sample-state">
+              <option value="unplugged">Unplugged</option>
+              <option value="charging">Charging</option>
+              <option value="full">Just reached full</option>
+              <option value="full-hour">Full for 60 minutes</option>
+            </select>
+          </label>
+          <div class="mood-switches">
+            <label><input id="sample-power" type="checkbox"> Low Power Mode</label>
+            <label><input id="sample-heat" type="checkbox"> Serious heat</label>
+          </div>
+          <small>Try Low Power Mode at 25%. This demo doesn’t read your battery.</small>
+        </div>
       </aside>
     <figure class="shot-single">
       <a class="full-shot" href="/shots/ui-02.webp"><img src="/shots/ui-02.webp" srcset="/shots/ui-02-560.webp 560w, /shots/ui-02-840.webp 840w, /shots/ui-02.webp 1320w" sizes="260px" decoding="async" class="mood-grid" width="1320" height="2868" alt="Eight Volt moods side by side: energetic, content, charging, sleepy, low, hot, full and power nap." loading="lazy"></a>
-      <figcaption>All eight moods. His body fill is the charge level, his face is the situation.</figcaption>
+      <figcaption>This preview uses nicknames for five moods. Below you’ll find each name as it appears in the app.</figcaption>
     </figure>
 
       <div class="rule" aria-hidden="true"></div>
-      <h2>Why a character rather than a chart</h2>
-      <p>A battery dashboard tells you a number you already know. The hard part is not knowing your
-      level, it is doing something about it at the right moment. A face is read faster than a figure,
-      it survives a glance, and a character you have kept happy for eleven days is harder to abandon
-      than a graph. That is the whole design argument, and it is the reason the numbers in Voltsy stay
-      small and the character stays large.</p>
-
-      <div class="rule" aria-hidden="true"></div>
       <h2>The eight moods and what triggers each</h2>
+      <p>Volt checks heat first, then charging and full status. Otherwise, a critically low
+      reading wins over Low Power Mode, which in turn takes priority over the usual charge bands.</p>
       <div class="panel">
         <ul class="moods">
         <li>
           <b>Energetic</b>
           <div class="bar" aria-hidden="true"><i style="width:92%"></i></div>
-          <span>Full, or above 80% and unplugged. Volt says: &ldquo;Feeling great and full of energy!&rdquo;</span>
+          <span>80% or higher on battery, or iOS reports full and Volt has seen fewer than 60 consecutive minutes at full.</span>
         </li>
         <li>
           <b>Content</b>
           <div class="bar" aria-hidden="true"><i style="width:60%"></i></div>
-          <span>Between 30% and 80%, unplugged. The sweet spot. Volt says: &ldquo;Comfy right here in the sweet spot.&rdquo;</span>
+          <span>Above 30% and below 80% on battery.</span>
         </li>
         <li>
           <b>Charging</b>
           <div class="bar" aria-hidden="true"><i style="width:45%"></i></div>
-          <span>Plugged in and taking power. Volt says: &ldquo;Mmm, soaking up the power.&rdquo;</span>
+          <span>iOS reports that the battery is charging, even at a very low level.</span>
         </li>
         <li>
-          <b>Sleepy</b>
-          <div class="bar" aria-hidden="true"><i style="width:22%"></i></div>
-          <span>At or below 30%. Volt says: &ldquo;Getting a little sleepy, a top up soon?&rdquo;</span>
+          <b>Tired (Sleepy in the preview)</b>
+          <div class="bar" aria-hidden="true"><i style="width:20%"></i></div>
+          <span>Above 10% and up to 30% on battery with Low Power Mode off.</span>
         </li>
         <li>
-          <b>Low</b>
+          <b>Critical (Low in the preview)</b>
           <div class="bar" aria-hidden="true"><i style="width:6%"></i></div>
-          <span>At or below 10%. Volt's eyes go out. Volt says: &ldquo;Running low, let's find a charger!&rdquo;</span>
+          <span>10% or less on battery, even with Low Power Mode on.</span>
         </li>
         <li>
-          <b>Hot</b>
+          <b>Overheating (Hot in the preview)</b>
           <div class="bar" aria-hidden="true"><i style="width:70%"></i></div>
-          <span>The system thermal state has climbed into the serious range. Volt says: &ldquo;I'm running warm, maybe take my case off?&rdquo;</span>
+          <span>iOS reports a serious or critical thermal state. This takes priority even while charging.</span>
         </li>
         <li>
-          <b>Full</b>
+          <b>Overcharged (Full in the preview)</b>
           <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
-          <span>Held at 100% for more than an hour. Volt says: &ldquo;I've been full a while, you can unplug me.&rdquo;</span>
+          <span>The latest consecutive full readings span at least 60 minutes. This is simply a reminder about time spent at full charge.</span>
         </li>
         <li>
-          <b>Power Nap</b>
+          <b>Zen (Power Nap in the preview)</b>
           <div class="bar" aria-hidden="true"><i style="width:30%"></i></div>
-          <span>Low Power Mode is on. Volt says: &ldquo;Resting in Low Power Mode to make it last.&rdquo;</span>
+          <span>Low Power Mode is on and the phone is running on battery above 10%.</span>
         </li>
         </ul>
       </div>
-      <p class="note">The bars show the charge level that goes with each mood. Because iOS reports the
-      level to apps in steps of about five percent, Volt changes in those steps too.</p>
+      <p class="note">The bars match the examples in the preview. The demo uses exact percentages.
+      The app checks each reading before rounding it for display, so a displayed 10% or 30%
+      can fall just above a cutoff.</p>
 
       <div class="rule" aria-hidden="true"></div>
       <h2>The care streak and the Power Nap freeze</h2>
-      <p>Every day Voltsy judges whether it was a healthy one for your battery, and a healthy day adds
-      to the streak. A bad day does not automatically wipe it out: Voltsy spends a Power Nap freeze
-      token instead, so a single forgotten evening does not undo three weeks. The free version carries one
-      freeze token, topped back up at the start of each week. Voltsy Pro makes them unlimited.</p>
+      <p>A healthy day adds to your streak. Voltsy skips days without readings. On a day that
+      would break the streak, a Power Nap freeze can keep it going. The free version gives you
+      one freeze each week. Voltsy Pro covers every day of the week.</p>
 
       <div class="rule" aria-hidden="true"></div>
       <h2>The five badges, with their exact conditions</h2>
       <div class="panel">
         <ul>
         <li><b>Goldilocks</b> <span class="muted">At least 90% of the day's readings landed inside the 20% to 80% band.</span></li>
-        <li><b>Cool</b> <span class="muted">A whole day without a single reading in the serious thermal range.</span></li>
-        <li><b>No Drama</b> <span class="muted">The battery never went below 10% that day.</span></li>
-        <li><b>Night Owl</b> <span class="muted">Less than an hour spent sitting at 100%.</span></li>
-        <li><b>100 day</b> <span class="muted">A care streak that reached 100 days.</span></li>
+        <li><b>Cool</b> <span class="muted">None of the day’s readings showed serious or critical heat.</span></li>
+        <li><b>No Drama</b> <span class="muted">All recorded charge levels for the day were at least 10%.</span></li>
+        <li><b>Night Owl</b> <span class="muted">The day’s readings ended below full or with less than 60 consecutive minutes at full.</span></li>
+        <li><b>100-day</b> <span class="muted">Your current care streak reached at least 100 days.</span></li>
         </ul>
       </div>
 
       <div class="rule" aria-hidden="true"></div>
-      <h2>Cute, but not dishonest</h2>
-      <p>Volt never fakes a reading to look better. There is no battery health percentage in Voltsy,
-      because iOS does not give one to apps, and the Battery Care score stays blank until Voltsy has
-      observed about three charge cycles of your own use. When the app is unsure, it says so instead of
-      filling the gap with a number.</p>
+      <h2>When will my care score appear?</h2>
+      <p>Volt’s moods work from the first known reading. The Battery Care score needs the equivalent
+      of three full discharges in the past 30 days. Partial discharges add up, so you can keep charging as usual.
+      The score estimates your habits. Apple’s battery health percentage lives in Settings.</p>
       <p><a href="/iphone-battery-health.html">Read what iOS actually lets a battery app see</a>.</p>
     <div class="cta">
       <a class="aso-badge" href="https://apps.apple.com/app/id6778094814?ct=pet&amp;mt=8&amp;pt=128877661" data-aso-cta="pet">

@@ -1,0 +1,75 @@
+#mood-demo {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  accent-color: var(--brand-ink);
+}
+.mood-preview {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.mood-preview [role=status] {
+  font-size: clamp(18px, 5vw, 24px);
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+/* Take just the expression from the native gallery, without the sample charge bar. */
+.volt-face {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--tint) url("/shots/ui-02.webp") var(--left) var(--top) / 560px auto no-repeat;
+}
+[data-mood="Energetic"] { --left: -102px; --top: -186px; }
+[data-mood="Content"] { --left: -370px; --top: -186px; }
+[data-mood="Charging"] { --left: -102px; --top: -442px; }
+[data-mood="Tired"] { --left: -370px; --top: -442px; }
+[data-mood="Critical"] { --left: -102px; --top: -698px; }
+[data-mood="Overheating"] { --left: -370px; --top: -698px; }
+[data-mood="Overcharged"] { --left: -102px; --top: -954px; }
+[data-mood="Zen"] { --left: -370px; --top: -954px; }
+.mood-level, .mood-source {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  align-items: center;
+  font-size: 16px;
+}
+#mood-demo input[type=range], #mood-demo select {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+}
+#mood-demo select {
+  border-radius: 10px;
+  border: 1px solid var(--muted);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  padding-inline: 5px;
+}
+@media (max-width: 355px) {
+  .mood-source { grid-template-columns: minmax(0, 1fr); gap: 4px }
+}
+.mood-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 4px 0;
+}
+.mood-switches label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#mood-demo input[type=checkbox] { width: 20px; height: 20px; margin: 0; }
+#mood-demo :focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 3px; }
+#mood-demo small { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
