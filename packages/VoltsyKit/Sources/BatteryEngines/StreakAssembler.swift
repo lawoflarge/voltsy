@@ -5,17 +5,19 @@ import Foundation
 import VoltsyCore
 
 public enum StreakAssembler {
+    /// An unknown charge level can't qualify a day by itself, but the cable
+    /// and temperature observations still interrupt an otherwise continuous run.
+    public static func recordedDays(from samples: [BatterySample],
+                                    calendar: Calendar = .current) -> [Date: [BatterySample]] {
+        Dictionary(grouping: samples) { calendar.startOfDay(for: $0.timestamp) }
+            .filter { $0.value.contains(where: \.isLevelKnown) }
+    }
+
     /// Outcomes oldest-first (true = a care-healthy day) ready for `StreakEngine.compute`.
     public static func dayOutcomes(from samples: [BatterySample],
                                    calendar: Calendar = .current) -> [Bool] {
-        guard !samples.isEmpty else { return [] }
-        let byDay = Dictionary(grouping: samples) { calendar.startOfDay(for: $0.timestamp) }
-        // A day with no usable (known-level) samples is "no data", not a healthy day —
-        // it neither extends nor breaks the streak (avoids a vacuous streak on empty data).
-        return byDay.keys.sorted().compactMap { day -> Bool? in
-            let known = (byDay[day] ?? []).filter { $0.isLevelKnown }
-            guard !known.isEmpty else { return nil }
-            return DayHealthEvaluator.evaluate(daySamples: known).isHealthy
-        }
+        recordedDays(from: samples, calendar: calendar)
+            .sorted { $0.key < $1.key }
+            .map { DayHealthEvaluator.evaluate(daySamples: $0.value).isHealthy }
     }
 }

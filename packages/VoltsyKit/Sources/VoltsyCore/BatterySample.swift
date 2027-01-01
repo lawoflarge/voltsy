@@ -17,11 +17,12 @@ public struct BatterySample: Codable, Sendable, Equatable {
     }
 
     /// On a refresh, keep the first reading of the day and elapsed minutes at
-    /// full charge. A burst of duplicate notifications adds no new information.
+    /// full charge or high heat. Skip bursts of duplicate notifications.
     public func shouldRecord(after previous: BatterySample, calendar: Calendar = .current) -> Bool {
         state != previous.state || thermal != previous.thermal || lowPowerMode != previous.lowPowerMode ||
         isLevelKnown != previous.isLevelKnown || (isLevelKnown && level != previous.level) ||
-        (state == .full && isLevelKnown && timestamp.timeIntervalSince(previous.timestamp) >= 60) ||
+        ((state == .full || thermal >= .serious) && isLevelKnown &&
+         timestamp.timeIntervalSince(previous.timestamp) >= 60) ||
         !calendar.isDate(timestamp, inSameDayAs: previous.timestamp)
     }
 

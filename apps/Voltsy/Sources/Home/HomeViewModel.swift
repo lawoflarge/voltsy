@@ -121,9 +121,7 @@ final class HomeViewModel {
         let today = cal.startOfDay(for: now)
         var progress = store.loadStreakProgress()
         let lastFinal = progress.lastFinalizedDay
-        let byDay = Dictionary(grouping: recent.filter { $0.isLevelKnown }) {
-            cal.startOfDay(for: $0.timestamp)
-        }
+        let byDay = StreakAssembler.recordedDays(from: recent, calendar: cal)
         let completed = byDay.keys
             .filter { $0 < today && (lastFinal == nil || $0 > lastFinal!) }
             .sorted()

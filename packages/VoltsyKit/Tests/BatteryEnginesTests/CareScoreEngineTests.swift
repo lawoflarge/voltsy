@@ -67,6 +67,24 @@ struct CareScoreEngineTests {
         #expect(CareScoreEngine.score(from: observed + [later]).value == 99)
     }
 
+    @Test("the first hot reading after a gap does not charge the entire gap to heat")
+    func isolatedHotReading() throws {
+        let history = cycles(7, thermal: .nominal)
+        let later = try #require(history.last).timestamp.addingTimeInterval(86_400)
+        func hot(_ offset: Double) -> BatterySample {
+            BatterySample(timestamp: later.addingTimeInterval(offset), level: 0.5, state: .unplugged,
+                          lowPowerMode: false, thermal: .serious)
+        }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        #expect(!hot(59).shouldRecord(after: hot(0), calendar: calendar))
+        #expect(hot(60).shouldRecord(after: hot(0), calendar: calendar))
+        try #require(hot(40 * 60).shouldRecord(after: hot(0), calendar: calendar))
+        let first = history + [hot(0)]
+        #expect(CareScoreEngine.score(from: first).value == 100)
+        #expect(CareScoreEngine.score(from: first + [hot(40 * 60)]).value == 98)
+    }
+
     @Test("heat exposure lowers the score and drops it out of the green band")
     func heatHurts() {
         let clean = CareScoreEngine.score(from: cycles(7, thermal: .nominal))

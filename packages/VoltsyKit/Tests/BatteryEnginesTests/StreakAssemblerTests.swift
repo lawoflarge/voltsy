@@ -28,6 +28,31 @@ struct StreakAssemblerTests {
         #expect(StreakAssembler.dayOutcomes(from: samples, calendar: utc) == [true, false, true])
     }
 
+    @Test("the first full reading after time away preserves the free weekly freeze")
+    func firstFullReading() throws {
+        let date = at(2026, 6, 1, 0)
+        let samples = [s(at(2026, 6, 1, 12), 1.0, .full),
+                       s(at(2026, 6, 1, 8), 0.50, .unplugged)]
+        let healthy = try #require(StreakAssembler.dayOutcomes(from: samples, calendar: utc).first)
+        let previous = StreakProgress(currentStreak: 2, longestStreak: 2, tokens: 1,
+                                      lastRefillWeek: 0, lastFinalizedDay: nil, lastDayFrozen: false)
+        let result = StreakLedgerEngine.advance(previous, completedDays: [(day: date, healthy: healthy)],
+                                                capacity: 1, calendar: utc)
+        #expect(result.currentStreak == 3)
+        #expect(result.tokens == 1)
+        #expect(!result.lastDayFrozen)
+    }
+
+    @Test("a missing level does not erase the unplugged reading between two full readings")
+    func preservesInterruptions() {
+        let start = s(at(2026, 6, 1, 8), 1.0, .full)
+        let end = s(at(2026, 6, 1, 12), 1.0, .full)
+        let breakInCharge = s(at(2026, 6, 1, 9), -1, .unplugged)
+        let day = [end, breakInCharge, start]
+        #expect(StreakAssembler.dayOutcomes(from: day, calendar: utc) == [true])
+        #expect(DayHealthEvaluator.evaluate(daySamples: day).reasons.isEmpty)
+    }
+
     @Test("empty input yields no outcomes")
     func emptyInput() {
         #expect(StreakAssembler.dayOutcomes(from: [], calendar: utc).isEmpty)

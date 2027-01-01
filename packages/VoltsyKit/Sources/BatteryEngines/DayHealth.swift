@@ -25,23 +25,15 @@ public enum DayHealthEvaluator {
     public static let overheatMinutes = 30.0      // >= 30 min at thermal >= serious
 
     public static func evaluate(daySamples: [BatterySample]) -> DayHealth {
-        let sorted = daySamples.filter { $0.isLevelKnown }.sorted { $0.timestamp < $1.timestamp }
+        let sorted = daySamples.sorted { $0.timestamp < $1.timestamp }
         var reasons: [DayHealth.Reason] = []
 
-        if sorted.contains(where: { $0.level <= emptyThreshold }) {
+        if sorted.contains(where: { $0.isLevelKnown && $0.level <= emptyThreshold }) {
             reasons.append(.drainedToEmpty)
         }
 
-        // Attribute each interval to the state/thermal of its later sample.
-        var fullMinutes = 0.0
-        var hotMinutes = 0.0
-        if sorted.count >= 2 {
-            for i in 1..<sorted.count {
-                let dt = sorted[i].timestamp.timeIntervalSince(sorted[i - 1].timestamp) / 60
-                if sorted[i].state == .full { fullMinutes += dt }
-                if sorted[i].thermal >= .serious { hotMinutes += dt }
-            }
-        }
+        let fullMinutes = SessionEngine.observedMinutes(in: sorted) { $0.state == .full }
+        let hotMinutes = SessionEngine.observedMinutes(in: sorted) { $0.thermal >= .serious }
         if fullMinutes >= fullDwellMinutes { reasons.append(.longFullDwell) }
         if hotMinutes >= overheatMinutes { reasons.append(.prolongedOverheating) }
 

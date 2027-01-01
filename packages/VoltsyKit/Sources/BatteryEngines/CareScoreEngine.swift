@@ -25,13 +25,7 @@ public enum CareScoreEngine {
                              tint: .green)
         }
 
-        // Heat exposure: minutes where thermal >= serious, attributed to the interval before each sample.
-        var hotMinutes = 0.0
-        for i in 1..<sorted.count {
-            if sorted[i].thermal >= .serious {
-                hotMinutes += sorted[i].timestamp.timeIntervalSince(sorted[i - 1].timestamp) / 60
-            }
-        }
+        let hotMinutes = SessionEngine.observedMinutes(in: sorted) { $0.thermal >= .serious }
 
         let deepDischarges = sessions.filter { $0.kind == .discharge && $0.endLevel <= 0.05 }.count
         let overchargeMinutes = max(0, Double(SessionEngine.minutesAtFull(from: sorted)) - overchargeGraceMinutes)
