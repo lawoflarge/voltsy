@@ -63,14 +63,31 @@ public enum SessionEngine {
                               startLevel: start.level, endLevel: end.level)
     }
 
+    /// Input is chronological. A change at the end of a gap tells us
+    /// nothing about how long the new state has lasted.
+    static func observedMinutes(in sorted: [BatterySample], latestRunOnly: Bool = false,
+                                matching matches: (BatterySample) -> Bool) -> Double {
+        var seconds: TimeInterval = 0
+        var previous: Date?
+        var readings = sorted[...]
+        while let sample = readings.first {
+            // Conflicting observations at one instant interrupt the interval in either order.
+            let simultaneous = readings.prefix { $0.timestamp == sample.timestamp }
+            if simultaneous.allSatisfy(matches) {
+                if let previous { seconds += sample.timestamp.timeIntervalSince(previous) }
+                previous = sample.timestamp
+            } else {
+                if latestRunOnly { seconds = 0 }
+                previous = nil
+            }
+            readings = readings.dropFirst(simultaneous.count)
+        }
+        return seconds / 60
+    }
+
     /// Minutes of the most recent contiguous tail where state == .full.
     public static func minutesAtFull(from samples: [BatterySample]) -> Int {
         let sorted = samples.sorted { $0.timestamp < $1.timestamp }
-        guard let last = sorted.last, last.state == .full else { return 0 }
-        var startOfFull = last.timestamp
-        for sample in sorted.reversed() {
-            if sample.state == .full { startOfFull = sample.timestamp } else { break }
-        }
-        return Int(last.timestamp.timeIntervalSince(startOfFull) / 60)
+        return Int(observedMinutes(in: sorted, latestRunOnly: true) { $0.state == .full })
     }
 }

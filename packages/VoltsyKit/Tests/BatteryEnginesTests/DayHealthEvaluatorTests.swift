@@ -29,6 +29,46 @@ struct DayHealthEvaluatorTests {
         #expect(h.reasons.contains(.drainedToEmpty))
     }
 
+    @Test("unplugging between two full readings interrupts full time")
+    func interruptedFull() {
+        let readings = [s(0, 1.0, .full), s(15, 0.93, .unplugged), s(240, 1.0, .full)]
+        #expect(DayHealthEvaluator.evaluate(daySamples: readings).isHealthy)
+    }
+
+    @Test("full intervals accumulate across the day, excluding the time before they start")
+    func totalFullTime() {
+        let day = [s(0, 1.0, .full), s(90, 1.0, .full), s(91, 0.97, .unplugged),
+                   s(200, 1.0, .full), s(289, 1.0, .full)]
+        #expect(DayHealthEvaluator.evaluate(daySamples: day).isHealthy)
+        #expect(DayHealthEvaluator.evaluate(daySamples: day + [s(290, 1.0, .full)]).reasons == [.longFullDwell])
+    }
+
+    @Test("a single high temperature reading does not establish a prolonged interval")
+    func firstHotReading() {
+        let day = [s(0, 0.5, .unplugged, .nominal), s(40, 0.45, .unplugged, .critical)]
+        #expect(DayHealthEvaluator.evaluate(daySamples: day).isHealthy)
+        #expect(DayHealthEvaluator.evaluate(daySamples: day + [s(69, 0.4, .unplugged, .serious)]).isHealthy)
+        #expect(DayHealthEvaluator.evaluate(daySamples: day + [s(70, 0.4, .unplugged, .serious)]).reasons
+                == [.prolongedOverheating])
+    }
+
+    @Test("simultaneous conflicting readings cannot start or finish a long interval")
+    func ambiguousTimes() {
+        let start = s(0, 1, .full, .serious)
+        let end = s(240, 1, .full, .critical)
+        let earlier = s(0, 0.9, .unplugged)
+        let later = s(240, 0.9, .unplugged)
+        for day in [[start, earlier, end], [earlier, start, end], [start, later, end], [start, end, later]] {
+            #expect(DayHealthEvaluator.evaluate(daySamples: day).isHealthy)
+            #expect(SessionEngine.minutesAtFull(from: day) == 0)
+        }
+        #expect(SessionEngine.minutesAtFull(from: [start, start, end, end]) == 240)
+        let withGap = [start, s(60, -1.0, .unplugged), end]
+        #expect(DayHealthEvaluator.evaluate(daySamples: withGap).isHealthy)
+        let agreed = DayHealthEvaluator.evaluate(daySamples: [start, start, end, end])
+        #expect(agreed.reasons == [.longFullDwell, .prolongedOverheating])
+    }
+
     @Test("hours sitting at 100% is unhealthy")
     func fullDwell() {
         let h = DayHealthEvaluator.evaluate(daySamples: [s(0, 1.0, .full), s(240, 1.0, .full)])
@@ -37,7 +77,7 @@ struct DayHealthEvaluatorTests {
 
     @Test("prolonged overheating is unhealthy")
     func overheat() {
-        let h = DayHealthEvaluator.evaluate(daySamples: [s(0, 0.5, .unplugged, .nominal),
+        let h = DayHealthEvaluator.evaluate(daySamples: [s(0, 0.5, .unplugged, .serious),
                                                          s(40, 0.45, .unplugged, .critical)])
         #expect(h.reasons.contains(.prolongedOverheating))
     }
