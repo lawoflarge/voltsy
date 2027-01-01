@@ -1,0 +1,57 @@
+.charge-example {
+  min-width: 0;
+  margin: 0 0 10px;
+  padding: 14px clamp(10px, 3vw, 22px) 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  font-size: 16px;
+}
+.charge-example legend { float: left; width: 100%; padding: 0 0 8px; font-weight: 700; }
+.charge-example input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.charge-example label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: 4px;
+  padding: 4px clamp(6px, 2vw, 14px);
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.charge-example label::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.charge-example input:checked + label { background: var(--tint); border-color: var(--brand-ink); }
+.charge-example input:checked + label::before { border: 5px solid var(--brand-ink); }
+.charge-example input:focus-visible + label { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
+.charge-example output { display: block; }
+.charge-example output > span {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 12px;
+  line-height: 1.4;
+}
+#reading-80:checked ~ output .reading-80,
+#reading-85:checked ~ output .reading-85,
+#reading-unknown:checked ~ output .reading-unknown { display: flex; }
+.charge-example output b {
+  display: grid;
+  place-items: center;
+  width: 5em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 18px;
+  background: radial-gradient(closest-side, var(--card) 80%, transparent 82%),
+              conic-gradient(var(--brand-ink) var(--arc), var(--line) 0);
+}
+.charge-example output span span { flex: 1 1 9em; }
+.charge-example output strong { display: block; }
